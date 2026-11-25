@@ -1,0 +1,103 @@
+"""Build the enclosure in FreeCAD using the dimensions.json beside this macro."""
+import json
+import math
+from pathlib import Path
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+
+V = App.Vector
+
+
+def rounded_rectangle(x, y, X, Y, r, z):
+    outline = [
+        (x + r, y), (X - r, y), (X, y + r), (X, Y - r),
+        (X - r, Y), (x + r, Y), (x, Y - r), (x, y + r),
+    ]
+    d = r / math.sqrt(2)
+    midpoints = [
+        (X - r + d, y + r - d), (X - r + d, Y - r + d),
+        (x + r - d, Y - r + d), (x + r - d, y + r - d),
+    ]
+    points = [V(px, py, z) for px, py in outline]
+    edges = []
+    for i, midpoint in enumerate(midpoints):
+        start = 2 * i
+        edges.append(Part.makeLine(points[start], points[start + 1]))
+        edges.append(Part.Arc(
+            points[start + 1], V(*midpoint, z), points[(start + 2) % 8]
+        ).toShape())
+    return Part.Face(Part.Wire(edges))
+
+
+def feature(document, group, name, item):
+    kind, *a = item
+    if kind == "cylinder":
+        x, y, z, r, h = a
+        obj = document.addObject("Part::Cylinder", name)
+        obj.Radius = r
+        obj.Height = h
+        obj.Placement.Base = V(x, y, z)
+    elif kind == "box":
+        x, y, z, X, Y, Z = a
+        obj = document.addObject("Part::Box", name)
+        obj.Length, obj.Width, obj.Height = X-x, Y-y, Z-z
+        obj.Placement.Base = V(x,y,z)
+    else:
+        x, y, X, Y, r, z, h = a
+        obj = document.addObject("Part::Feature", name)
+        obj.Shape = rounded_rectangle(x, y, X, Y, r, z).extrude(V(0, 0, h))
+    obj.Label = name
+    group.addObject(obj)
+    return obj
+
+
+def boolean(document, group, name, operation, first, second):
+    obj = document.addObject("Part::" + operation, name)
+    obj.Base, obj.Tool = first, second
+    obj.Refine = True
+    group.addObject(obj)
+    first.Visibility = False
+    second.Visibility = False
+    return obj
+
+
+def generate(source):
+    dimensions = json.loads(source.read_text(encoding="utf-8"))
+    document = App.newDocument("USBPocketConsole")
+    document.Label = "USB Pocket Console Enclosure v0.1"
+    for label, ops in dimensions.items():
+        group = document.addObject("App::DocumentObjectGroup", label + "Features")
+        group.Label = label
+        blank = feature(document, group, label + "Blank", ops["blank"])
+        cavity = feature(document, group, label + "Cavity", ops["cavity"])
+        shape = boolean(document, group, label + "Hollow", "Cut", blank, cavity)
+        for name, item in ops["add"].items():
+            tool = feature(document, group, label + name, item)
+            shape = boolean(document, group, label + "Fuse" + name, "Fuse", shape, tool)
+        lower, upper = (.3, 7.2) if label == "Top" else (-5.2, 1.31)
+        for name, item in ops["cut"].items():
+            if item[0] == "box" and (item[6] <= lower or item[3] >= upper):
+                continue
+            tool = feature(document, group, label + name, item)
+            shape = boolean(document, group, label + "Cut" + name, "Cut", shape, tool)
+        document.recompute()
+        if not shape.Shape.isValid() or len(shape.Shape.Solids) != 1:
+            raise RuntimeError(label + " does not produce one valid solid")
+        shape.Label = label + " shell"
+        shape.ViewObject.ShapeColor = (.22, .27, .32) if label == "Top" else (.17, .20, .23)
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+    document.saveAs(str(source.with_name("USB-Pocket-Console-Enclosure-v0.1.FCStd")))
+
+
+source = Path(globals().get("__file__", "USB-Pocket-Console.FCMacro")).resolve().with_name("dimensions.json")
+if not source.exists():
+    from PySide import QtWidgets
+    chosen, _ = QtWidgets.QFileDialog.getOpenFileName(None, "Choose dimensions.json", "", "JSON (*.json)")
+    if chosen:
+        source = Path(chosen)
+if source.exists():
+    generate(source)
+
