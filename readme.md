@@ -1,5 +1,7 @@
 # USB Pocket Console
 
+[Release branch](https://github.com/Wendellee/USB-Pocket-Console/tree/release)
+
 ## PCB
 
 ### Top
@@ -17,3 +19,7 @@
 ### Top Profile
 
 ![PCB top profile](<PCB/Top Profile.jpg>)
+
+## 3D Enclosure
+
+![3D enclosure preview](<3D/Enclosure-v0.1/Enclosure_Preview.png>)
