@@ -1,0 +1,41 @@
+# User-maintained extension supported by the e2 studio generated makefiles.
+# Discover application sources recursively after a directory reorganization,
+# even before the IDE has regenerated its per-directory subdir.mk files.
+# Build from Debug/ or Release/ with the IDE's existing makefile/toolchain.
+.DEFAULT_GOAL := all
+
+# Cover the project's module layout without recursive directory expansion.
+APP_C_SRCS := $(wildcard ../src/*.c ../src/*/*.c ../src/*/*/*.c ../src/*/*/*/*.c)
+APP_OBJS := $(patsubst ../%.c,./%.o,$(APP_C_SRCS))
+APP_DEPS := $(APP_OBJS:.o=.d)
+
+# Pick up newly FSP-generated driver modules (e.g. r_icu) when the generated
+# top-level makefile still predates Generate Project Content.
+FSP_MODULE_C_SRCS := $(wildcard ../ra/fsp/src/*/*.c)
+FSP_EXTRA_C_SRCS := $(filter-out $(patsubst ./%.o,../%.c,$(OBJS)) $(patsubst %.o,../%.c,$(OBJS)),$(FSP_MODULE_C_SRCS))
+FSP_EXTRA_OBJS := $(patsubst ../%.c,./%.o,$(FSP_EXTRA_C_SRCS))
+
+# Replace the old generated application lists rather than adding duplicates.
+OBJS := $(filter-out ./src/% src/%,$(OBJS)) $(APP_OBJS) $(FSP_EXTRA_OBJS)
+C_SRCS := $(filter-out ../src/%,$(C_SRCS)) $(APP_C_SRCS) $(FSP_EXTRA_C_SRCS)
+C_DEPS := $(filter-out ./src/% src/%,$(C_DEPS)) $(APP_DEPS) $(FSP_EXTRA_OBJS:.o=.d)
+
+APP_FLAGS := -mcpu=cortex-m33 -mthumb -mfloat-abi=hard -mfpu=fpv5-sp-d16 \
+ -O2 -g -fsigned-char -ffunction-sections -fdata-sections -fno-strict-aliasing \
+ -Wall -Wextra -Wconversion -Wshadow -Wmissing-declarations \
+ -D_RENESAS_RA_ -D_RA_CORE=CM33 -D_RA_ORDINAL=1 \
+ -I../src -I. -I../ra_gen -I../ra_cfg/fsp_cfg -I../ra_cfg/fsp_cfg/bsp \
+ -I../ra/fsp/inc -I../ra/fsp/inc/api -I../ra/fsp/inc/instances \
+ -I../ra/arm/CMSIS_6/CMSIS/Core/Include -std=c99 \
+ -Wno-stringop-overflow -Wno-format-truncation --param=min-pagesize=0
+
+# Directory creation must precede compilation of newly nested source files.
+$(APP_OBJS): ./src/%.o: ../src/%.c
+	@mkdir -p "$(@D)"
+	arm-none-eabi-gcc $(APP_FLAGS) -MMD -MP -MF"$(@:.o=.d)" -MT"$@" -c "$<" -o "$@"
+
+ra/fsp/src/%.o: ../ra/fsp/src/%.c
+	@mkdir -p "$(@D)"
+	arm-none-eabi-gcc $(APP_FLAGS) -MMD -MP -MF"$(@:.o=.d)" -MT"$@" -c "$<" -o "$@"
+
+-include $(APP_DEPS) $(FSP_EXTRA_OBJS:.o=.d)

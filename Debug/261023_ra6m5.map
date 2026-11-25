@@ -1,0 +1,2323 @@
+Archive member included to satisfy reference by file (symbol)
+
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-exit.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crt0.o (exit)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-exit.o) (__stdio_exit_handler)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fwalk.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o) (_fwalk_sglue)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o) (__sread)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memset.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crt0.o (memset)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-closer.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o) (_close_r)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-reent.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-closer.o) (errno)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-impure.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-reent.o) (_impure_ptr)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lseekr.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o) (_lseek_r)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-readr.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o) (_read_r)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-writer.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o) (_write_r)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-errno.o)
+                              ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o (__errno)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-init.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crt0.o (__libc_init_array)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o) (__retarget_lock_init_recursive)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+                              ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o (memcpy)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-freer.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-reent.o) (_free_r)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mallocr.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o) (_malloc_r)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mlock.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-freer.o) (__malloc_lock)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fflush.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o) (_fflush_r)
+E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-sbrkr.o)
+                              E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mallocr.o) (_sbrk_r)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crti.o
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crti.o
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crti.o
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .rodata.all_implied_fbits
+                0x00000000       0x24 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .data.__dso_handle
+                0x00000000        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .text          0x00000000       0x7c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crt0.o
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crt0.o
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crt0.o
+ .ARM.extab     0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crt0.o
+ .ARM.exidx     0x00000000       0x10 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crt0.o
+ .debug_line_str
+                0x00000000       0xda E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crt0.o
+ .ARM.attributes
+                0x00000000       0x24 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crt0.o
+ .text          0x00000000        0x0 ./ra_gen/common_data.o
+ .data          0x00000000        0x0 ./ra_gen/common_data.o
+ .bss           0x00000000        0x0 ./ra_gen/common_data.o
+ .text.g_common_init
+                0x00000000        0x4 ./ra_gen/common_data.o
+ .rodata.g_ioport
+                0x00000000        0xc ./ra_gen/common_data.o
+ .rodata.g_center_irq14
+                0x00000000        0xc ./ra_gen/common_data.o
+ .rodata.g_center_irq14_cfg
+                0x00000000       0x14 ./ra_gen/common_data.o
+ .rodata.g_center_irq14_ext_cfg
+                0x00000000        0x1 ./ra_gen/common_data.o
+ .bss.g_center_irq14_ctrl
+                0x00000000       0x10 ./ra_gen/common_data.o
+ .rodata.g_up_irq15
+                0x00000000        0xc ./ra_gen/common_data.o
+ .rodata.g_up_irq15_cfg
+                0x00000000       0x14 ./ra_gen/common_data.o
+ .rodata.g_up_irq15_ext_cfg
+                0x00000000        0x1 ./ra_gen/common_data.o
+ .bss.g_up_irq15_ctrl
+                0x00000000       0x10 ./ra_gen/common_data.o
+ .rodata.g_down_irq10
+                0x00000000        0xc ./ra_gen/common_data.o
+ .rodata.g_down_irq10_cfg
+                0x00000000       0x14 ./ra_gen/common_data.o
+ .rodata.g_down_irq10_ext_cfg
+                0x00000000        0x1 ./ra_gen/common_data.o
+ .bss.g_down_irq10_ctrl
+                0x00000000       0x10 ./ra_gen/common_data.o
+ .rodata.g_left_irq11
+                0x00000000        0xc ./ra_gen/common_data.o
+ .rodata.g_left_irq11_cfg
+                0x00000000       0x14 ./ra_gen/common_data.o
+ .rodata.g_left_irq11_ext_cfg
+                0x00000000        0x1 ./ra_gen/common_data.o
+ .bss.g_left_irq11_ctrl
+                0x00000000       0x10 ./ra_gen/common_data.o
+ .rodata.g_right_irq4
+                0x00000000        0xc ./ra_gen/common_data.o
+ .rodata.g_right_irq4_cfg
+                0x00000000       0x14 ./ra_gen/common_data.o
+ .rodata.g_right_irq4_ext_cfg
+                0x00000000        0x1 ./ra_gen/common_data.o
+ .bss.g_right_irq4_ctrl
+                0x00000000       0x10 ./ra_gen/common_data.o
+ .text          0x00000000        0x0 ./ra_gen/hal_data.o
+ .data          0x00000000        0x0 ./ra_gen/hal_data.o
+ .bss           0x00000000        0x0 ./ra_gen/hal_data.o
+ .text.g_hal_init
+                0x00000000        0x4 ./ra_gen/hal_data.o
+ .rodata.g_spi_lcd
+                0x00000000        0xc ./ra_gen/hal_data.o
+ .text          0x00000000        0x0 ./ra_gen/main.o
+ .data          0x00000000        0x0 ./ra_gen/main.o
+ .bss           0x00000000        0x0 ./ra_gen/main.o
+ .text          0x00000000        0x0 ./ra_gen/pin_data.o
+ .data          0x00000000        0x0 ./ra_gen/pin_data.o
+ .bss           0x00000000        0x0 ./ra_gen/pin_data.o
+ .text          0x00000000        0x0 ./ra_gen/vector_data.o
+ .data          0x00000000        0x0 ./ra_gen/vector_data.o
+ .bss           0x00000000        0x0 ./ra_gen/vector_data.o
+ .text          0x00000000        0x0 ./ra/fsp/src/r_spi/r_spi.o
+ .data          0x00000000        0x0 ./ra/fsp/src/r_spi/r_spi.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/r_spi/r_spi.o
+ .text.R_SPI_CallbackSet
+                0x00000000       0x10 ./ra/fsp/src/r_spi/r_spi.o
+ .text.R_SPI_Read
+                0x00000000       0x1c ./ra/fsp/src/r_spi/r_spi.o
+ .text.R_SPI_WriteRead
+                0x00000000       0x10 ./ra/fsp/src/r_spi/r_spi.o
+ .text.R_SPI_CalculateBitrate
+                0x00000000       0x84 ./ra/fsp/src/r_spi/r_spi.o
+ .text.spi_rx_dmac_callback
+                0x00000000       0x1c ./ra/fsp/src/r_spi/r_spi.o
+ .text.spi_tx_dmac_callback
+                0x00000000       0x54 ./ra/fsp/src/r_spi/r_spi.o
+ .rodata.g_spi_on_spi
+                0x00000000       0x18 ./ra/fsp/src/r_spi/r_spi.o
+ .text          0x00000000        0x0 ./ra/fsp/src/r_ioport/r_ioport.o
+ .data          0x00000000        0x0 ./ra/fsp/src/r_ioport/r_ioport.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.R_IOPORT_Close
+                0x00000000        0xc ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.R_IOPORT_PortRead
+                0x00000000       0x14 ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.R_IOPORT_PortWrite
+                0x00000000       0x1c ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.R_IOPORT_PortDirectionSet
+                0x00000000       0x2c ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.R_IOPORT_PortEventInputRead
+                0x00000000       0x18 ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.R_IOPORT_PinEventInputRead
+                0x00000000       0x34 ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.R_IOPORT_PortEventOutputWrite
+                0x00000000       0x1c ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.R_IOPORT_PinEventOutputWrite
+                0x00000000       0x34 ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.R_IOPORT_PinsCfg
+                0x00000000        0xc ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.R_IOPORT_PinCfg
+                0x00000000       0xa8 ./ra/fsp/src/r_ioport/r_ioport.o
+ .rodata.g_ioport_on_ioport
+                0x00000000       0x34 ./ra/fsp/src/r_ioport/r_ioport.o
+ .text          0x00000000        0x0 ./ra/fsp/src/r_icu/r_icu.o
+ .data          0x00000000        0x0 ./ra/fsp/src/r_icu/r_icu.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/r_icu/r_icu.o
+ .text.R_ICU_ExternalIrqCallbackSet
+                0x00000000        0xc ./ra/fsp/src/r_icu/r_icu.o
+ .rodata.g_external_irq_on_icu
+                0x00000000       0x14 ./ra/fsp/src/r_icu/r_icu.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .text.bsp_prv_operating_mode_set
+                0x00000000       0x60 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .text.bsp_prv_prepare_pll
+                0x00000000       0x14 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .text.bsp_prv_clock_dividers_set
+                0x00000000        0xc ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .text.bsp_prv_clock_set
+                0x00000000       0xc4 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .text.R_BSP_SubClockStabilizeWait
+                0x00000000        0x8 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .text.R_BSP_OctaclkUpdate
+                0x00000000      0x108 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .text.R_BSP_SourceClockHzGet
+                0x00000000        0xc ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .text.R_FSP_VersionGet
+                0x00000000       0x10 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .text.__assert_func
+                0x00000000        0x4 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .text.R_BSP_GroupIrqWrite
+                0x00000000       0x10 ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_guard.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_guard.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_guard.o
+ .debug_info    0x00000000       0x7a ./ra/fsp/src/bsp/mcu/all/bsp_guard.o
+ .debug_abbrev  0x00000000       0x26 ./ra/fsp/src/bsp/mcu/all/bsp_guard.o
+ .debug_aranges
+                0x00000000       0x18 ./ra/fsp/src/bsp/mcu/all/bsp_guard.o
+ .debug_line    0x00000000       0x46 ./ra/fsp/src/bsp/mcu/all/bsp_guard.o
+ .debug_str     0x00000000      0x1d7 ./ra/fsp/src/bsp/mcu/all/bsp_guard.o
+ .comment       0x00000000       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_guard.o
+ .ARM.attributes
+                0x00000000       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_guard.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_ipc.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_ipc.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_ipc.o
+ .debug_info    0x00000000       0x7a ./ra/fsp/src/bsp/mcu/all/bsp_ipc.o
+ .debug_abbrev  0x00000000       0x26 ./ra/fsp/src/bsp/mcu/all/bsp_ipc.o
+ .debug_aranges
+                0x00000000       0x18 ./ra/fsp/src/bsp/mcu/all/bsp_ipc.o
+ .debug_line    0x00000000       0x44 ./ra/fsp/src/bsp/mcu/all/bsp_ipc.o
+ .debug_str     0x00000000      0x1d5 ./ra/fsp/src/bsp/mcu/all/bsp_ipc.o
+ .comment       0x00000000       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_ipc.o
+ .ARM.attributes
+                0x00000000       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_ipc.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .rodata.g_interrupt_event_link_select
+                0x00000000       0x12 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_macl.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_macl.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_macl.o
+ .debug_info    0x00000000       0x7a ./ra/fsp/src/bsp/mcu/all/bsp_macl.o
+ .debug_abbrev  0x00000000       0x26 ./ra/fsp/src/bsp/mcu/all/bsp_macl.o
+ .debug_aranges
+                0x00000000       0x18 ./ra/fsp/src/bsp/mcu/all/bsp_macl.o
+ .debug_line    0x00000000       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_macl.o
+ .debug_str     0x00000000      0x1d6 ./ra/fsp/src/bsp/mcu/all/bsp_macl.o
+ .comment       0x00000000       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_macl.o
+ .ARM.attributes
+                0x00000000       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_macl.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_ospi_b.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_ospi_b.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_ospi_b.o
+ .debug_info    0x00000000       0x7a ./ra/fsp/src/bsp/mcu/all/bsp_ospi_b.o
+ .debug_abbrev  0x00000000       0x26 ./ra/fsp/src/bsp/mcu/all/bsp_ospi_b.o
+ .debug_aranges
+                0x00000000       0x18 ./ra/fsp/src/bsp/mcu/all/bsp_ospi_b.o
+ .debug_line    0x00000000       0x47 ./ra/fsp/src/bsp/mcu/all/bsp_ospi_b.o
+ .debug_str     0x00000000      0x1d8 ./ra/fsp/src/bsp/mcu/all/bsp_ospi_b.o
+ .comment       0x00000000       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_ospi_b.o
+ .ARM.attributes
+                0x00000000       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_ospi_b.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .text._sbrk    0x00000000       0x30 ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .bss.current_block_offset.0
+                0x00000000        0x4 ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .debug_info    0x00000000      0x14b ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .debug_abbrev  0x00000000       0xda ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .debug_loclists
+                0x00000000       0x4b ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .debug_aranges
+                0x00000000       0x20 ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .debug_rnglists
+                0x00000000       0x13 ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .debug_line    0x00000000      0x203 ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .debug_str     0x00000000      0x249 ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .comment       0x00000000       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .debug_frame   0x00000000       0x28 ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .ARM.attributes
+                0x00000000       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+ .debug_info    0x00000000       0x7a ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+ .debug_abbrev  0x00000000       0x26 ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+ .debug_aranges
+                0x00000000       0x18 ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+ .debug_line    0x00000000       0x46 ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+ .debug_str     0x00000000      0x1d7 ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+ .comment       0x00000000       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+ .ARM.attributes
+                0x00000000       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_security.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_security.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/mcu/all/bsp_security.o
+ .debug_info    0x00000000       0x7a ./ra/fsp/src/bsp/mcu/all/bsp_security.o
+ .debug_abbrev  0x00000000       0x26 ./ra/fsp/src/bsp/mcu/all/bsp_security.o
+ .debug_aranges
+                0x00000000       0x18 ./ra/fsp/src/bsp/mcu/all/bsp_security.o
+ .debug_line    0x00000000       0x49 ./ra/fsp/src/bsp/mcu/all/bsp_security.o
+ .debug_str     0x00000000      0x1da ./ra/fsp/src/bsp/mcu/all/bsp_security.o
+ .comment       0x00000000       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_security.o
+ .ARM.attributes
+                0x00000000       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_security.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .bss.g_heap    0x00000000      0x800 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .text          0x00000000        0x0 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .data          0x00000000        0x0 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .bss           0x00000000        0x0 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .text.R_BSP_WarmStart
+                0x00000000        0x4 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .text          0x00000000        0x0 ./src/hal_entry.o
+ .data          0x00000000        0x0 ./src/hal_entry.o
+ .bss           0x00000000        0x0 ./src/hal_entry.o
+ .text          0x00000000        0x0 ./src/hal_warmstart.o
+ .data          0x00000000        0x0 ./src/hal_warmstart.o
+ .bss           0x00000000        0x0 ./src/hal_warmstart.o
+ .text          0x00000000        0x0 ./src/app/app_keys.o
+ .data          0x00000000        0x0 ./src/app/app_keys.o
+ .bss           0x00000000        0x0 ./src/app/app_keys.o
+ .text          0x00000000        0x0 ./src/app/app_ui.o
+ .data          0x00000000        0x0 ./src/app/app_ui.o
+ .bss           0x00000000        0x0 ./src/app/app_ui.o
+ .text.app_ui_state
+                0x00000000        0x8 ./src/app/app_ui.o
+ .text          0x00000000        0x0 ./src/app/demos/key_demo.o
+ .data          0x00000000        0x0 ./src/app/demos/key_demo.o
+ .bss           0x00000000        0x0 ./src/app/demos/key_demo.o
+ .text.key_demo_init
+                0x00000000       0x30 ./src/app/demos/key_demo.o
+ .text.key_demo_handle_event
+                0x00000000       0x98 ./src/app/demos/key_demo.o
+ .text.key_demo_update
+                0x00000000       0x48 ./src/app/demos/key_demo.o
+ .bss.s_last_blink_ms
+                0x00000000        0x4 ./src/app/demos/key_demo.o
+ .bss.s_blink   0x00000000        0x1 ./src/app/demos/key_demo.o
+ .bss.s_test_mode
+                0x00000000        0x1 ./src/app/demos/key_demo.o
+ .bss.s_wallpaper
+                0x00000000        0x1 ./src/app/demos/key_demo.o
+ .debug_info    0x00000000     0x11a3 ./src/app/demos/key_demo.o
+ .debug_abbrev  0x00000000      0x21f ./src/app/demos/key_demo.o
+ .debug_loclists
+                0x00000000       0xf7 ./src/app/demos/key_demo.o
+ .debug_aranges
+                0x00000000       0x30 ./src/app/demos/key_demo.o
+ .debug_rnglists
+                0x00000000       0x3b ./src/app/demos/key_demo.o
+ .debug_line    0x00000000      0x412 ./src/app/demos/key_demo.o
+ .debug_str     0x00000000     0x3341 ./src/app/demos/key_demo.o
+ .comment       0x00000000       0x45 ./src/app/demos/key_demo.o
+ .debug_frame   0x00000000       0x5c ./src/app/demos/key_demo.o
+ .ARM.attributes
+                0x00000000       0x3a ./src/app/demos/key_demo.o
+ .text          0x00000000        0x0 ./src/app/demos/lcd_demo.o
+ .data          0x00000000        0x0 ./src/app/demos/lcd_demo.o
+ .bss           0x00000000        0x0 ./src/app/demos/lcd_demo.o
+ .text.lcd_demo_show_wallpaper
+                0x00000000       0x50 ./src/app/demos/lcd_demo.o
+ .text          0x00000000        0x0 ./src/app/demos/splash_demo.o
+ .data          0x00000000        0x0 ./src/app/demos/splash_demo.o
+ .bss           0x00000000        0x0 ./src/app/demos/splash_demo.o
+ .text          0x00000000        0x0 ./src/board/keys/key_port.o
+ .data          0x00000000        0x0 ./src/board/keys/key_port.o
+ .bss           0x00000000        0x0 ./src/board/keys/key_port.o
+ .text          0x00000000        0x0 ./src/board/lcd/lcd_port.o
+ .data          0x00000000        0x0 ./src/board/lcd/lcd_port.o
+ .bss           0x00000000        0x0 ./src/board/lcd/lcd_port.o
+ .text          0x00000000        0x0 ./src/components/button/button.o
+ .data          0x00000000        0x0 ./src/components/button/button.o
+ .bss           0x00000000        0x0 ./src/components/button/button.o
+ .text          0x00000000        0x0 ./src/components/lcd/lcd_panel_init.o
+ .data          0x00000000        0x0 ./src/components/lcd/lcd_panel_init.o
+ .bss           0x00000000        0x0 ./src/components/lcd/lcd_panel_init.o
+ .text          0x00000000        0x0 ./src/components/lcd/st7735P3.o
+ .data          0x00000000        0x0 ./src/components/lcd/st7735P3.o
+ .bss           0x00000000        0x0 ./src/components/lcd/st7735P3.o
+ .text.st7735_draw_pixel
+                0x00000000       0x14 ./src/components/lcd/st7735P3.o
+ .text          0x00000000        0x0 ./src/ui/core/ui_manager.o
+ .data          0x00000000        0x0 ./src/ui/core/ui_manager.o
+ .bss           0x00000000        0x0 ./src/ui/core/ui_manager.o
+ .text.ui_manager_open
+                0x00000000       0x40 ./src/ui/core/ui_manager.o
+ .text          0x00000000        0x0 ./src/ui/gfx/font.o
+ .data          0x00000000        0x0 ./src/ui/gfx/font.o
+ .bss           0x00000000        0x0 ./src/ui/gfx/font.o
+ .text          0x00000000        0x0 ./src/ui/gfx/gfx_text.o
+ .data          0x00000000        0x0 ./src/ui/gfx/gfx_text.o
+ .bss           0x00000000        0x0 ./src/ui/gfx/gfx_text.o
+ .text          0x00000000        0x0 ./src/ui/pages/ui_pages.o
+ .data          0x00000000        0x0 ./src/ui/pages/ui_pages.o
+ .bss           0x00000000        0x0 ./src/ui/pages/ui_pages.o
+ .text          0x00000000        0x0 ./src/ui/widgets/ui_label.o
+ .data          0x00000000        0x0 ./src/ui/widgets/ui_label.o
+ .bss           0x00000000        0x0 ./src/ui/widgets/ui_label.o
+ .text          0x00000000        0x0 ./src/ui/widgets/ui_menu.o
+ .data          0x00000000        0x0 ./src/ui/widgets/ui_menu.o
+ .bss           0x00000000        0x0 ./src/ui/widgets/ui_menu.o
+ .text          0x00000000        0x0 ./src/ui/gfx/fonts/ui_fonts.o
+ .data          0x00000000        0x0 ./src/ui/gfx/fonts/ui_fonts.o
+ .bss           0x00000000        0x0 ./src/ui/gfx/fonts/ui_fonts.o
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-exit.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-exit.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-exit.o)
+ .text.exit     0x00000000       0x24 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-exit.o)
+ .debug_frame   0x00000000       0x28 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-exit.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-exit.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.std      0x00000000       0x6c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.stdio_exit_handler
+                0x00000000       0x18 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.cleanup_stdio
+                0x00000000       0x40 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.__fp_lock
+                0x00000000       0x18 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.__fp_unlock
+                0x00000000       0x18 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.global_stdio_init.part.0
+                0x00000000       0x3c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.__sfp_lock_acquire
+                0x00000000        0xc E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.__sfp_lock_release
+                0x00000000        0xc E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.__sfp    0x00000000       0xa4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.__sinit  0x00000000       0x30 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.__fp_lock_all
+                0x00000000       0x1c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text.__fp_unlock_all
+                0x00000000       0x1c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .data.__sglue  0x00000000        0xc E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .bss.__sf      0x00000000      0x138 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .bss.__stdio_exit_handler
+                0x00000000        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .debug_frame   0x00000000      0x144 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-findfp.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fwalk.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fwalk.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fwalk.o)
+ .text._fwalk_sglue
+                0x00000000       0x3c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fwalk.o)
+ .debug_frame   0x00000000       0x34 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fwalk.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fwalk.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o)
+ .text.__sread  0x00000000       0x22 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o)
+ .text.__seofread
+                0x00000000        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o)
+ .text.__swrite
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o)
+ .text.__sseek  0x00000000       0x24 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o)
+ .text.__sclose
+                0x00000000        0x8 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o)
+ .debug_frame   0x00000000       0x88 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-stdio.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memset.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memset.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memset.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-closer.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-closer.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-closer.o)
+ .text._close_r
+                0x00000000       0x20 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-closer.o)
+ .debug_frame   0x00000000       0x2c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-closer.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-closer.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-reent.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-reent.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-reent.o)
+ .text._reclaim_reent
+                0x00000000       0xac E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-reent.o)
+ .bss.errno     0x00000000        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-reent.o)
+ .debug_frame   0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-reent.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-reent.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-impure.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-impure.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-impure.o)
+ .data._impure_ptr
+                0x00000000        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-impure.o)
+ .data._impure_data
+                0x00000000       0x4c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-impure.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-impure.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lseekr.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lseekr.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lseekr.o)
+ .text._lseek_r
+                0x00000000       0x24 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lseekr.o)
+ .debug_frame   0x00000000       0x2c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lseekr.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lseekr.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-readr.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-readr.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-readr.o)
+ .text._read_r  0x00000000       0x24 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-readr.o)
+ .debug_frame   0x00000000       0x2c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-readr.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-readr.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-writer.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-writer.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-writer.o)
+ .text._write_r
+                0x00000000       0x24 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-writer.o)
+ .debug_frame   0x00000000       0x2c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-writer.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-writer.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-errno.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-errno.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-errno.o)
+ .text.__errno  0x00000000        0xc E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-errno.o)
+ .debug_frame   0x00000000       0x20 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-errno.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-errno.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-init.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-init.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-init.o)
+ .text.__libc_init_array
+                0x00000000       0x48 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-init.o)
+ .debug_frame   0x00000000       0x2c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-init.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-init.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_init
+                0x00000000        0x2 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_init_recursive
+                0x00000000        0x2 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_close
+                0x00000000        0x2 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_close_recursive
+                0x00000000        0x2 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_acquire
+                0x00000000        0x2 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_acquire_recursive
+                0x00000000        0x2 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_try_acquire
+                0x00000000        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_try_acquire_recursive
+                0x00000000        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_release
+                0x00000000        0x2 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_release_recursive
+                0x00000000        0x2 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .bss.__lock___arc4random_mutex
+                0x00000000        0x1 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .bss.__lock___dd_hash_mutex
+                0x00000000        0x1 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .bss.__lock___tz_mutex
+                0x00000000        0x1 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .bss.__lock___env_recursive_mutex
+                0x00000000        0x1 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .bss.__lock___malloc_recursive_mutex
+                0x00000000        0x1 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .bss.__lock___at_quick_exit_mutex
+                0x00000000        0x1 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .bss.__lock___atexit_recursive_mutex
+                0x00000000        0x1 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .bss.__lock___sfp_recursive_mutex
+                0x00000000        0x1 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .debug_frame   0x00000000       0xb0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-lock.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-freer.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-freer.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-freer.o)
+ .text._free_r  0x00000000       0x94 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-freer.o)
+ .debug_frame   0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-freer.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-freer.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mallocr.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mallocr.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mallocr.o)
+ .text.sbrk_aligned
+                0x00000000       0x44 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mallocr.o)
+ .text._malloc_r
+                0x00000000      0x100 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mallocr.o)
+ .bss.__malloc_sbrk_start
+                0x00000000        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mallocr.o)
+ .bss.__malloc_free_list
+                0x00000000        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mallocr.o)
+ .debug_frame   0x00000000       0x50 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mallocr.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mallocr.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mlock.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mlock.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mlock.o)
+ .text.__malloc_lock
+                0x00000000        0xc E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mlock.o)
+ .text.__malloc_unlock
+                0x00000000        0xc E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mlock.o)
+ .debug_frame   0x00000000       0x30 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mlock.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-mlock.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fflush.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fflush.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fflush.o)
+ .text.__sflush_r
+                0x00000000      0x108 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fflush.o)
+ .text._fflush_r
+                0x00000000       0x50 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fflush.o)
+ .text.fflush   0x00000000       0x28 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fflush.o)
+ .debug_frame   0x00000000       0x5c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fflush.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-fflush.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-sbrkr.o)
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-sbrkr.o)
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-sbrkr.o)
+ .text._sbrk_r  0x00000000       0x20 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-sbrkr.o)
+ .debug_frame   0x00000000       0x2c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-sbrkr.o)
+ .ARM.attributes
+                0x00000000       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-sbrkr.o)
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtend.o
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtend.o
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtend.o
+ .rodata.all_implied_fbits
+                0x00000000       0x24 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtend.o
+ .eh_frame      0x00000000        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtend.o
+ .text          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtn.o
+ .data          0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtn.o
+ .bss           0x00000000        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtn.o
+ .init          0x00000000        0x8 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtn.o
+ .fini          0x00000000        0x8 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtn.o
+ .ARM.attributes
+                0x00000000       0x26 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtn.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x20000000         0x00080000         xrw
+FLASH            0x00000000         0x00200000         xr
+DATA_FLASH       0x08000000         0x00002000         xr
+QSPI_FLASH       0x60000000         0x04000000         xr
+OSPI0_CS0        0x68000000         0x08000000         xrw
+OSPI0_CS1        0x70000000         0x10000000         xr
+OPTION_SETTING_OFS0 0x0100a100         0x00000004         r
+OPTION_SETTING_DUALSEL 0x0100a110         0x00000004         r
+OPTION_SETTING_OFS1 0x0100a180         0x00000004         r
+OPTION_SETTING_BANKSEL 0x0100a190         0x00000004         r
+OPTION_SETTING_BPS 0x0100a1c0         0x00000010         r
+OPTION_SETTING_PBPS 0x0100a1e0         0x00000010         r
+OPTION_SETTING_OFS1_SEC 0x0100a200         0x00000004         r
+OPTION_SETTING_BANKSEL_SEC 0x0100a210         0x00000004         r
+OPTION_SETTING_BPS_SEC 0x0100a240         0x00000010         r
+OPTION_SETTING_PBPS_SEC 0x0100a260         0x00000010         r
+OPTION_SETTING_OFS1_SEL 0x0100a280         0x00000004         r
+OPTION_SETTING_BANKSEL_SEL 0x0100a290         0x00000004         r
+OPTION_SETTING_BPS_SEL 0x0100a2c0         0x00000010         r
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crti.o
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crt0.o
+LOAD ./ra_gen/common_data.o
+LOAD ./ra_gen/hal_data.o
+LOAD ./ra_gen/main.o
+LOAD ./ra_gen/pin_data.o
+LOAD ./ra_gen/vector_data.o
+LOAD ./ra/fsp/src/r_spi/r_spi.o
+LOAD ./ra/fsp/src/r_ioport/r_ioport.o
+LOAD ./ra/fsp/src/r_icu/r_icu.o
+LOAD ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_guard.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_ipc.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_macl.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_ospi_b.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+LOAD ./ra/fsp/src/bsp/mcu/all/bsp_security.o
+LOAD ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+LOAD ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+LOAD ./src/hal_entry.o
+LOAD ./src/hal_warmstart.o
+LOAD ./src/app/app_keys.o
+LOAD ./src/app/app_ui.o
+LOAD ./src/app/demos/key_demo.o
+LOAD ./src/app/demos/lcd_demo.o
+LOAD ./src/app/demos/splash_demo.o
+LOAD ./src/board/keys/key_port.o
+LOAD ./src/board/lcd/lcd_port.o
+LOAD ./src/components/button/button.o
+LOAD ./src/components/lcd/lcd_panel_init.o
+LOAD ./src/components/lcd/st7735P3.o
+LOAD ./src/ui/core/ui_manager.o
+LOAD ./src/ui/gfx/font.o
+LOAD ./src/ui/gfx/gfx_text.o
+LOAD ./src/ui/pages/ui_pages.o
+LOAD ./src/ui/widgets/ui_label.o
+LOAD ./src/ui/widgets/ui_menu.o
+LOAD ./src/ui/gfx/fonts/ui_fonts.o
+START GROUP
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libgcc.a
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libc_nano.a
+END GROUP
+START GROUP
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libgcc.a
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libc_nano.a
+END GROUP
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtend.o
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtn.o
+                0x20000000                        RAM_START = 0x20000000
+                0x00080000                        RAM_LENGTH = 0x80000
+                0x00000000                        FLASH_START = 0x0
+                0x00200000                        FLASH_LENGTH = 0x200000
+                0x08000000                        DATA_FLASH_START = 0x8000000
+                0x00002000                        DATA_FLASH_LENGTH = 0x2000
+                0x60000000                        QSPI_FLASH_START = 0x60000000
+                0x04000000                        QSPI_FLASH_LENGTH = 0x4000000
+                0x68000000                        OSPI0_CS0_START = 0x68000000
+                0x08000000                        OSPI0_CS0_LENGTH = 0x8000000
+                0x70000000                        OSPI0_CS1_START = 0x70000000
+                0x10000000                        OSPI0_CS1_LENGTH = 0x10000000
+                0x0100a100                        OPTION_SETTING_OFS0_START = 0x100a100
+                0x00000004                        OPTION_SETTING_OFS0_LENGTH = 0x4
+                0x0100a110                        OPTION_SETTING_DUALSEL_START = 0x100a110
+                0x00000004                        OPTION_SETTING_DUALSEL_LENGTH = 0x4
+                0x0100a180                        OPTION_SETTING_OFS1_START = 0x100a180
+                0x00000004                        OPTION_SETTING_OFS1_LENGTH = 0x4
+                0x0100a190                        OPTION_SETTING_BANKSEL_START = 0x100a190
+                0x00000004                        OPTION_SETTING_BANKSEL_LENGTH = 0x4
+                0x0100a1c0                        OPTION_SETTING_BPS_START = 0x100a1c0
+                0x00000010                        OPTION_SETTING_BPS_LENGTH = 0x10
+                0x0100a1e0                        OPTION_SETTING_PBPS_START = 0x100a1e0
+                0x00000010                        OPTION_SETTING_PBPS_LENGTH = 0x10
+                0x0100a200                        OPTION_SETTING_OFS1_SEC_START = 0x100a200
+                0x00000004                        OPTION_SETTING_OFS1_SEC_LENGTH = 0x4
+                0x0100a210                        OPTION_SETTING_BANKSEL_SEC_START = 0x100a210
+                0x00000004                        OPTION_SETTING_BANKSEL_SEC_LENGTH = 0x4
+                0x0100a240                        OPTION_SETTING_BPS_SEC_START = 0x100a240
+                0x00000010                        OPTION_SETTING_BPS_SEC_LENGTH = 0x10
+                0x0100a260                        OPTION_SETTING_PBPS_SEC_START = 0x100a260
+                0x00000010                        OPTION_SETTING_PBPS_SEC_LENGTH = 0x10
+                0x0100a280                        OPTION_SETTING_OFS1_SEL_START = 0x100a280
+                0x00000004                        OPTION_SETTING_OFS1_SEL_LENGTH = 0x4
+                0x0100a290                        OPTION_SETTING_BANKSEL_SEL_START = 0x100a290
+                0x00000004                        OPTION_SETTING_BANKSEL_SEL_LENGTH = 0x4
+                0x0100a2c0                        OPTION_SETTING_BPS_SEL_START = 0x100a2c0
+                0x00000010                        OPTION_SETTING_BPS_SEL_LENGTH = 0x10
+START GROUP
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libgcc.a
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libc.a
+LOAD E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libm.a
+END GROUP
+
+.qspi_flash.startof
+                0x60000000        0x0
+                0x60000000                        __ddsc_QSPI_FLASH_START = .
+
+.ospi0_cs0.startof
+                0x68000000        0x0
+                0x68000000                        __ddsc_OSPI0_CS0_START = .
+
+__ospi0_cs0_from_qspi_flash$$
+                0x68000000        0x0 load address 0x60000000
+                0x68000000                        __ospi0_cs0_from_qspi_flash$$Base = .
+                0x60000000                        __ospi0_cs0_from_qspi_flash$$Load = LOADADDR (__ospi0_cs0_from_qspi_flash$$)
+ *(.ospi0_cs0_from_qspi_flash)
+ *(.ospi0_cs0_code_from_qspi_flash)
+                0x68000000                        __ospi0_cs0_from_qspi_flash$$Limit = .
+
+.ram.startof    0x20000000        0x0
+                0x20000000                        __ddsc_RAM_START = .
+
+__ram_dtc_vector$$
+                0x20000000        0x0
+                0x20000000                        __ram_dtc_vector$$Base = .
+ *(.fsp_dtc_vector_table)
+                0x20000000                        __ram_dtc_vector$$Limit = .
+
+__ram_from_qspi_flash$$
+                0x20000000        0x0 load address 0x60000000
+                0x20000000                        __ram_from_qspi_flash$$Base = .
+                0x60000000                        __ram_from_qspi_flash$$Load = LOADADDR (__ram_from_qspi_flash$$)
+ *(.ram_from_qspi_flash)
+ *(.ram_code_from_qspi_flash)
+                0x20000000                        __ram_from_qspi_flash$$Limit = .
+
+__qspi_flash_readonly$$
+                0x60000000        0x0
+                0x60000000                        __qspi_flash_readonly$$Base = .
+ *(.qspi_flash)
+ *(.qspi_flash_code)
+                0x60000000                        __qspi_flash_readonly$$Limit = .
+
+__qspi_flash_noinit$$
+                0x60000000        0x0
+                0x60000000                        __qspi_flash_noinit$$Base = .
+ *(.qspi_flash_noinit)
+                0x60000000                        __qspi_flash_noinit$$Limit = .
+
+.qspi_flash.endof
+                0x60000000        0x0
+                0x60000000                        __ddsc_QSPI_FLASH_END = .
+
+.ospi0_cs1.startof
+                0x70000000        0x0
+                0x70000000                        __ddsc_OSPI0_CS1_START = .
+
+__ospi0_cs0_from_ospi0_cs1$$
+                0x68000000        0x0 load address 0x70000000
+                0x68000000                        __ospi0_cs0_from_ospi0_cs1$$Base = .
+                0x70000000                        __ospi0_cs0_from_ospi0_cs1$$Load = LOADADDR (__ospi0_cs0_from_ospi0_cs1$$)
+ *(.ospi0_cs0_from_ospi0_cs1)
+ *(.ospi0_cs0_code_from_ospi0_cs1)
+                0x68000000                        __ospi0_cs0_from_ospi0_cs1$$Limit = .
+
+__ram_from_ospi0_cs1$$
+                0x20000000        0x0 load address 0x70000000
+                0x20000000                        __ram_from_ospi0_cs1$$Base = .
+                0x70000000                        __ram_from_ospi0_cs1$$Load = LOADADDR (__ram_from_ospi0_cs1$$)
+ *(.ram_from_ospi0_cs1)
+ *(.ram_code_from_ospi0_cs1)
+                0x20000000                        __ram_from_ospi0_cs1$$Limit = .
+
+__ospi0_cs1_readonly$$
+                0x70000000        0x0
+                0x70000000                        __ospi0_cs1_readonly$$Base = .
+ *(.ospi0_cs1)
+ *(.ospi0_cs1_code)
+                0x70000000                        __ospi0_cs1_readonly$$Limit = .
+
+__ospi0_cs1_noinit$$
+                0x70000000        0x0
+                0x70000000                        __ospi0_cs1_noinit$$Base = .
+ *(.ospi0_cs1_noinit)
+                0x70000000                        __ospi0_cs1_noinit$$Limit = .
+
+.ospi0_cs1.endof
+                0x70000000        0x0
+                0x70000000                        __ddsc_OSPI0_CS1_END = .
+
+.data_flash.startof
+                0x08000000        0x0
+                0x08000000                        __ddsc_DATA_FLASH_START = .
+
+__ospi0_cs0_from_data_flash$$
+                0x68000000        0x0 load address 0x08000000
+                0x68000000                        __ospi0_cs0_from_data_flash$$Base = .
+                0x08000000                        __ospi0_cs0_from_data_flash$$Load = LOADADDR (__ospi0_cs0_from_data_flash$$)
+ *(.ospi0_cs0_from_data_flash)
+ *(.ospi0_cs0_code_from_data_flash)
+                0x68000000                        __ospi0_cs0_from_data_flash$$Limit = .
+
+__ram_from_data_flash$$
+                0x20000000        0x0 load address 0x08000000
+                0x20000000                        __ram_from_data_flash$$Base = .
+                0x08000000                        __ram_from_data_flash$$Load = LOADADDR (__ram_from_data_flash$$)
+ *(.ram_from_data_flash)
+ *(.ram_code_from_data_flash)
+                0x20000000                        __ram_from_data_flash$$Limit = .
+
+__data_flash_readonly$$
+                0x08000000        0x0
+                0x08000000                        __data_flash_readonly$$Base = .
+ *(.data_flash)
+ *(.data_flash_code)
+                0x08000000                        __data_flash_readonly$$Limit = .
+
+__data_flash_noinit$$
+                0x08000000        0x0
+                0x08000000                        __data_flash_noinit$$Base = .
+ *(.data_flash_noinit)
+                0x08000000                        __data_flash_noinit$$Limit = .
+
+.data_flash.endof
+                0x08000000        0x0
+                0x08000000                        __ddsc_DATA_FLASH_END = .
+
+.flash.startof  0x00000000        0x0
+                0x00000000                        __ddsc_FLASH_START = .
+
+__flash_vectors$$
+                0x00000000       0x64
+                0x00000000                        __flash_vectors$$Base = .
+                0x00000000                        _VECTORS = .
+ *(.fixed_vectors)
+ .fixed_vectors
+                0x00000000       0x40 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+                0x00000000                __Vectors
+ *(.application_vectors)
+ .application_vectors
+                0x00000040       0x24 ./ra_gen/vector_data.o
+                0x00000040                g_vector_table
+                0x00000064                        __flash_vectors$$Limit = .
+
+__flash_noinit$$
+                0x00000064        0x0
+                0x00000064                        __flash_noinit$$Base = .
+ *(.flash_noinit)
+                0x00000064                        __flash_noinit$$Limit = .
+
+__ospi0_cs0_from_flash$$
+                0x68000000        0x0 load address 0x00000064
+                0x68000000                        __ospi0_cs0_from_flash$$Base = .
+                0x00000064                        __ospi0_cs0_from_flash$$Load = LOADADDR (__ospi0_cs0_from_flash$$)
+ *(.ospi0_cs0_from_flash)
+ *(.ospi0_cs0_code_from_flash)
+                0x68000000                        __ospi0_cs0_from_flash$$Limit = .
+
+__ospi0_cs0_noinit_nocache$$
+                0x68000000        0x0 load address 0x00000080
+                0x68000000                        __ospi0_cs0_noinit_nocache$$Base = .
+ *(.ospi0_cs0_noinit_nocache)
+                0x68000000                        __ospi0_cs0_noinit_nocache$$Limit = .
+
+__ospi0_cs0_zero_nocache$$
+                0x68000000        0x0 load address 0x00000064
+                0x68000000                        __ospi0_cs0_zero_nocache$$Base = .
+ *(.ospi0_cs0_nocache)
+                0x68000000                        . = ALIGN (0x20)
+                0x68000000                        __ospi0_cs0_zero_nocache$$Limit = .
+
+__ospi0_cs0_noinit$$
+                0x68000000        0x0 load address 0x00000064
+                0x68000000                        __ospi0_cs0_noinit$$Base = .
+ *(.ospi0_cs0_noinit)
+                0x68000000                        __ospi0_cs0_noinit$$Limit = .
+
+__ospi0_cs0_zero$$
+                0x68000000        0x0 load address 0x00000064
+                0x68000000                        __ospi0_cs0_zero$$Base = .
+ *(.ospi0_cs0)
+                0x68000000                        __ospi0_cs0_zero$$Limit = .
+
+.ospi0_cs0.endof
+                0x68000000        0x0
+                0x68000000                        __ddsc_OSPI0_CS0_END = .
+
+__ram_from_flash$$
+                0x20000000        0x0 load address 0x00000064
+                0x20000000                        __ram_from_flash$$Base = .
+                0x00000064                        __ram_from_flash$$Load = LOADADDR (__ram_from_flash$$)
+ *(.ram_from_flash)
+ *(.ram_code_from_flash)
+ *(.data*)
+ *(vtable)
+                0x20000000                        __ram_from_flash$$Limit = .
+
+__ram_noinit_nocache$$
+                0x20000000        0x0 load address 0x00000080
+                0x20000000                        __ram_noinit_nocache$$Base = .
+ *(.ram_noinit_nocache)
+                0x20000000                        __ram_noinit_nocache$$Limit = .
+
+__ram_zero_nocache$$
+                0x20000000        0x0 load address 0x00000064
+                0x20000000                        __ram_zero_nocache$$Base = .
+ *(.bss.*_fsp_nocache)
+ *(.ram_nocache)
+                0x20000000                        . = ALIGN (0x20)
+                0x20000000                        __ram_zero_nocache$$Limit = .
+
+__ram_noinit$$  0x20000000      0x81c load address 0x00000064
+                0x20000000                        __ram_noinit$$Base = .
+ *(.bss.g_heap)
+ *(.bss.g_main_stack)
+ .bss.g_main_stack
+                0x20000000      0x800 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+                0x20000000                g_main_stack
+ *(.ram_noinit)
+ .ram_noinit    0x20000800       0x1c ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ *(.noinit)
+                0x2000081c                        __ram_noinit$$Limit = .
+
+__ram_zero$$    0x2000081c      0x43c load address 0x00000064
+                0x2000081c                        __ram_zero$$Base = .
+ *(.ram)
+ *(.bss*)
+ .bss.completed.1
+                0x2000081c        0x1 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ *fill*         0x2000081d        0x3 
+ .bss.object.0  0x20000820       0x18 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .bss.g_ioport_ctrl
+                0x20000838        0x8 ./ra_gen/common_data.o
+                0x20000838                g_ioport_ctrl
+ .bss.g_spi_lcd_ctrl
+                0x20000840       0x30 ./ra_gen/hal_data.o
+                0x20000840                g_spi_lcd_ctrl
+ .bss.dummy_tx.0
+                0x20000870        0x4 ./ra/fsp/src/r_spi/r_spi.o
+ .bss.dummy_rx.1
+                0x20000874        0x4 ./ra/fsp/src/r_spi/r_spi.o
+ .bss.g_bsp_group_irq_sources
+                0x20000878       0x40 ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+                0x20000878                g_bsp_group_irq_sources
+ .bss.g_protect_pfswe_counter
+                0x200008b8        0x4 ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+                0x200008b8                g_protect_pfswe_counter
+ .bss.gp_renesas_isr_context
+                0x200008bc       0x24 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+                0x200008bc                gp_renesas_isr_context
+ .bss.g_protect_counters
+                0x200008e0        0xa ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+                0x200008e0                g_protect_counters
+ *fill*         0x200008ea        0x2 
+ .bss.SystemCoreClock
+                0x200008ec        0x4 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+                0x200008ec                SystemCoreClock
+ .bss.s_splash_active
+                0x200008f0        0x1 ./src/hal_entry.o
+ *fill*         0x200008f1        0x3 
+ .bss.s_key_stats
+                0x200008f4       0x3c ./src/hal_entry.o
+ .bss.s_key_test_result
+                0x20000930        0x4 ./src/hal_entry.o
+ .bss.s_lcd_test_result
+                0x20000934        0x4 ./src/hal_entry.o
+ .bss.s_lcd_test_stage
+                0x20000938        0x4 ./src/hal_entry.o
+ .bss.s_initialized
+                0x2000093c        0x1 ./src/app/app_keys.o
+ *fill*         0x2000093d        0x3 
+ .bss.s_stats   0x20000940       0x3c ./src/app/app_keys.o
+ .bss.s_queue   0x2000097c       0x84 ./src/app/app_keys.o
+ .bss.s_buttons
+                0x20000a00       0x8c ./src/app/app_keys.o
+ .bss.s_preview
+                0x20000a8c        0x1 ./src/app/app_ui.o
+ *fill*         0x20000a8d        0x3 
+ .bss.s_drawn_location
+                0x20000a90        0x3 ./src/app/app_ui.o
+ *fill*         0x20000a93        0x1 
+ .bss.s_drawn_revision
+                0x20000a94        0x4 ./src/app/app_ui.o
+ .bss.s_ui      0x20000a98       0x28 ./src/app/app_ui.o
+ .bss.s_splash  0x20000ac0       0x20 ./src/app/demos/splash_demo.o
+ .bss.s_tick_divider
+                0x20000ae0        0x1 ./src/board/keys/key_port.o
+ .bss.s_open    0x20000ae1        0x1 ./src/board/keys/key_port.o
+ *fill*         0x20000ae2        0x2 
+ .bss.s_irq_count
+                0x20000ae4        0x4 ./src/board/keys/key_port.o
+ .bss.s_irq_mask
+                0x20000ae8        0x4 ./src/board/keys/key_port.o
+ .bss.s_now_ms  0x20000aec        0x4 ./src/board/keys/key_port.o
+ .bss.s_service
+                0x20000af0        0x4 ./src/board/keys/key_port.o
+ .bss.s_tick_owned
+                0x20000af4        0x1 ./src/board/keys/key_port.o
+ .bss.s_open_count
+                0x20000af5        0x1 ./src/board/keys/key_port.o
+ *fill*         0x20000af6        0x2 
+ .bss.s_irq_ctrl
+                0x20000af8       0x50 ./src/board/keys/key_port.o
+ .bss.s_gpio_result
+                0x20000b48        0x4 ./src/board/lcd/lcd_port.o
+ .bss.s_write_active
+                0x20000b4c        0x1 ./src/board/lcd/lcd_port.o
+ .bss.s_spi_open
+                0x20000b4d        0x1 ./src/board/lcd/lcd_port.o
+ *fill*         0x20000b4e        0x2 
+ .bss.s_spi_result
+                0x20000b50        0x4 ./src/board/lcd/lcd_port.o
+ .bss.s_spi_state
+                0x20000b54        0x1 ./src/board/lcd/lcd_port.o
+ *fill*         0x20000b55        0x3 
+ .bss.s_row     0x20000b58      0x100 ./src/ui/gfx/gfx_text.o
+                0x20000c58                        __ram_zero$$Limit = .
+
+__ram_thread_stack$$
+                0x20000c58        0x0 load address 0x00000068
+                0x20000c58                        __ram_thread_stack$$Base = .
+ *(.stack?*)
+                0x20000c58                        __ram_thread_stack$$Limit = .
+
+.ram.endof      0x20001000        0x0
+                0x20001000                        __ddsc_RAM_END = .
+
+.ram.flat_nsc   0x20001000        0x0
+                0x20001000                        __ddsc_RAM_NSC = .
+
+__flash_readonly$$
+                0x00000064    0x22360
+                0x00000064                        __flash_readonly$$Base = .
+ *(.flash)
+ *(.flash_code)
+ *(.text*)
+ .text.deregister_tm_clones
+                0x00000064       0x1c E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .text.register_tm_clones
+                0x00000080       0x28 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .text.__do_global_dtors_aux
+                0x000000a8       0x28 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .text.frame_dummy
+                0x000000d0       0x24 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .text.startup.main
+                0x000000f4        0xc ./ra_gen/main.o
+                0x000000f4                main
+ .text.R_SPI_Close
+                0x00000100       0xc8 ./ra/fsp/src/r_spi/r_spi.o
+                0x00000100                R_SPI_Close
+ .text.r_spi_write_read_common
+                0x000001c8      0x210 ./ra/fsp/src/r_spi/r_spi.o
+ .text.R_SPI_Write
+                0x000003d8       0x18 ./ra/fsp/src/r_spi/r_spi.o
+                0x000003d8                R_SPI_Write
+ .text.r_spi_transmit
+                0x000003f0       0x70 ./ra/fsp/src/r_spi/r_spi.o
+ .text.r_spi_call_callback
+                0x00000460       0x40 ./ra/fsp/src/r_spi/r_spi.o
+ .text.R_SPI_Open
+                0x000004a0      0x328 ./ra/fsp/src/r_spi/r_spi.o
+                0x000004a0                R_SPI_Open
+ .text.spi_rxi_isr
+                0x000007c8       0x98 ./ra/fsp/src/r_spi/r_spi.o
+                0x000007c8                spi_rxi_isr
+ .text.spi_txi_isr
+                0x00000860       0xa8 ./ra/fsp/src/r_spi/r_spi.o
+                0x00000860                spi_txi_isr
+ .text.spi_tei_isr
+                0x00000908       0xe8 ./ra/fsp/src/r_spi/r_spi.o
+                0x00000908                spi_tei_isr
+ .text.spi_eri_isr
+                0x000009f0       0xe4 ./ra/fsp/src/r_spi/r_spi.o
+                0x000009f0                spi_eri_isr
+ .text.R_IOPORT_PinRead
+                0x00000ad4       0x24 ./ra/fsp/src/r_ioport/r_ioport.o
+                0x00000ad4                R_IOPORT_PinRead
+ .text.R_IOPORT_PinWrite
+                0x00000af8       0x20 ./ra/fsp/src/r_ioport/r_ioport.o
+                0x00000af8                R_IOPORT_PinWrite
+ .text.bsp_vbatt_init
+                0x00000b18       0xe8 ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.r_ioport_pins_config
+                0x00000c00       0xac ./ra/fsp/src/r_ioport/r_ioport.o
+ .text.R_IOPORT_Open
+                0x00000cac       0x14 ./ra/fsp/src/r_ioport/r_ioport.o
+                0x00000cac                R_IOPORT_Open
+ .text.R_ICU_ExternalIrqOpen
+                0x00000cc0       0x80 ./ra/fsp/src/r_icu/r_icu.o
+                0x00000cc0                R_ICU_ExternalIrqOpen
+ .text.R_ICU_ExternalIrqEnable
+                0x00000d40       0x44 ./ra/fsp/src/r_icu/r_icu.o
+                0x00000d40                R_ICU_ExternalIrqEnable
+ .text.R_ICU_ExternalIrqDisable
+                0x00000d84       0x30 ./ra/fsp/src/r_icu/r_icu.o
+                0x00000d84                R_ICU_ExternalIrqDisable
+ .text.R_ICU_ExternalIrqClose
+                0x00000db4       0x4c ./ra/fsp/src/r_icu/r_icu.o
+                0x00000db4                R_ICU_ExternalIrqClose
+ .text.r_icu_isr
+                0x00000e00       0x74 ./ra/fsp/src/r_icu/r_icu.o
+                0x00000e00                r_icu_isr
+ .text.SystemCoreClockUpdate
+                0x00000e74       0x28 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+                0x00000e74                SystemCoreClockUpdate
+ .text.R_BSP_SubClockStabilizeWaitAfterReset
+                0x00000e9c        0x4 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+                0x00000e9c                R_BSP_SubClockStabilizeWaitAfterReset
+ .text.bsp_clock_init
+                0x00000ea0      0x14c ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+                0x00000ea0                bsp_clock_init
+ .text.R_BSP_Init_RTC
+                0x00000fec       0xb0 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+                0x00000fec                R_BSP_Init_RTC
+ .text.bsp_init_internal
+                0x0000109c        0x4 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+                0x0000109c                bsp_init_internal
+                0x0000109c                bsp_init
+ .text.bsp_prv_software_delay_loop
+                0x000010a0        0xc ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+                0x000010a0                bsp_prv_software_delay_loop
+ .text.R_BSP_SoftwareDelay
+                0x000010ac       0x8c ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+                0x000010ac                R_BSP_SoftwareDelay
+ .text.NMI_Handler
+                0x00001138       0x3c ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+                0x00001138                NMI_Handler
+ .text.bsp_irq_cfg
+                0x00001174       0x94 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+                0x00001174                bsp_irq_cfg
+ .text.R_BSP_RegisterProtectEnable
+                0x00001208       0x60 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+                0x00001208                R_BSP_RegisterProtectEnable
+ .text.R_BSP_RegisterProtectDisable
+                0x00001268       0x54 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+                0x00001268                R_BSP_RegisterProtectDisable
+ .text.Default_Handler
+                0x000012bc        0x4 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+                0x000012bc                DebugMon_Handler
+                0x000012bc                HardFault_Handler
+                0x000012bc                PendSV_Handler
+                0x000012bc                UsageFault_Handler
+                0x000012bc                SecureFault_Handler
+                0x000012bc                Default_Handler
+                0x000012bc                MemManage_Handler
+                0x000012bc                SVC_Handler
+                0x000012bc                BusFault_Handler
+ .text.Reset_Handler
+                0x000012c0        0xc ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+                0x000012c0                Reset_Handler
+ .text.SystemRuntimeInit
+                0x000012cc       0x64 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .text.SystemInit
+                0x00001330       0xc0 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+                0x00001330                SystemInit
+ .text.hal_entry
+                0x000013f0      0x1f8 ./src/hal_entry.o
+                0x000013f0                hal_entry
+ .text.R_BSP_WarmStart
+                0x000015e8       0x18 ./src/hal_warmstart.o
+                0x000015e8                R_BSP_WarmStart
+ .text.app_keys_emit
+                0x00001600       0xc8 ./src/app/app_keys.o
+ .text.app_keys_read
+                0x000016c8       0x1c ./src/app/app_keys.o
+ .text.app_keys_service
+                0x000016e4       0x5c ./src/app/app_keys.o
+ .text.app_keys_init
+                0x00001740       0x78 ./src/app/app_keys.o
+                0x00001740                app_keys_init
+ .text.app_keys_get_event
+                0x000017b8       0x58 ./src/app/app_keys.o
+                0x000017b8                app_keys_get_event
+ .text.app_keys_now_ms
+                0x00001810        0x4 ./src/app/app_keys.o
+                0x00001810                app_keys_now_ms
+ .text.app_keys_get_stats
+                0x00001814       0x3c ./src/app/app_keys.o
+                0x00001814                app_keys_get_stats
+ .text.app_ui_init
+                0x00001850       0x24 ./src/app/app_ui.o
+                0x00001850                app_ui_init
+ .text.app_ui_handle_event
+                0x00001874       0xe4 ./src/app/app_ui.o
+                0x00001874                app_ui_handle_event
+ .text.app_ui_update
+                0x00001958      0x1fc ./src/app/app_ui.o
+                0x00001958                app_ui_update
+ .text.lcd_demo_run
+                0x00001b54       0x2c ./src/app/demos/lcd_demo.o
+                0x00001b54                lcd_demo_run
+ .text.lcd_demo_show_profile
+                0x00001b80       0x50 ./src/app/demos/lcd_demo.o
+                0x00001b80                lcd_demo_show_profile
+ .text.lcd_demo_show_photo
+                0x00001bd0       0x48 ./src/app/demos/lcd_demo.o
+                0x00001bd0                lcd_demo_show_photo
+ .text.lcd_demo_show_profile_wire
+                0x00001c18       0x50 ./src/app/demos/lcd_demo.o
+                0x00001c18                lcd_demo_show_profile_wire
+ .text.splash_demo_start
+                0x00001c68       0x90 ./src/app/demos/splash_demo.o
+                0x00001c68                splash_demo_start
+ .text.splash_demo_finished
+                0x00001cf8       0x14 ./src/app/demos/splash_demo.o
+                0x00001cf8                splash_demo_finished
+ .text.splash_demo_update
+                0x00001d0c      0x130 ./src/app/demos/splash_demo.o
+                0x00001d0c                splash_demo_update
+ .text.key_port_irq_callback
+                0x00001e3c       0x60 ./src/board/keys/key_port.o
+                0x00001e3c                key_port_irq_callback
+ .text.key_port_read
+                0x00001e9c       0x40 ./src/board/keys/key_port.o
+                0x00001e9c                key_port_read
+ .text.key_port_deinit
+                0x00001edc       0x64 ./src/board/keys/key_port.o
+                0x00001edc                key_port_deinit
+ .text.key_port_init
+                0x00001f40      0x174 ./src/board/keys/key_port.o
+                0x00001f40                key_port_init
+ .text.key_port_now_ms
+                0x000020b4        0xc ./src/board/keys/key_port.o
+                0x000020b4                key_port_now_ms
+ .text.key_port_irq_count
+                0x000020c0        0xc ./src/board/keys/key_port.o
+                0x000020c0                key_port_irq_count
+ .text.SysTick_Handler
+                0x000020cc       0x50 ./src/board/keys/key_port.o
+                0x000020cc                SysTick_Handler
+ .text.lcd_port_init
+                0x0000211c       0xe0 ./src/board/lcd/lcd_port.o
+                0x0000211c                lcd_port_init
+ .text.lcd_port_spi_write
+                0x000021fc      0x134 ./src/board/lcd/lcd_port.o
+                0x000021fc                lcd_port_spi_write
+ .text.lcd_port_cs
+                0x00002330       0x38 ./src/board/lcd/lcd_port.o
+                0x00002330                lcd_port_cs
+ .text.lcd_port_dc
+                0x00002368       0x38 ./src/board/lcd/lcd_port.o
+                0x00002368                lcd_port_dc
+ .text.lcd_port_reset
+                0x000023a0       0x2c ./src/board/lcd/lcd_port.o
+                0x000023a0                lcd_port_reset
+ .text.lcd_port_delay_ms
+                0x000023cc        0xc ./src/board/lcd/lcd_port.o
+                0x000023cc                lcd_port_delay_ms
+ .text.lcd_spi_callback
+                0x000023d8       0x48 ./src/board/lcd/lcd_port.o
+                0x000023d8                lcd_spi_callback
+ .text.button_init
+                0x00002420       0x54 ./src/components/button/button.o
+                0x00002420                button_init
+ .text.button_needs_service
+                0x00002474       0x14 ./src/components/button/button.o
+                0x00002474                button_needs_service
+ .text.button_process
+                0x00002488      0x144 ./src/components/button/button.o
+                0x00002488                button_process
+ .text.lcd_panel_init
+                0x000025cc       0xe4 ./src/components/lcd/lcd_panel_init.o
+                0x000025cc                lcd_panel_init
+ .text.st7735_write_command
+                0x000026b0       0x30 ./src/components/lcd/st7735P3.o
+                0x000026b0                st7735_write_command
+ .text.st7735_write_data
+                0x000026e0       0x30 ./src/components/lcd/st7735P3.o
+                0x000026e0                st7735_write_data
+ .text.st7735_write_register
+                0x00002710       0x68 ./src/components/lcd/st7735P3.o
+                0x00002710                st7735_write_register
+ .text.st7735_set_window
+                0x00002778       0xc0 ./src/components/lcd/st7735P3.o
+                0x00002778                st7735_set_window
+ .text.st7735_fill_rect
+                0x00002838       0x9c ./src/components/lcd/st7735P3.o
+                0x00002838                st7735_fill_rect
+ .text.ui_manager_init
+                0x000028d4       0x30 ./src/ui/core/ui_manager.o
+                0x000028d4                ui_manager_init
+ .text.ui_manager_input
+                0x00002904      0x2f8 ./src/ui/core/ui_manager.o
+                0x00002904                ui_manager_input
+ .text.ui_manager_item_value
+                0x00002bfc       0xa0 ./src/ui/core/ui_manager.o
+                0x00002bfc                ui_manager_item_value
+ .text.ui_text_measure
+                0x00002c9c       0xfc ./src/ui/gfx/font.o
+                0x00002c9c                ui_text_measure
+ .text.ui_text_render_row
+                0x00002d98      0x1b4 ./src/ui/gfx/font.o
+                0x00002d98                ui_text_render_row
+ .text.gfx_text_draw_region
+                0x00002f4c       0xd0 ./src/ui/gfx/gfx_text.o
+                0x00002f4c                gfx_text_draw_region
+ .text.ui_page_get
+                0x0000301c       0x18 ./src/ui/pages/ui_pages.o
+                0x0000301c                ui_page_get
+ .text.ui_label_draw
+                0x00003034       0x34 ./src/ui/widgets/ui_label.o
+                0x00003034                ui_label_draw
+ .text.ui_menu_draw_row
+                0x00003068      0x138 ./src/ui/widgets/ui_menu.o
+                0x00003068                ui_menu_draw_row
+ .text.ui_menu_draw_header
+                0x000031a0       0x94 ./src/ui/widgets/ui_menu.o
+                0x000031a0                ui_menu_draw_header
+ .text.ui_menu_draw_footer
+                0x00003234       0x68 ./src/ui/widgets/ui_menu.o
+                0x00003234                ui_menu_draw_footer
+ .text.ui_font_11
+                0x0000329c        0x8 ./src/ui/gfx/fonts/ui_fonts.o
+                0x0000329c                ui_font_11
+ .text.ui_font_12
+                0x000032a4        0x8 ./src/ui/gfx/fonts/ui_fonts.o
+                0x000032a4                ui_font_12
+ .text.ui_font_28
+                0x000032ac        0x8 ./src/ui/gfx/fonts/ui_fonts.o
+                0x000032ac                ui_font_28
+ .text.memset   0x000032b4       0x10 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memset.o)
+                0x000032b4                memset
+ .text.memcpy   0x000032c4       0x1a E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+                0x000032c4                memcpy
+ *(.rodata*)
+ *fill*         0x000032de        0x2 
+ .rodata.g_spi_lcd_cfg
+                0x000032e0       0x24 ./ra_gen/hal_data.o
+                0x000032e0                g_spi_lcd_cfg
+ .rodata.g_spi_lcd_ext_cfg
+                0x00003304        0xd ./ra_gen/hal_data.o
+                0x00003304                g_spi_lcd_ext_cfg
+ *fill*         0x00003311        0x3 
+ .rodata.g_bsp_pin_cfg
+                0x00003314        0xc ./ra_gen/pin_data.o
+                0x00003314                g_bsp_pin_cfg
+ .rodata.g_bsp_pin_cfg_data
+                0x00003320      0x1d8 ./ra_gen/pin_data.o
+                0x00003320                g_bsp_pin_cfg_data
+ .rodata.g_interrupt_event_link_select
+                0x000034f8       0x12 ./ra_gen/vector_data.o
+                0x000034f8                g_interrupt_event_link_select
+ *fill*         0x0000350a        0x2 
+ .rodata.g_vbatt_pins_input
+                0x0000350c        0x6 ./ra/fsp/src/r_ioport/r_ioport.o
+ *fill*         0x00003512        0x2 
+ .rodata.g_init_info
+                0x00003514       0x18 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+                0x00003514                g_init_info
+ .rodata.nocache_list
+                0x0000352c       0x10 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .rodata.copy_list
+                0x0000353c       0x80 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .rodata.zero_list
+                0x000035bc       0x30 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .rodata.g_prcr_masks
+                0x000035ec        0xa ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ *fill*         0x000035f6        0x2 
+ .rodata.s_configs
+                0x000035f8       0x8c ./src/app/app_keys.o
+ .rodata.s_ids  0x00003684        0x5 ./src/app/app_keys.o
+ *fill*         0x00003689        0x3 
+ .rodata.app_ui_update.str1.4
+                0x0000368c      0x3a1 ./src/app/app_ui.o
+                                 0x2c (size before relaxing)
+ .rodata.str1.4
+                0x00003a2d       0xf3 ./src/app/app_ui.o
+ *fill*         0x00003a2d        0x3 
+ .rodata.notices.0
+                0x00003a30       0x40 ./src/app/app_ui.o
+ .rodata.s_demo_rects
+                0x00003a70       0x6e ./src/app/demos/lcd_demo.o
+ *fill*         0x00003ade        0x2 
+ .rodata.s_lcd_profile_wire_rgb565
+                0x00003ae0     0x8000 ./src/app/demos/lcd_demo.o
+ .rodata.s_lcd_photo_rgb565
+                0x0000bae0     0x846c ./src/app/demos/lcd_demo.o
+ .rodata.s_lcd_profile_rgb565
+                0x00013f4c     0x8000 ./src/app/demos/lcd_demo.o
+ .rodata.s_subtitle_baselines
+                0x0001bf4c       0x1c ./src/app/demos/splash_demo.o
+ .rodata.s_subtitle
+                0x0001bf68       0x13 ./src/app/demos/splash_demo.o
+ *fill*         0x0001bf7b        0x1 
+ .rodata.s_title
+                0x0001bf7c        0x8 ./src/app/demos/splash_demo.o
+ .rodata.s_irq_cfg
+                0x0001bf84       0x64 ./src/board/keys/key_port.o
+ .rodata.s_irq_extend
+                0x0001bfe8        0x1 ./src/board/keys/key_port.o
+ *fill*         0x0001bfe9        0x3 
+ .rodata.s_pins
+                0x0001bfec        0xa ./src/board/keys/key_port.o
+ *fill*         0x0001bff6        0x2 
+ .rodata.s_panel_init_commands
+                0x0001bff8       0xd8 ./src/components/lcd/lcd_panel_init.o
+ .rodata.ui_manager_item_value.str1.4
+                0x0001c0d0       0x2b ./src/ui/core/ui_manager.o
+ .rodata.str1.4
+                0x0001c0d0      0x26f ./src/ui/pages/ui_pages.o
+ .rodata.s_pages
+                0x0001c0d0      0x168 ./src/ui/pages/ui_pages.o
+ .rodata.s_version
+                0x0001c238       0x14 ./src/ui/pages/ui_pages.o
+ .rodata.s_controls
+                0x0001c24c       0x18 ./src/ui/pages/ui_pages.o
+ .rodata.s_help
+                0x0001c264       0x24 ./src/ui/pages/ui_pages.o
+ .rodata.s_reset
+                0x0001c288       0x18 ./src/ui/pages/ui_pages.o
+ .rodata.s_boot
+                0x0001c2a0       0x18 ./src/ui/pages/ui_pages.o
+ .rodata.s_wallpaper
+                0x0001c2b8       0x24 ./src/ui/pages/ui_pages.o
+ .rodata.s_layout
+                0x0001c2dc       0x18 ./src/ui/pages/ui_pages.o
+ .rodata.s_settings
+                0x0001c2f4       0x48 ./src/ui/pages/ui_pages.o
+ .rodata.s_sd   0x0001c33c       0x30 ./src/ui/pages/ui_pages.o
+ .rodata.s_hid  0x0001c36c       0x24 ./src/ui/pages/ui_pages.o
+ .rodata.s_cdc  0x0001c390       0x24 ./src/ui/pages/ui_pages.o
+ .rodata.s_usb  0x0001c3b4       0x24 ./src/ui/pages/ui_pages.o
+ .rodata.s_home
+                0x0001c3d8       0x24 ./src/ui/pages/ui_pages.o
+ .rodata.ui_menu_draw_row.str1.4
+                0x0001c3fc        0x2 ./src/ui/widgets/ui_menu.o
+ .rodata.ui_menu_draw_footer.str1.4
+                0x0001c3fc       0x15 ./src/ui/widgets/ui_menu.o
+ .rodata.s_font_arial_bi_11
+                0x0001c3fc        0xc ./src/ui/gfx/fonts/ui_fonts.o
+ .rodata.s_arial_bi_11_glyphs
+                0x0001c408      0x474 ./src/ui/gfx/fonts/ui_fonts.o
+ .rodata.s_arial_bi_11_bitmap
+                0x0001c87c      0x9ce ./src/ui/gfx/fonts/ui_fonts.o
+ *fill*         0x0001d24a        0x2 
+ .rodata.s_font_arial_bi_12
+                0x0001d24c        0xc ./src/ui/gfx/fonts/ui_fonts.o
+ .rodata.s_arial_bi_12_glyphs
+                0x0001d258      0x474 ./src/ui/gfx/fonts/ui_fonts.o
+ .rodata.s_arial_bi_12_bitmap
+                0x0001d6cc      0xc0c ./src/ui/gfx/fonts/ui_fonts.o
+ .rodata.s_font_arial_bi_28
+                0x0001e2d8        0xc ./src/ui/gfx/fonts/ui_fonts.o
+ .rodata.s_arial_bi_28_glyphs
+                0x0001e2e4      0x474 ./src/ui/gfx/fonts/ui_fonts.o
+ .rodata.s_arial_bi_28_bitmap
+                0x0001e758     0x3c1a ./src/ui/gfx/fonts/ui_fonts.o
+ *(.mcuboot_sce9_key)
+ *(.version)
+ *fill*         0x00022372        0x2 
+ .version       0x00022374       0x50 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+                0x000223c4                        __flash_readonly$$Limit = .
+
+.glue_7         0x000223c4        0x0
+ .glue_7        0x000223c4        0x0 linker stubs
+
+.glue_7t        0x000223c4        0x0
+ .glue_7t       0x000223c4        0x0 linker stubs
+
+.vfp11_veneer   0x000223c4        0x0
+ .vfp11_veneer  0x000223c4        0x0 linker stubs
+
+.v4_bx          0x000223c4        0x0
+ .v4_bx         0x000223c4        0x0 linker stubs
+
+.init           0x000223c4        0x4
+ .init          0x000223c4        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crti.o
+                0x000223c4                _init
+
+.fini           0x000223c8        0x4
+ .fini          0x000223c8        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crti.o
+                0x000223c8                _fini
+
+.iplt           0x000223cc        0x0
+ .iplt          0x000223cc        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+
+__flash_ctor$$
+ *crtbegin.o(.ctors)
+ *crtbegin?.o(.ctors)
+ EXCLUDE_FILE(*crtend.o *crtend?.o) *(.ctors)
+ *(SORT_BY_NAME(.ctors.*))
+ *(.ctors)
+ *crtbegin.o(.dtors)
+ *crtbegin?.o(.dtors)
+ EXCLUDE_FILE(*crtend.o *crtend?.o) *(.dtors)
+ *(SORT_BY_NAME(.dtors.*))
+ *(.dtors)
+
+__flash_preinit_array$$
+                0x000223cc        0x0
+                0x000223cc                        __preinit_array_start = .
+ *(.preinit_array)
+                0x000223cc                        __preinit_array_end = .
+
+__flash_.got$$
+ *(.got.plt)
+ *(.got)
+
+__flash_init_array$$
+                0x000223cc        0x4
+                0x000223cc                        __init_array_start = .
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array)
+ .init_array    0x000223cc        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+                0x000223d0                        __init_array_end = .
+
+__flash_fini_array$$
+                0x000223d0        0x4
+                0x000223d0                        __fini_array_start = .
+ *(SORT_BY_NAME(.fini_array.*))
+ *(.fini_array)
+ .fini_array    0x000223d0        0x4 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+                0x000223d4                        __fini_array_end = .
+
+__flash_arm.extab$$
+ *(.ARM.extab*)
+ *(.gnu.linkonce.armextab.*)
+
+__flash_arm.exidx$$
+                0x000223d4        0x0
+                0x000223d4                        __exidx_start = .
+ *(.ARM.exidx*)
+ *(.gnu.linkonce.armexidx.*)
+                0x000223d4                        __exidx_end = .
+
+.flash.endof    0x00022400        0x0
+                0x00022400                        __ddsc_FLASH_END = .
+
+.flash.flat_nsc
+                0x00022400        0x0
+                0x00022400                        __ddsc_FLASH_NSC = .
+
+.option_setting_ofs0.startof
+                0x0100a100        0x0
+                0x0100a100                        __ddsc_OPTION_SETTING_OFS0_START = .
+
+__option_setting_ofs0_reg$$
+                0x0100a100        0x4
+                0x0100a100                        __option_setting_ofs0_reg$$Base = .
+ *(.option_setting_ofs0)
+ .option_setting_ofs0
+                0x0100a100        0x4 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+                0x0100a104                        __option_setting_ofs0_reg$$Limit = .
+
+.option_setting_ofs0.endof
+                0x0100a104        0x0
+                0x0100a104                        __ddsc_OPTION_SETTING_OFS0_END = .
+
+.option_setting_dualsel.startof
+                0x0100a110        0x0
+                0x0100a110                        __ddsc_OPTION_SETTING_DUALSEL_START = .
+
+__option_setting_dualsel_reg$$
+                0x0100a110        0x0
+                0x0100a110                        __option_setting_dualsel_reg$$Base = .
+ *(.option_setting_dualsel)
+                0x0100a110                        __option_setting_dualsel_reg$$Limit = .
+
+.option_setting_dualsel.endof
+                0x0100a110        0x0
+                0x0100a110                        __ddsc_OPTION_SETTING_DUALSEL_END = .
+
+.option_setting_ofs1.startof
+                0x0100a180        0x0
+                0x0100a180                        __ddsc_OPTION_SETTING_OFS1_START = .
+
+__option_setting_ofs1_reg$$
+                0x0100a180        0x0
+                0x0100a180                        __option_setting_ofs1_reg$$Base = .
+ *(.option_setting_ofs1)
+                0x0100a180                        __option_setting_ofs1_reg$$Limit = .
+
+.option_setting_ofs1.endof
+                0x0100a180        0x0
+                0x0100a180                        __ddsc_OPTION_SETTING_OFS1_END = .
+
+.option_setting_banksel.startof
+                0x0100a190        0x0
+                0x0100a190                        __ddsc_OPTION_SETTING_BANKSEL_START = .
+
+__option_setting_banksel_reg$$
+                0x0100a190        0x0
+                0x0100a190                        __option_setting_banksel_reg$$Base = .
+ *(.option_setting_banksel)
+                0x0100a190                        __option_setting_banksel_reg$$Limit = .
+
+.option_setting_banksel.endof
+                0x0100a190        0x0
+                0x0100a190                        __ddsc_OPTION_SETTING_BANKSEL_END = .
+
+.option_setting_bps.startof
+                0x0100a1c0        0x0
+                0x0100a1c0                        __ddsc_OPTION_SETTING_BPS_START = .
+
+__option_setting_bps_reg$$
+                0x0100a1c0        0x0
+                0x0100a1c0                        __option_setting_bps_reg$$Base = .
+ *(.option_setting_bps)
+                0x0100a1c0                        __option_setting_bps_reg$$Limit = .
+
+.option_setting_bps.endof
+                0x0100a1c0        0x0
+                0x0100a1c0                        __ddsc_OPTION_SETTING_BPS_END = .
+
+.option_setting_pbps.startof
+                0x0100a1e0        0x0
+                0x0100a1e0                        __ddsc_OPTION_SETTING_PBPS_START = .
+
+__option_setting_pbps_reg$$
+                0x0100a1e0        0x0
+                0x0100a1e0                        __option_setting_pbps_reg$$Base = .
+ *(.option_setting_pbps)
+                0x0100a1e0                        __option_setting_pbps_reg$$Limit = .
+
+.option_setting_pbps.endof
+                0x0100a1e0        0x0
+                0x0100a1e0                        __ddsc_OPTION_SETTING_PBPS_END = .
+
+.option_setting_ofs1_sec.startof
+                0x0100a200        0x0
+                0x0100a200                        __ddsc_OPTION_SETTING_OFS1_SEC_START = .
+
+__option_setting_ofs1_sec_reg$$
+                0x0100a200        0x4
+                0x0100a200                        __option_setting_ofs1_sec_reg$$Base = .
+ *(.option_setting_ofs1_sec)
+ .option_setting_ofs1_sec
+                0x0100a200        0x4 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+                0x0100a204                        __option_setting_ofs1_sec_reg$$Limit = .
+
+.option_setting_ofs1_sec.endof
+                0x0100a204        0x0
+                0x0100a204                        __ddsc_OPTION_SETTING_OFS1_SEC_END = .
+
+.option_setting_banksel_sec.startof
+                0x0100a210        0x0
+                0x0100a210                        __ddsc_OPTION_SETTING_BANKSEL_SEC_START = .
+
+__option_setting_banksel_sec_reg$$
+                0x0100a210        0x0
+                0x0100a210                        __option_setting_banksel_sec_reg$$Base = .
+ *(.option_setting_banksel_sec)
+                0x0100a210                        __option_setting_banksel_sec_reg$$Limit = .
+
+.option_setting_banksel_sec.endof
+                0x0100a210        0x0
+                0x0100a210                        __ddsc_OPTION_SETTING_BANKSEL_SEC_END = .
+
+.option_setting_bps_sec.startof
+                0x0100a240        0x0
+                0x0100a240                        __ddsc_OPTION_SETTING_BPS_SEC_START = .
+
+__option_setting_bps_sec_reg$$
+                0x0100a240        0x0
+                0x0100a240                        __option_setting_bps_sec_reg$$Base = .
+ *(.option_setting_bps_sec)
+                0x0100a240                        __option_setting_bps_sec_reg$$Limit = .
+
+.option_setting_bps_sec.endof
+                0x0100a240        0x0
+                0x0100a240                        __ddsc_OPTION_SETTING_BPS_SEC_END = .
+
+.option_setting_pbps_sec.startof
+                0x0100a260        0x0
+                0x0100a260                        __ddsc_OPTION_SETTING_PBPS_SEC_START = .
+
+__option_setting_pbps_sec_reg$$
+                0x0100a260        0x0
+                0x0100a260                        __option_setting_pbps_sec_reg$$Base = .
+ *(.option_setting_pbps_sec)
+                0x0100a260                        __option_setting_pbps_sec_reg$$Limit = .
+
+.option_setting_pbps_sec.endof
+                0x0100a260        0x0
+                0x0100a260                        __ddsc_OPTION_SETTING_PBPS_SEC_END = .
+
+.option_setting_ofs1_sel.startof
+                0x0100a280        0x0
+                0x0100a280                        __ddsc_OPTION_SETTING_OFS1_SEL_START = .
+
+__option_setting_ofs1_sel_reg$$
+                0x0100a280        0x4
+                0x0100a280                        __option_setting_ofs1_sel_reg$$Base = .
+ *(.option_setting_ofs1_sel)
+ .option_setting_ofs1_sel
+                0x0100a280        0x4 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+                0x0100a284                        __option_setting_ofs1_sel_reg$$Limit = .
+
+.eh_frame       0x0100a284        0x0
+ .eh_frame      0x0100a284        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+
+.rel.dyn        0x0100a284        0x0
+ .rel.iplt      0x0100a284        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+
+.tm_clone_table
+                0x0100a284        0x0
+ .tm_clone_table
+                0x0100a284        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .tm_clone_table
+                0x0100a284        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtend.o
+
+.igot.plt       0x000223d4        0x0
+ .igot.plt      0x000223d4        0x0 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+
+.option_setting_ofs1_sel.endof
+                0x0100a284        0x0
+                0x0100a284                        __ddsc_OPTION_SETTING_OFS1_SEL_END = .
+
+.option_setting_banksel_sel.startof
+                0x0100a290        0x0
+                0x0100a290                        __ddsc_OPTION_SETTING_BANKSEL_SEL_START = .
+
+__option_setting_banksel_sel_reg$$
+                0x0100a290        0x0
+                0x0100a290                        __option_setting_banksel_sel_reg$$Base = .
+ *(.option_setting_banksel_sel)
+                0x0100a290                        __option_setting_banksel_sel_reg$$Limit = .
+
+.option_setting_banksel_sel.endof
+                0x0100a290        0x0
+                0x0100a290                        __ddsc_OPTION_SETTING_BANKSEL_SEL_END = .
+
+.option_setting_bps_sel.startof
+                0x0100a2c0        0x0
+                0x0100a2c0                        __ddsc_OPTION_SETTING_BPS_SEL_START = .
+
+__option_setting_bps_sel_reg$$
+                0x0100a2c0        0x0
+                0x0100a2c0                        __option_setting_bps_sel_reg$$Base = .
+ *(.option_setting_bps_sel)
+                0x0100a2c0                        __option_setting_bps_sel_reg$$Limit = .
+
+.option_setting_bps_sel.endof
+                0x0100a2c0        0x0
+                0x0100a2c0                        __ddsc_OPTION_SETTING_BPS_SEL_END = .
+OUTPUT(261023_ra6m5.elf elf32-littlearm)
+LOAD linker stubs
+
+.ARM.attributes
+                0x00000000       0x36
+ .ARM.attributes
+                0x00000000       0x26 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crti.o
+ .ARM.attributes
+                0x00000026       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .ARM.attributes
+                0x0000005e       0x3a ./ra_gen/common_data.o
+ .ARM.attributes
+                0x00000098       0x3a ./ra_gen/hal_data.o
+ .ARM.attributes
+                0x000000d2       0x3a ./ra_gen/main.o
+ .ARM.attributes
+                0x0000010c       0x3a ./ra_gen/pin_data.o
+ .ARM.attributes
+                0x00000146       0x3a ./ra_gen/vector_data.o
+ .ARM.attributes
+                0x00000180       0x3a ./ra/fsp/src/r_spi/r_spi.o
+ .ARM.attributes
+                0x000001ba       0x3a ./ra/fsp/src/r_ioport/r_ioport.o
+ .ARM.attributes
+                0x000001f4       0x3a ./ra/fsp/src/r_icu/r_icu.o
+ .ARM.attributes
+                0x0000022e       0x3a ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .ARM.attributes
+                0x00000268       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .ARM.attributes
+                0x000002a2       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .ARM.attributes
+                0x000002dc       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .ARM.attributes
+                0x00000316       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .ARM.attributes
+                0x00000350       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+ .ARM.attributes
+                0x0000038a       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .ARM.attributes
+                0x000003c4       0x3a ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .ARM.attributes
+                0x000003fe       0x3a ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .ARM.attributes
+                0x00000438       0x3a ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .ARM.attributes
+                0x00000472       0x3a ./src/hal_entry.o
+ .ARM.attributes
+                0x000004ac       0x3a ./src/hal_warmstart.o
+ .ARM.attributes
+                0x000004e6       0x3a ./src/app/app_keys.o
+ .ARM.attributes
+                0x00000520       0x3a ./src/app/app_ui.o
+ .ARM.attributes
+                0x0000055a       0x3a ./src/app/demos/lcd_demo.o
+ .ARM.attributes
+                0x00000594       0x3a ./src/app/demos/splash_demo.o
+ .ARM.attributes
+                0x000005ce       0x3a ./src/board/keys/key_port.o
+ .ARM.attributes
+                0x00000608       0x3a ./src/board/lcd/lcd_port.o
+ .ARM.attributes
+                0x00000642       0x3a ./src/components/button/button.o
+ .ARM.attributes
+                0x0000067c       0x3a ./src/components/lcd/lcd_panel_init.o
+ .ARM.attributes
+                0x000006b6       0x3a ./src/components/lcd/st7735P3.o
+ .ARM.attributes
+                0x000006f0       0x3a ./src/ui/core/ui_manager.o
+ .ARM.attributes
+                0x0000072a       0x3a ./src/ui/gfx/font.o
+ .ARM.attributes
+                0x00000764       0x3a ./src/ui/gfx/gfx_text.o
+ .ARM.attributes
+                0x0000079e       0x3a ./src/ui/pages/ui_pages.o
+ .ARM.attributes
+                0x000007d8       0x3a ./src/ui/widgets/ui_label.o
+ .ARM.attributes
+                0x00000812       0x3a ./src/ui/widgets/ui_menu.o
+ .ARM.attributes
+                0x0000084c       0x3a ./src/ui/gfx/fonts/ui_fonts.o
+ .ARM.attributes
+                0x00000886       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memset.o)
+ .ARM.attributes
+                0x000008be       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+ .ARM.attributes
+                0x000008f6       0x38 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard/crtend.o
+
+.comment        0x00000000       0x44
+ .comment       0x00000000       0x44 ./ra_gen/common_data.o
+                                 0x45 (size before relaxing)
+ .comment       0x00000044       0x45 ./ra_gen/hal_data.o
+ .comment       0x00000044       0x45 ./ra_gen/main.o
+ .comment       0x00000044       0x45 ./ra_gen/pin_data.o
+ .comment       0x00000044       0x45 ./ra_gen/vector_data.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/r_spi/r_spi.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/r_ioport/r_ioport.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/r_icu/r_icu.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .comment       0x00000044       0x45 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .comment       0x00000044       0x45 ./src/hal_entry.o
+ .comment       0x00000044       0x45 ./src/hal_warmstart.o
+ .comment       0x00000044       0x45 ./src/app/app_keys.o
+ .comment       0x00000044       0x45 ./src/app/app_ui.o
+ .comment       0x00000044       0x45 ./src/app/demos/lcd_demo.o
+ .comment       0x00000044       0x45 ./src/app/demos/splash_demo.o
+ .comment       0x00000044       0x45 ./src/board/keys/key_port.o
+ .comment       0x00000044       0x45 ./src/board/lcd/lcd_port.o
+ .comment       0x00000044       0x45 ./src/components/button/button.o
+ .comment       0x00000044       0x45 ./src/components/lcd/lcd_panel_init.o
+ .comment       0x00000044       0x45 ./src/components/lcd/st7735P3.o
+ .comment       0x00000044       0x45 ./src/ui/core/ui_manager.o
+ .comment       0x00000044       0x45 ./src/ui/gfx/font.o
+ .comment       0x00000044       0x45 ./src/ui/gfx/gfx_text.o
+ .comment       0x00000044       0x45 ./src/ui/pages/ui_pages.o
+ .comment       0x00000044       0x45 ./src/ui/widgets/ui_label.o
+ .comment       0x00000044       0x45 ./src/ui/widgets/ui_menu.o
+ .comment       0x00000044       0x45 ./src/ui/gfx/fonts/ui_fonts.o
+
+.debug_info     0x00000000    0x36a65
+ .debug_info    0x00000000     0x17fb ./ra_gen/common_data.o
+ .debug_info    0x000017fb     0x1dce ./ra_gen/hal_data.o
+ .debug_info    0x000035c9       0xb1 ./ra_gen/main.o
+ .debug_info    0x0000367a      0xa31 ./ra_gen/pin_data.o
+ .debug_info    0x000040ab      0x8c0 ./ra_gen/vector_data.o
+ .debug_info    0x0000496b     0x88c7 ./ra/fsp/src/r_spi/r_spi.o
+ .debug_info    0x0000d232     0x770d ./ra/fsp/src/r_ioport/r_ioport.o
+ .debug_info    0x0001493f     0x1e32 ./ra/fsp/src/r_icu/r_icu.o
+ .debug_info    0x00016771      0x4e6 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .debug_info    0x00016c57     0x64de ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .debug_info    0x0001d135      0x96f ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .debug_info    0x0001daa4      0x204 ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .debug_info    0x0001dca8     0x1363 ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .debug_info    0x0001f00b       0xb2 ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+ .debug_info    0x0001f0bd     0x2019 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .debug_info    0x000210d6     0x3912 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .debug_info    0x000249e8      0x177 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .debug_info    0x00024b5f     0x120f ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .debug_info    0x00025d6e     0x1472 ./src/hal_entry.o
+ .debug_info    0x000271e0      0xfff ./src/hal_warmstart.o
+ .debug_info    0x000281df     0x1176 ./src/app/app_keys.o
+ .debug_info    0x00029355     0x1380 ./src/app/app_ui.o
+ .debug_info    0x0002a6d5      0xee7 ./src/app/demos/lcd_demo.o
+ .debug_info    0x0002b5bc      0xdd1 ./src/app/demos/splash_demo.o
+ .debug_info    0x0002c38d     0x1d52 ./src/board/keys/key_port.o
+ .debug_info    0x0002e0df     0x2a09 ./src/board/lcd/lcd_port.o
+ .debug_info    0x00030ae8      0x5b7 ./src/components/button/button.o
+ .debug_info    0x0003109f      0xb8e ./src/components/lcd/lcd_panel_init.o
+ .debug_info    0x00031c2d     0x1043 ./src/components/lcd/st7735P3.o
+ .debug_info    0x00032c70      0x942 ./src/ui/core/ui_manager.o
+ .debug_info    0x000335b2      0x608 ./src/ui/gfx/font.o
+ .debug_info    0x00033bba      0xbef ./src/ui/gfx/gfx_text.o
+ .debug_info    0x000347a9      0x410 ./src/ui/pages/ui_pages.o
+ .debug_info    0x00034bb9      0xa51 ./src/ui/widgets/ui_label.o
+ .debug_info    0x0003560a     0x1185 ./src/ui/widgets/ui_menu.o
+ .debug_info    0x0003678f      0x2d6 ./src/ui/gfx/fonts/ui_fonts.o
+
+.debug_abbrev   0x00000000     0x5119
+ .debug_abbrev  0x00000000      0x176 ./ra_gen/common_data.o
+ .debug_abbrev  0x00000176      0x28c ./ra_gen/hal_data.o
+ .debug_abbrev  0x00000402       0x61 ./ra_gen/main.o
+ .debug_abbrev  0x00000463       0xff ./ra_gen/pin_data.o
+ .debug_abbrev  0x00000562       0xbe ./ra_gen/vector_data.o
+ .debug_abbrev  0x00000620      0x639 ./ra/fsp/src/r_spi/r_spi.o
+ .debug_abbrev  0x00000c59      0x49c ./ra/fsp/src/r_ioport/r_ioport.o
+ .debug_abbrev  0x000010f5      0x47f ./ra/fsp/src/r_icu/r_icu.o
+ .debug_abbrev  0x00001574       0xe3 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .debug_abbrev  0x00001657      0x433 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .debug_abbrev  0x00001a8a      0x188 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .debug_abbrev  0x00001c12      0x10d ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .debug_abbrev  0x00001d1f      0x256 ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .debug_abbrev  0x00001f75       0x5e ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+ .debug_abbrev  0x00001fd3      0x287 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .debug_abbrev  0x0000225a      0x27d ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .debug_abbrev  0x000024d7       0xf9 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .debug_abbrev  0x000025d0      0x378 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .debug_abbrev  0x00002948      0x206 ./src/hal_entry.o
+ .debug_abbrev  0x00002b4e      0x158 ./src/hal_warmstart.o
+ .debug_abbrev  0x00002ca6      0x3aa ./src/app/app_keys.o
+ .debug_abbrev  0x00003050      0x297 ./src/app/app_ui.o
+ .debug_abbrev  0x000032e7      0x253 ./src/app/demos/lcd_demo.o
+ .debug_abbrev  0x0000353a      0x1e9 ./src/app/demos/splash_demo.o
+ .debug_abbrev  0x00003723      0x497 ./src/board/keys/key_port.o
+ .debug_abbrev  0x00003bba      0x48a ./src/board/lcd/lcd_port.o
+ .debug_abbrev  0x00004044      0x1bf ./src/components/button/button.o
+ .debug_abbrev  0x00004203      0x1f7 ./src/components/lcd/lcd_panel_init.o
+ .debug_abbrev  0x000043fa      0x2a2 ./src/components/lcd/st7735P3.o
+ .debug_abbrev  0x0000469c      0x237 ./src/ui/core/ui_manager.o
+ .debug_abbrev  0x000048d3      0x1db ./src/ui/gfx/font.o
+ .debug_abbrev  0x00004aae      0x19d ./src/ui/gfx/gfx_text.o
+ .debug_abbrev  0x00004c4b       0xf8 ./src/ui/pages/ui_pages.o
+ .debug_abbrev  0x00004d43      0x135 ./src/ui/widgets/ui_label.o
+ .debug_abbrev  0x00004e78      0x1d8 ./src/ui/widgets/ui_menu.o
+ .debug_abbrev  0x00005050       0xc9 ./src/ui/gfx/fonts/ui_fonts.o
+
+.debug_aranges  0x00000000      0x750
+ .debug_aranges
+                0x00000000       0x20 ./ra_gen/common_data.o
+ .debug_aranges
+                0x00000020       0x20 ./ra_gen/hal_data.o
+ .debug_aranges
+                0x00000040       0x20 ./ra_gen/main.o
+ .debug_aranges
+                0x00000060       0x18 ./ra_gen/pin_data.o
+ .debug_aranges
+                0x00000078       0x18 ./ra_gen/vector_data.o
+ .debug_aranges
+                0x00000090       0x98 ./ra/fsp/src/r_spi/r_spi.o
+ .debug_aranges
+                0x00000128       0x90 ./ra/fsp/src/r_ioport/r_ioport.o
+ .debug_aranges
+                0x000001b8       0x48 ./ra/fsp/src/r_icu/r_icu.o
+ .debug_aranges
+                0x00000200       0x18 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .debug_aranges
+                0x00000218       0x70 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .debug_aranges
+                0x00000288       0x30 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .debug_aranges
+                0x000002b8       0x28 ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .debug_aranges
+                0x000002e0       0x28 ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .debug_aranges
+                0x00000308       0x18 ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+ .debug_aranges
+                0x00000320       0x20 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .debug_aranges
+                0x00000340       0x28 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .debug_aranges
+                0x00000368       0x28 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .debug_aranges
+                0x00000390       0x30 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .debug_aranges
+                0x000003c0       0x20 ./src/hal_entry.o
+ .debug_aranges
+                0x000003e0       0x20 ./src/hal_warmstart.o
+ .debug_aranges
+                0x00000400       0x50 ./src/app/app_keys.o
+ .debug_aranges
+                0x00000450       0x38 ./src/app/app_ui.o
+ .debug_aranges
+                0x00000488       0x40 ./src/app/demos/lcd_demo.o
+ .debug_aranges
+                0x000004c8       0x30 ./src/app/demos/splash_demo.o
+ .debug_aranges
+                0x000004f8       0x50 ./src/board/keys/key_port.o
+ .debug_aranges
+                0x00000548       0x50 ./src/board/lcd/lcd_port.o
+ .debug_aranges
+                0x00000598       0x30 ./src/components/button/button.o
+ .debug_aranges
+                0x000005c8       0x20 ./src/components/lcd/lcd_panel_init.o
+ .debug_aranges
+                0x000005e8       0x48 ./src/components/lcd/st7735P3.o
+ .debug_aranges
+                0x00000630       0x38 ./src/ui/core/ui_manager.o
+ .debug_aranges
+                0x00000668       0x28 ./src/ui/gfx/font.o
+ .debug_aranges
+                0x00000690       0x20 ./src/ui/gfx/gfx_text.o
+ .debug_aranges
+                0x000006b0       0x20 ./src/ui/pages/ui_pages.o
+ .debug_aranges
+                0x000006d0       0x20 ./src/ui/widgets/ui_label.o
+ .debug_aranges
+                0x000006f0       0x30 ./src/ui/widgets/ui_menu.o
+ .debug_aranges
+                0x00000720       0x30 ./src/ui/gfx/fonts/ui_fonts.o
+
+.debug_rnglists
+                0x00000000      0xcb5
+ .debug_rnglists
+                0x00000000       0x13 ./ra_gen/common_data.o
+ .debug_rnglists
+                0x00000013       0x13 ./ra_gen/hal_data.o
+ .debug_rnglists
+                0x00000026       0x13 ./ra_gen/main.o
+ .debug_rnglists
+                0x00000039      0x2b0 ./ra/fsp/src/r_spi/r_spi.o
+ .debug_rnglists
+                0x000002e9       0xbc ./ra/fsp/src/r_ioport/r_ioport.o
+ .debug_rnglists
+                0x000003a5       0x89 ./ra/fsp/src/r_icu/r_icu.o
+ .debug_rnglists
+                0x0000042e      0x118 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .debug_rnglists
+                0x00000546       0x1f ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .debug_rnglists
+                0x00000565       0x35 ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .debug_rnglists
+                0x0000059a       0x37 ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .debug_rnglists
+                0x000005d1       0x41 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .debug_rnglists
+                0x00000612       0x31 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .debug_rnglists
+                0x00000643       0x19 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .debug_rnglists
+                0x0000065c       0x3b ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .debug_rnglists
+                0x00000697       0x39 ./src/hal_entry.o
+ .debug_rnglists
+                0x000006d0       0x13 ./src/hal_warmstart.o
+ .debug_rnglists
+                0x000006e3       0xa0 ./src/app/app_keys.o
+ .debug_rnglists
+                0x00000783       0x60 ./src/app/app_ui.o
+ .debug_rnglists
+                0x000007e3       0xd9 ./src/app/demos/lcd_demo.o
+ .debug_rnglists
+                0x000008bc       0x2e ./src/app/demos/splash_demo.o
+ .debug_rnglists
+                0x000008ea       0x8c ./src/board/keys/key_port.o
+ .debug_rnglists
+                0x00000976       0xbf ./src/board/lcd/lcd_port.o
+ .debug_rnglists
+                0x00000a35       0x46 ./src/components/button/button.o
+ .debug_rnglists
+                0x00000a7b       0x23 ./src/components/lcd/lcd_panel_init.o
+ .debug_rnglists
+                0x00000a9e       0x73 ./src/components/lcd/st7735P3.o
+ .debug_rnglists
+                0x00000b11       0x87 ./src/ui/core/ui_manager.o
+ .debug_rnglists
+                0x00000b98       0xa3 ./src/ui/gfx/font.o
+ .debug_rnglists
+                0x00000c3b       0x14 ./src/ui/gfx/gfx_text.o
+ .debug_rnglists
+                0x00000c4f       0x13 ./src/ui/pages/ui_pages.o
+ .debug_rnglists
+                0x00000c62       0x13 ./src/ui/widgets/ui_label.o
+ .debug_rnglists
+                0x00000c75       0x21 ./src/ui/widgets/ui_menu.o
+ .debug_rnglists
+                0x00000c96       0x1f ./src/ui/gfx/fonts/ui_fonts.o
+
+.debug_line     0x00000000     0xbba4
+ .debug_line    0x00000000      0x30d ./ra_gen/common_data.o
+ .debug_line    0x0000030d      0x310 ./ra_gen/hal_data.o
+ .debug_line    0x0000061d       0x5e ./ra_gen/main.o
+ .debug_line    0x0000067b      0x252 ./ra_gen/pin_data.o
+ .debug_line    0x000008cd      0x114 ./ra_gen/vector_data.o
+ .debug_line    0x000009e1     0x1a74 ./ra/fsp/src/r_spi/r_spi.o
+ .debug_line    0x00002455      0xb44 ./ra/fsp/src/r_ioport/r_ioport.o
+ .debug_line    0x00002f99      0x7ef ./ra/fsp/src/r_icu/r_icu.o
+ .debug_line    0x00003788      0x1a7 ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .debug_line    0x0000392f      0xc68 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .debug_line    0x00004597      0x31a ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .debug_line    0x000048b1      0x327 ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .debug_line    0x00004bd8      0x34a ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .debug_line    0x00004f22      0x1d2 ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+ .debug_line    0x000050f4      0x5b4 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .debug_line    0x000056a8      0x402 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .debug_line    0x00005aaa      0x23e ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .debug_line    0x00005ce8      0x735 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .debug_line    0x0000641d      0x5b0 ./src/hal_entry.o
+ .debug_line    0x000069cd      0x28d ./src/hal_warmstart.o
+ .debug_line    0x00006c5a      0x699 ./src/app/app_keys.o
+ .debug_line    0x000072f3      0x780 ./src/app/app_ui.o
+ .debug_line    0x00007a73      0x461 ./src/app/demos/lcd_demo.o
+ .debug_line    0x00007ed4      0x463 ./src/app/demos/splash_demo.o
+ .debug_line    0x00008337      0x82c ./src/board/keys/key_port.o
+ .debug_line    0x00008b63      0x910 ./src/board/lcd/lcd_port.o
+ .debug_line    0x00009473      0x48a ./src/components/button/button.o
+ .debug_line    0x000098fd      0x2ff ./src/components/lcd/lcd_panel_init.o
+ .debug_line    0x00009bfc      0x489 ./src/components/lcd/st7735P3.o
+ .debug_line    0x0000a085      0x889 ./src/ui/core/ui_manager.o
+ .debug_line    0x0000a90e      0x562 ./src/ui/gfx/font.o
+ .debug_line    0x0000ae70      0x2b6 ./src/ui/gfx/gfx_text.o
+ .debug_line    0x0000b126      0x1c8 ./src/ui/pages/ui_pages.o
+ .debug_line    0x0000b2ee      0x204 ./src/ui/widgets/ui_label.o
+ .debug_line    0x0000b4f2      0x4bb ./src/ui/widgets/ui_menu.o
+ .debug_line    0x0000b9ad      0x1f7 ./src/ui/gfx/fonts/ui_fonts.o
+
+.debug_str      0x00000000     0xd383
+ .debug_str     0x00000000     0xd383 ./ra_gen/common_data.o
+                               0x3a4a (size before relaxing)
+ .debug_str     0x0000d383     0x3054 ./ra_gen/hal_data.o
+ .debug_str     0x0000d383      0x1d7 ./ra_gen/main.o
+ .debug_str     0x0000d383     0x1da7 ./ra_gen/pin_data.o
+ .debug_str     0x0000d383     0x1ddf ./ra_gen/vector_data.o
+ .debug_str     0x0000d383     0x54df ./ra/fsp/src/r_spi/r_spi.o
+ .debug_str     0x0000d383     0x5d53 ./ra/fsp/src/r_ioport/r_ioport.o
+ .debug_str     0x0000d383     0x26af ./ra/fsp/src/r_icu/r_icu.o
+ .debug_str     0x0000d383      0x8ac ./ra/fsp/src/bsp/mcu/ra6m5/bsp_linker.o
+ .debug_str     0x0000d383     0x2d12 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .debug_str     0x0000d383     0x1cd8 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .debug_str     0x0000d383      0x321 ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .debug_str     0x0000d383     0x223f ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .debug_str     0x0000d383      0x200 ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+ .debug_str     0x0000d383     0x2808 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .debug_str     0x0000d383     0x1b79 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .debug_str     0x0000d383      0x26f ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .debug_str     0x0000d383      0xad1 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .debug_str     0x0000d383     0x34e2 ./src/hal_entry.o
+ .debug_str     0x0000d383     0x320b ./src/hal_warmstart.o
+ .debug_str     0x0000d383     0x20b7 ./src/app/app_keys.o
+ .debug_str     0x0000d383     0x2388 ./src/app/app_ui.o
+ .debug_str     0x0000d383     0x1d37 ./src/app/demos/lcd_demo.o
+ .debug_str     0x0000d383     0x1e51 ./src/app/demos/splash_demo.o
+ .debug_str     0x0000d383     0x3a01 ./src/board/keys/key_port.o
+ .debug_str     0x0000d383     0x42cd ./src/board/lcd/lcd_port.o
+ .debug_str     0x0000d383      0x476 ./src/components/button/button.o
+ .debug_str     0x0000d383     0x1d02 ./src/components/lcd/lcd_panel_init.o
+ .debug_str     0x0000d383     0x1ce3 ./src/components/lcd/st7735P3.o
+ .debug_str     0x0000d383      0x6be ./src/ui/core/ui_manager.o
+ .debug_str     0x0000d383      0x38a ./src/ui/gfx/font.o
+ .debug_str     0x0000d383     0x1d31 ./src/ui/gfx/gfx_text.o
+ .debug_str     0x0000d383      0x48f ./src/ui/pages/ui_pages.o
+ .debug_str     0x0000d383     0x1cb1 ./src/ui/widgets/ui_label.o
+ .debug_str     0x0000d383     0x20f4 ./src/ui/widgets/ui_menu.o
+ .debug_str     0x0000d383      0x33b ./src/ui/gfx/fonts/ui_fonts.o
+
+.debug_frame    0x00000000     0x102c
+ .debug_frame   0x00000000       0x20 ./ra_gen/common_data.o
+ .debug_frame   0x00000020       0x20 ./ra_gen/hal_data.o
+ .debug_frame   0x00000040       0x28 ./ra_gen/main.o
+ .debug_frame   0x00000068      0x1d8 ./ra/fsp/src/r_spi/r_spi.o
+ .debug_frame   0x00000240      0x17c ./ra/fsp/src/r_ioport/r_ioport.o
+ .debug_frame   0x000003bc       0xac ./ra/fsp/src/r_icu/r_icu.o
+ .debug_frame   0x00000468      0x110 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .debug_frame   0x00000578       0x40 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .debug_frame   0x000005b8       0x4c ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .debug_frame   0x00000604       0x3c ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .debug_frame   0x00000640       0x34 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .debug_frame   0x00000674       0x48 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .debug_frame   0x000006bc       0x38 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+ .debug_frame   0x000006f4       0x64 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .debug_frame   0x00000758       0x38 ./src/hal_entry.o
+ .debug_frame   0x00000790       0x20 ./src/hal_warmstart.o
+ .debug_frame   0x000007b0       0xd4 ./src/app/app_keys.o
+ .debug_frame   0x00000884       0x88 ./src/app/app_ui.o
+ .debug_frame   0x0000090c       0xd4 ./src/app/demos/lcd_demo.o
+ .debug_frame   0x000009e0       0x78 ./src/app/demos/splash_demo.o
+ .debug_frame   0x00000a58       0xc8 ./src/board/keys/key_port.o
+ .debug_frame   0x00000b20       0xc8 ./src/board/lcd/lcd_port.o
+ .debug_frame   0x00000be8       0x84 ./src/components/button/button.o
+ .debug_frame   0x00000c6c       0x34 ./src/components/lcd/lcd_panel_init.o
+ .debug_frame   0x00000ca0       0xd8 ./src/components/lcd/st7735P3.o
+ .debug_frame   0x00000d78       0x74 ./src/ui/core/ui_manager.o
+ .debug_frame   0x00000dec       0x90 ./src/ui/gfx/font.o
+ .debug_frame   0x00000e7c       0x44 ./src/ui/gfx/gfx_text.o
+ .debug_frame   0x00000ec0       0x20 ./src/ui/pages/ui_pages.o
+ .debug_frame   0x00000ee0       0x30 ./src/ui/widgets/ui_label.o
+ .debug_frame   0x00000f10       0x94 ./src/ui/widgets/ui_menu.o
+ .debug_frame   0x00000fa4       0x40 ./src/ui/gfx/fonts/ui_fonts.o
+ .debug_frame   0x00000fe4       0x20 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memset.o)
+ .debug_frame   0x00001004       0x28 E:/Renesas/RA/e2studio_v2026-07_fsp_v6.6.0/toolchains/gcc_arm/arm-gnu-toolchain-13.2.Rel1-mingw-w64-i686-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.main+fp/hard\libg_nano.a(libc_a-memcpy-stub.o)
+
+.debug_loclists
+                0x00000000     0x4d07
+ .debug_loclists
+                0x00000000     0x11ca ./ra/fsp/src/r_spi/r_spi.o
+ .debug_loclists
+                0x000011ca      0x7c8 ./ra/fsp/src/r_ioport/r_ioport.o
+ .debug_loclists
+                0x00001992      0x309 ./ra/fsp/src/r_icu/r_icu.o
+ .debug_loclists
+                0x00001c9b      0x3f8 ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+ .debug_loclists
+                0x00002093       0x20 ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+ .debug_loclists
+                0x000020b3      0x199 ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+ .debug_loclists
+                0x0000224c       0x73 ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+ .debug_loclists
+                0x000022bf       0x99 ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+ .debug_loclists
+                0x00002358       0xa7 ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+ .debug_loclists
+                0x000023ff       0x9d ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ .debug_loclists
+                0x0000249c       0xf4 ./src/hal_entry.o
+ .debug_loclists
+                0x00002590       0x29 ./src/hal_warmstart.o
+ .debug_loclists
+                0x000025b9      0x266 ./src/app/app_keys.o
+ .debug_loclists
+                0x0000281f      0x387 ./src/app/app_ui.o
+ .debug_loclists
+                0x00002ba6       0xf4 ./src/app/demos/lcd_demo.o
+ .debug_loclists
+                0x00002c9a      0x1cf ./src/app/demos/splash_demo.o
+ .debug_loclists
+                0x00002e69      0x2d0 ./src/board/keys/key_port.o
+ .debug_loclists
+                0x00003139      0x3e7 ./src/board/lcd/lcd_port.o
+ .debug_loclists
+                0x00003520      0x1bf ./src/components/button/button.o
+ .debug_loclists
+                0x000036df       0xbf ./src/components/lcd/lcd_panel_init.o
+ .debug_loclists
+                0x0000379e      0x542 ./src/components/lcd/st7735P3.o
+ .debug_loclists
+                0x00003ce0      0x54c ./src/ui/core/ui_manager.o
+ .debug_loclists
+                0x0000422c      0x49d ./src/ui/gfx/font.o
+ .debug_loclists
+                0x000046c9      0x3c8 ./src/ui/gfx/gfx_text.o
+ .debug_loclists
+                0x00004a91       0x29 ./src/ui/pages/ui_pages.o
+ .debug_loclists
+                0x00004aba       0x80 ./src/ui/widgets/ui_label.o
+ .debug_loclists
+                0x00004b3a      0x1cd ./src/ui/widgets/ui_menu.o

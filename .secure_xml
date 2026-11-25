@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<raConfiguration version="12">
+  <generalSettings>
+    <option key="#Board#" value="board.custom"/>
+    <option key="CPU" value="RA6M5"/>
+    <option key="Core" value="CM33"/>
+    <option key="#TargetName#" value="R7FA6M5BH3CFB"/>
+    <option key="#TargetARCHITECTURE#" value="cortex-m33"/>
+    <option key="#DeviceCommand#" value="R7FA6M5BH"/>
+    <option key="#RTOS#" value="_none"/>
+    <option key="#pinconfiguration#" value="R7FA6M5BH3CFB.pincfg"/>
+    <option key="#FSPVersion#" value="6.6.0"/>
+    <option key="#SELECTED_TOOLCHAIN#" value="gcc-arm-embedded"/>
+    <option key="#ToolchainVersion#" value="13.2.1.arm-13-7"/>
+  </generalSettings>
+  <raBspConfiguration/>
+  <raClockConfiguration>
+    <node id="board.clock.xtal.freq" mul="24000000" option="_edit"/>
+    <node id="board.clock.hoco.freq" option="board.clock.hoco.freq.20m"/>
+    <node id="board.clock.loco.freq" option="board.clock.loco.freq.32768"/>
+    <node id="board.clock.moco.freq" option="board.clock.moco.freq.8m"/>
+    <node id="board.clock.subclk.freq" option="board.clock.subclk.freq.32768"/>
+    <node id="board.clock.pll.source" option="board.clock.pll.source.xtal"/>
+    <node id="board.clock.pll.div" option="board.clock.pll.div.3"/>
+    <node id="board.clock.pll.mul" option="board.clock.pll.mul.250"/>
+    <node id="board.clock.pll.display" option="board.clock.pll.display.value"/>
+    <node id="board.clock.pll2.source" option="board.clock.pll2.source.disabled"/>
+    <node id="board.clock.pll2.div" option="board.clock.pll2.div.2"/>
+    <node id="board.clock.pll2.mul" option="board.clock.pll2.mul.200"/>
+    <node id="board.clock.pll2.display" option="board.clock.pll2.display.value"/>
+    <node id="board.clock.clock.source" option="board.clock.clock.source.pll"/>
+    <node id="board.clock.clkout.source" option="board.clock.clkout.source.disabled"/>
+    <node id="board.clock.uclk.source" option="board.clock.uclk.source.disabled"/>
+    <node id="board.clock.u60ck.source" option="board.clock.u60ck.source.disabled"/>
+    <node id="board.clock.octaspiclk.source" option="board.clock.octaspiclk.source.disabled"/>
+    <node id="board.clock.canfdclk.source" option="board.clock.canfdclk.source.disabled"/>
+    <node id="board.clock.cecclk.source" option="board.clock.cecclk.source.disabled"/>
+    <node id="board.clock.iclk.div" option="board.clock.iclk.div.1"/>
+    <node id="board.clock.pclka.div" option="board.clock.pclka.div.2"/>
+    <node id="board.clock.pclkb.div" option="board.clock.pclkb.div.4"/>
+    <node id="board.clock.pclkc.div" option="board.clock.pclkc.div.4"/>
+    <node id="board.clock.pclkd.div" option="board.clock.pclkd.div.2"/>
+    <node id="board.clock.bclk.div" option="board.clock.bclk.div.2"/>
+    <node id="board.clock.bclkout.div" option="board.clock.bclkout.div.2"/>
+    <node id="board.clock.fclk.div" option="board.clock.fclk.div.4"/>
+    <node id="board.clock.clkout.div" option="board.clock.clkout.div.1"/>
+    <node id="board.clock.uclk.div" option="board.clock.uclk.div.5"/>
+    <node id="board.clock.u60ck.div" option="board.clock.u60ck.div.1"/>
+    <node id="board.clock.octaspiclk.div" option="board.clock.octaspiclk.div.1"/>
+    <node id="board.clock.canfdclk.div" option="board.clock.canfdclk.div.6"/>
+    <node id="board.clock.cecclk.div" option="board.clock.cecclk.div.1"/>
+    <node id="board.clock.iclk.display" option="board.clock.iclk.display.value"/>
+    <node id="board.clock.pclka.display" option="board.clock.pclka.display.value"/>
+    <node id="board.clock.pclkb.display" option="board.clock.pclkb.display.value"/>
+    <node id="board.clock.pclkc.display" option="board.clock.pclkc.display.value"/>
+    <node id="board.clock.pclkd.display" option="board.clock.pclkd.display.value"/>
+    <node id="board.clock.bclk.display" option="board.clock.bclk.display.value"/>
+    <node id="board.clock.bclkout.display" option="board.clock.bclkout.display.value"/>
+    <node id="board.clock.fclk.display" option="board.clock.fclk.display.value"/>
+    <node id="board.clock.clkout.display" option="board.clock.clkout.display.value"/>
+    <node id="board.clock.uclk.display" option="board.clock.uclk.display.value"/>
+    <node id="board.clock.u60ck.display" option="board.clock.u60ck.display.value"/>
+    <node id="board.clock.octaspiclk.display" option="board.clock.octaspiclk.display.value"/>
+    <node id="board.clock.canfdclk.display" option="board.clock.canfdclk.display.value"/>
+    <node id="board.clock.cecclk.display" option="board.clock.cecclk.display.value"/>
+  </raClockConfiguration>
+  <raPinConfiguration>
+    <pincfg active="true" name="" symbol="">
+      <configSetting altId="adc0.an01.p001" configurationId="adc0.an01" peripheral="ADC0"/>
+      <configSetting altId="adc0.an03.p003" configurationId="adc0.an03" peripheral="ADC0"/>
+      <configSetting altId="adc1.an00.p000" configurationId="adc1.an00" peripheral="ADC1"/>
+      <configSetting altId="adc1.an02.p002" configurationId="adc1.an02" peripheral="ADC1"/>
+      <configSetting altId="dac0.da.p014" configurationId="dac0.da" peripheral="DAC0"/>
+      <configSetting altId="dac1.da.p015" configurationId="dac1.da" peripheral="DAC1"/>
+      <configSetting altId="debug0.swclk.p300" configurationId="debug0.swclk" isUsedByDriver="true" peripheral="DEBUG0"/>
+      <configSetting altId="debug0.swdio.p108" configurationId="debug0.swdio" isUsedByDriver="true" peripheral="DEBUG0"/>
+      <configSetting altId="iic0.scl.p400" configurationId="iic0.scl" peripheral="IIC0"/>
+      <configSetting altId="iic0.sda.p401" configurationId="iic0.sda" peripheral="IIC0"/>
+      <configSetting altId="iic1.scl.p512" configurationId="iic1.scl" peripheral="IIC1"/>
+      <configSetting altId="iic1.sda.p511" configurationId="iic1.sda" peripheral="IIC1"/>
+      <configSetting altId="irq0.irq04.p402" configurationId="irq0.irq04" isUsedByDriver="true" peripheral="ICU0"/>
+      <configSetting altId="irq0.irq10.p709" configurationId="irq0.irq10" isUsedByDriver="true" peripheral="ICU0"/>
+      <configSetting altId="irq0.irq11.p708" configurationId="irq0.irq11" isUsedByDriver="true" peripheral="ICU0"/>
+      <configSetting altId="irq0.irq14.p403" configurationId="irq0.irq14" isUsedByDriver="true" peripheral="ICU0"/>
+      <configSetting altId="irq0.irq15.p404" configurationId="irq0.irq15" isUsedByDriver="true" peripheral="ICU0"/>
+      <configSetting altId="ospi0.omcs0.p610" configurationId="ospi0.omcs0" peripheral="OSPI0"/>
+      <configSetting altId="ospi0.omcs1.p602" configurationId="ospi0.omcs1" peripheral="OSPI0"/>
+      <configSetting altId="ospi0.omdqs.p104" configurationId="ospi0.omdqs" peripheral="OSPI0"/>
+      <configSetting altId="ospi0.omsclk.p100" configurationId="ospi0.omsclk" peripheral="OSPI0"/>
+      <configSetting altId="ospi0.omsio0.p106" configurationId="ospi0.omsio0" peripheral="OSPI0"/>
+      <configSetting altId="ospi0.omsio1.p102" configurationId="ospi0.omsio1" peripheral="OSPI0"/>
+      <configSetting altId="ospi0.omsio2.p601" configurationId="ospi0.omsio2" peripheral="OSPI0"/>
+      <configSetting altId="ospi0.omsio3.p107" configurationId="ospi0.omsio3" peripheral="OSPI0"/>
+      <configSetting altId="ospi0.omsio4.p600" configurationId="ospi0.omsio4" peripheral="OSPI0"/>
+      <configSetting altId="ospi0.omsio5.p105" configurationId="ospi0.omsio5" peripheral="OSPI0"/>
+      <configSetting altId="ospi0.omsio6.p103" configurationId="ospi0.omsio6" peripheral="OSPI0"/>
+      <configSetting altId="ospi0.omsio7.p101" configurationId="ospi0.omsio7" peripheral="OSPI0"/>
+      <configSetting altId="p000.gpio_mode.gpio_mode_an" configurationId="p000.gpio_mode"/>
+      <configSetting altId="p001.gpio_mode.gpio_mode_an" configurationId="p001.gpio_mode"/>
+      <configSetting altId="p002.gpio_mode.gpio_mode_an" configurationId="p002.gpio_mode"/>
+      <configSetting altId="p003.gpio_mode.gpio_mode_an" configurationId="p003.gpio_mode"/>
+      <configSetting altId="p014.gpio_mode.gpio_mode_an" configurationId="p014.gpio_mode"/>
+      <configSetting altId="p015.gpio_mode.gpio_mode_an" configurationId="p015.gpio_mode"/>
+      <configSetting altId="p100.gpio_mode.gpio_mode_peripheral" configurationId="p100.gpio_mode"/>
+      <configSetting altId="p101.gpio_mode.gpio_mode_peripheral" configurationId="p101.gpio_mode"/>
+      <configSetting altId="p102.gpio_mode.gpio_mode_peripheral" configurationId="p102.gpio_mode"/>
+      <configSetting altId="p103.gpio_mode.gpio_mode_peripheral" configurationId="p103.gpio_mode"/>
+      <configSetting altId="p104.gpio_mode.gpio_mode_peripheral" configurationId="p104.gpio_mode"/>
+      <configSetting altId="p105.gpio_mode.gpio_mode_peripheral" configurationId="p105.gpio_mode"/>
+      <configSetting altId="p106.gpio_mode.gpio_mode_peripheral" configurationId="p106.gpio_mode"/>
+      <configSetting altId="p107.gpio_mode.gpio_mode_peripheral" configurationId="p107.gpio_mode"/>
+      <configSetting altId="p108.gpio_mode.gpio_mode_peripheral" configurationId="p108.gpio_mode"/>
+      <configSetting altId="p205.gpio_mode.gpio_mode_peripheral" configurationId="p205.gpio_mode"/>
+      <configSetting altId="p206.gpio_mode.gpio_mode_peripheral" configurationId="p206.gpio_mode"/>
+      <configSetting altId="p212.gpio_mode.gpio_mode_peripheral" configurationId="p212.gpio_mode"/>
+      <configSetting altId="p213.gpio_mode.gpio_mode_peripheral" configurationId="p213.gpio_mode"/>
+      <configSetting altId="p300.gpio_mode.gpio_mode_peripheral" configurationId="p300.gpio_mode"/>
+      <configSetting altId="p301.gpio_mode.gpio_mode_peripheral" configurationId="p301.gpio_mode"/>
+      <configSetting altId="p302.gpio_mode.gpio_mode_peripheral" configurationId="p302.gpio_mode"/>
+      <configSetting altId="p309.gpio_mode.gpio_mode_peripheral" configurationId="p309.gpio_mode"/>
+      <configSetting altId="p310.gpio_mode.gpio_mode_peripheral" configurationId="p310.gpio_mode"/>
+      <configSetting altId="p400.gpio_speed.gpio_speed_medium" configurationId="p400.gpio_drivecapacity"/>
+      <configSetting altId="p400.gpio_mode.gpio_mode_peripheral" configurationId="p400.gpio_mode"/>
+      <configSetting altId="p401.gpio_speed.gpio_speed_medium" configurationId="p401.gpio_drivecapacity"/>
+      <configSetting altId="p401.gpio_mode.gpio_mode_peripheral" configurationId="p401.gpio_mode"/>
+      <configSetting altId="p402.gpio_irq.gpio_irq_enabled" configurationId="p402.gpio_irq"/>
+      <configSetting altId="p402.gpio_mode.gpio_mode_irq" configurationId="p402.gpio_mode"/>
+      <configSetting altId="p403.gpio_irq.gpio_irq_enabled" configurationId="p403.gpio_irq"/>
+      <configSetting altId="p403.gpio_mode.gpio_mode_irq" configurationId="p403.gpio_mode"/>
+      <configSetting altId="p404.gpio_irq.gpio_irq_enabled" configurationId="p404.gpio_irq"/>
+      <configSetting altId="p404.gpio_mode.gpio_mode_irq" configurationId="p404.gpio_mode"/>
+      <configSetting altId="p405.output.high" configurationId="p405"/>
+      <configSetting altId="p405.gpio_speed.gpio_speed_medium" configurationId="p405.gpio_drivecapacity"/>
+      <configSetting altId="p405.gpio_mode.gpio_mode_out.high" configurationId="p405.gpio_mode"/>
+      <configSetting altId="p406.output.high" configurationId="p406"/>
+      <configSetting altId="p406.gpio_speed.gpio_speed_medium" configurationId="p406.gpio_drivecapacity"/>
+      <configSetting altId="p406.gpio_mode.gpio_mode_out.high" configurationId="p406.gpio_mode"/>
+      <configSetting altId="p407.gpio_mode.gpio_mode_peripheral" configurationId="p407.gpio_mode"/>
+      <configSetting altId="p410.gpio_mode.gpio_mode_peripheral" configurationId="p410.gpio_mode"/>
+      <configSetting altId="p411.gpio_mode.gpio_mode_peripheral" configurationId="p411.gpio_mode"/>
+      <configSetting altId="p412.gpio_mode.gpio_mode_peripheral" configurationId="p412.gpio_mode"/>
+      <configSetting altId="p413.gpio_mode.gpio_mode_peripheral" configurationId="p413.gpio_mode"/>
+      <configSetting altId="p415.gpio_mode.gpio_mode_peripheral" configurationId="p415.gpio_mode"/>
+      <configSetting altId="p500.gpio_mode.gpio_mode_peripheral" configurationId="p500.gpio_mode"/>
+      <configSetting altId="p501.gpio_mode.gpio_mode_peripheral" configurationId="p501.gpio_mode"/>
+      <configSetting altId="p502.gpio_mode.gpio_mode_peripheral" configurationId="p502.gpio_mode"/>
+      <configSetting altId="p503.gpio_mode.gpio_mode_peripheral" configurationId="p503.gpio_mode"/>
+      <configSetting altId="p504.gpio_mode.gpio_mode_peripheral" configurationId="p504.gpio_mode"/>
+      <configSetting altId="p505.gpio_mode.gpio_mode_peripheral" configurationId="p505.gpio_mode"/>
+      <configSetting altId="p511.gpio_speed.gpio_speed_medium" configurationId="p511.gpio_drivecapacity"/>
+      <configSetting altId="p511.gpio_mode.gpio_mode_peripheral" configurationId="p511.gpio_mode"/>
+      <configSetting altId="p512.gpio_speed.gpio_speed_medium" configurationId="p512.gpio_drivecapacity"/>
+      <configSetting altId="p512.gpio_mode.gpio_mode_peripheral" configurationId="p512.gpio_mode"/>
+      <configSetting altId="p600.gpio_mode.gpio_mode_peripheral" configurationId="p600.gpio_mode"/>
+      <configSetting altId="p601.gpio_mode.gpio_mode_peripheral" configurationId="p601.gpio_mode"/>
+      <configSetting altId="p602.gpio_mode.gpio_mode_peripheral" configurationId="p602.gpio_mode"/>
+      <configSetting altId="p610.gpio_mode.gpio_mode_peripheral" configurationId="p610.gpio_mode"/>
+      <configSetting altId="p613.gpio_mode.gpio_mode_peripheral" configurationId="p613.gpio_mode"/>
+      <configSetting altId="p614.gpio_mode.gpio_mode_peripheral" configurationId="p614.gpio_mode"/>
+      <configSetting altId="p700.gpio_mode.gpio_mode_peripheral" configurationId="p700.gpio_mode"/>
+      <configSetting altId="p701.gpio_mode.gpio_mode_peripheral" configurationId="p701.gpio_mode"/>
+      <configSetting altId="p702.gpio_mode.gpio_mode_peripheral" configurationId="p702.gpio_mode"/>
+      <configSetting altId="p703.output.high" configurationId="p703"/>
+      <configSetting altId="p703.gpio_speed.gpio_speed_medium" configurationId="p703.gpio_drivecapacity"/>
+      <configSetting altId="p703.gpio_mode.gpio_mode_out.high" configurationId="p703.gpio_mode"/>
+      <configSetting altId="p708.gpio_irq.gpio_irq_enabled" configurationId="p708.gpio_irq"/>
+      <configSetting altId="p708.gpio_mode.gpio_mode_irq" configurationId="p708.gpio_mode"/>
+      <configSetting altId="p709.gpio_irq.gpio_irq_enabled" configurationId="p709.gpio_irq"/>
+      <configSetting altId="p709.gpio_mode.gpio_mode_irq" configurationId="p709.gpio_mode"/>
+      <configSetting altId="p800.output.high" configurationId="p800"/>
+      <configSetting altId="p800.gpio_mode.gpio_mode_out.high" configurationId="p800.gpio_mode"/>
+      <configSetting altId="p801.output.high" configurationId="p801"/>
+      <configSetting altId="p801.gpio_mode.gpio_mode_out.high" configurationId="p801.gpio_mode"/>
+      <configSetting altId="qspi0.qio0.p502" configurationId="qspi0.qio0" peripheral="QSPI0"/>
+      <configSetting altId="qspi0.qio1.p503" configurationId="qspi0.qio1" peripheral="QSPI0"/>
+      <configSetting altId="qspi0.qio2.p504" configurationId="qspi0.qio2" peripheral="QSPI0"/>
+      <configSetting altId="qspi0.qio3.p505" configurationId="qspi0.qio3" peripheral="QSPI0"/>
+      <configSetting altId="qspi0.qspclk.p500" configurationId="qspi0.qspclk" peripheral="QSPI0"/>
+      <configSetting altId="qspi0.qssl.p501" configurationId="qspi0.qssl" peripheral="QSPI0"/>
+      <configSetting altId="sci1.rxd.p212" configurationId="sci1.rxd" peripheral="SCI1"/>
+      <configSetting altId="sci1.txd.p213" configurationId="sci1.txd" peripheral="SCI1"/>
+      <configSetting altId="sci2.rxd.p301" configurationId="sci2.rxd" peripheral="SCI2"/>
+      <configSetting altId="sci2.txd.p302" configurationId="sci2.txd" peripheral="SCI2"/>
+      <configSetting altId="sci3.rxd.p309" configurationId="sci3.rxd" peripheral="SCI3"/>
+      <configSetting altId="sci3.txd.p310" configurationId="sci3.txd" peripheral="SCI3"/>
+      <configSetting altId="sci7.rxd.p614" configurationId="sci7.rxd" peripheral="SCI7"/>
+      <configSetting altId="sci7.txd.p613" configurationId="sci7.txd" peripheral="SCI7"/>
+      <configSetting altId="sdhi0.cd.p415" configurationId="sdhi0.cd" peripheral="SDHI0"/>
+      <configSetting altId="sdhi0.clk.p413" configurationId="sdhi0.clk" peripheral="SDHI0"/>
+      <configSetting altId="sdhi0.cmd.p412" configurationId="sdhi0.cmd" peripheral="SDHI0"/>
+      <configSetting altId="sdhi0.dat0.p411" configurationId="sdhi0.dat0" peripheral="SDHI0"/>
+      <configSetting altId="sdhi0.dat1.p410" configurationId="sdhi0.dat1" peripheral="SDHI0"/>
+      <configSetting altId="sdhi0.dat2.p206" configurationId="sdhi0.dat2" peripheral="SDHI0"/>
+      <configSetting altId="sdhi0.dat3.p205" configurationId="sdhi0.dat3" peripheral="SDHI0"/>
+      <configSetting altId="spi0.miso.p700" configurationId="spi0.miso" isUsedByDriver="true" peripheral="SPI0"/>
+      <configSetting altId="spi0.mosi.p701" configurationId="spi0.mosi" isUsedByDriver="true" peripheral="SPI0"/>
+      <configSetting altId="spi0.rspck.p702" configurationId="spi0.rspck" isUsedByDriver="true" peripheral="SPI0"/>
+      <configSetting altId="usbfs0.vbus.p407" configurationId="usbfs0.vbus" peripheral="USB_FS0"/>
+    </pincfg>
+  </raPinConfiguration>
+</raConfiguration>
