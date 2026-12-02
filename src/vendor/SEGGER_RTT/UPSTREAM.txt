@@ -1,0 +1,1 @@
+Source: https://github.com/renesas/ra-fsp-examples/tree/master/application_projects/r01an5865/Arm_DSP_Examples/ra_arm_dsp_examples_ek_ra2e1/src/SEGGER_RTT

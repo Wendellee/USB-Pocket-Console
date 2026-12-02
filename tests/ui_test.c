@@ -5,6 +5,8 @@
 #include "board/keys/key_port.h"
 #include "ui/widgets/ui_menu.h"
 #include "app/demos/lcd_demo.h"
+#include "app/demos/flash_demo.h"
+#include "app/demos/flash_write_demo.h"
 #include "components/lcd/st7735P3.h"
 #include <stddef.h>
 
@@ -83,6 +85,20 @@ fsp_err_t st7735_fill_rect(uint16_t x, uint16_t y, uint16_t width, uint16_t heig
 }
 
 
+static flash_write_result_t s_write_result;
+const flash_write_result_t * flash_write_result(void) { return &s_write_result; }
+bool flash_write_active(void) { return false; }
+const char * flash_write_stage_name(void) { return "Not run"; }
+void flash_write_start(uint32_t now) { (void)now; }
+void flash_write_start_nonvolatile(uint32_t now) { (void)now; }
+void flash_write_update(uint32_t now) { (void)now; }
+void debug_port_printf(const char * format, ...) { (void)format; }
+int debug_port_get_key(void) { return -1; }
+fsp_err_t w25q64_init(void) { return FSP_SUCCESS; }
+fsp_err_t w25q64_check_write_enable(uint8_t * before, uint8_t * enabled, uint8_t * disabled)
+{ *before=0x9CU; *enabled=0x9EU; *disabled=0x9CU; return FSP_SUCCESS; }
+fsp_err_t w25q64_read_info(w25q64_info_t * info)
+{ *info=(w25q64_info_t){.jedec={0xEFU,0x40U,0x17U}, .expected_id=true, .sr2=2U, .quad_enabled=true}; return FSP_SUCCESS; }
 size_t strlen(const char * text) { size_t n = 0U; while (text[n]) { ++n; } return n; }
 fsp_err_t lcd_demo_run(void) { return st7735_fill_rect(0, 0, 128, 150, 0xF800); }
 fsp_err_t lcd_demo_show_profile(void) { return st7735_fill_rect(0, 0, 128, 150, 0x001F); }

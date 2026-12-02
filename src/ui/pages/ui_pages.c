@@ -26,7 +26,7 @@ static const ui_menu_item_t s_boot[] =
 static const ui_menu_item_t s_reset[] =
 { ACTION("Cancel", UI_ACTION_BACK), ACTION("Restore", UI_ACTION_RESET) };
 static const ui_menu_item_t s_help[] =
-{ OPEN("Controls", UI_PAGE_CONTROLS), OPEN("Firmware", UI_PAGE_VERSION), OPEN("About", UI_PAGE_ABOUT) };
+{ OPEN("Controls", UI_PAGE_CONTROLS), OPEN("Firmware", UI_PAGE_VERSION), OPEN("About", UI_PAGE_ABOUT), OPEN("Flash probe", UI_PAGE_FLASH) };
 static const char * const s_controls[] =
 { "Up/Down: select", "Right/OK: enter", "Left: back", "Hold OK: home", "Hold Up/Down:", "repeat selection" };
 static const char * const s_version[] =
@@ -43,7 +43,8 @@ static const ui_page_t s_pages[UI_PAGE_COUNT] =
     {UI_PAGE_CONTROLS, "Controls", NULL, 0U, s_controls, 6U},
     {UI_PAGE_VERSION, "Firmware", NULL, 0U, s_version, 5U},
     {UI_PAGE_ABOUT, "About", NULL, 0U, NULL, 0U},
-    {UI_PAGE_NOTICE, "Notice", NULL, 0U, NULL, 0U}
+    {UI_PAGE_NOTICE, "Notice", NULL, 0U, NULL, 0U},
+    {UI_PAGE_FLASH, "Flash probe", NULL, 0U, NULL, 0U}
 };
 
 const ui_page_t * ui_page_get(ui_page_id_t id)

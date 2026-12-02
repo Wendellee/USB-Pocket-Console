@@ -4,6 +4,9 @@
 # Build from Debug/ or Release/ with the IDE's existing makefile/toolchain.
 .DEFAULT_GOAL := all
 
+# Also cover older IDE-generated compile recipes until their include lists regenerate.
+export C_INCLUDE_PATH := $(abspath ../ra_cfg/driver)$(if $(C_INCLUDE_PATH),;$(C_INCLUDE_PATH))
+
 # Cover the project's module layout without recursive directory expansion.
 APP_C_SRCS := $(wildcard ../src/*.c ../src/*/*.c ../src/*/*/*.c ../src/*/*/*/*.c)
 APP_OBJS := $(patsubst ../%.c,./%.o,$(APP_C_SRCS))
@@ -24,7 +27,7 @@ APP_FLAGS := -mcpu=cortex-m33 -mthumb -mfloat-abi=hard -mfpu=fpv5-sp-d16 \
  -O2 -g -fsigned-char -ffunction-sections -fdata-sections -fno-strict-aliasing \
  -Wall -Wextra -Wconversion -Wshadow -Wmissing-declarations \
  -D_RENESAS_RA_ -D_RA_CORE=CM33 -D_RA_ORDINAL=1 \
- -I../src -I. -I../ra_gen -I../ra_cfg/fsp_cfg -I../ra_cfg/fsp_cfg/bsp \
+ -I../src -I. -I../ra_gen -I../ra_cfg/driver -I../ra_cfg/fsp_cfg -I../ra_cfg/fsp_cfg/bsp \
  -I../ra/fsp/inc -I../ra/fsp/inc/api -I../ra/fsp/inc/instances \
  -I../ra/arm/CMSIS_6/CMSIS/Core/Include -std=c99 \
  -Wno-stringop-overflow -Wno-format-truncation --param=min-pagesize=0

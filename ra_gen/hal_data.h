@@ -4,8 +4,13 @@
 #include <stdint.h>
 #include "bsp_api.h"
 #include "common_data.h"
+#include "r_qspi.h"
+#include "r_spi_flash_api.h"
 #include "r_spi.h"
 FSP_HEADER
+extern const spi_flash_instance_t g_qspi_flash;
+extern qspi_instance_ctrl_t g_qspi_flash_ctrl;
+extern const spi_flash_cfg_t g_qspi_flash_cfg;
 /** SPI on SPI Instance. */
 extern const spi_instance_t g_spi_lcd;
 

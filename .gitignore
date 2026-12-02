@@ -1,0 +1,59 @@
+# e2 studio build trees: binaries, generated makefiles/linker metadata,
+# compilation database, emulation dependencies, and temporary test runtimes.
+# Regenerate build contents with e2 studio/FSP after a fresh clone.
+/Debug/
+/Release/
+/build/
+/Build/
+
+# Compiler, linker, coverage and analysis outputs outside the build trees.
+*.o
+*.obj
+*.d
+*.elf
+*.axf
+*.out
+*.map
+*.srec
+*.s19
+*.hex
+*.siz
+*.su
+*.gcda
+*.gcno
+*.gcov
+*.elf.in
+*.o.in
+/compile_commands.json
+
+# Probe-generated runtime settings/logs and accidental hardware launches for
+# simulator-only test executables. Keep the main firmware .launch files.
+*.jlink
+*.log
+/*_test.elf.launch
+
+# Personal IDE state. Keep .project, .cproject, .clangd and shared .settings.
+/.idea/
+/.metadata/
+/.settings/language.settings.xml
+*.launch.bak
+*.swp
+*.swo
+*~
+
+# Python helper caches / local environments.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/.venv/
+/venv/
+
+# OS-generated files.
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Intentionally versioned:
+# configuration.xml, ra_cfg/, ra_gen/, ra/, script/, makefile.defs,
+# .api_xml, .secure_*, ra_cfg.txt, source assets and vendor license notices.
+# Do not globally ignore .bin/.zip: future resource packs may use these formats.

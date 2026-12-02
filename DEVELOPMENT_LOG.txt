@@ -1,0 +1,132 @@
+USB POCKET CONSOLE - DEVELOPMENT LOG
+====================================
+
+Purpose
+-------
+Record verified development results, failures, root causes, fixes, and open
+questions. Distinguish hardware observations from simulation and assumptions.
+Append new dated entries; do not replace previous observations with guesses.
+
+2026-12-02 - External QSPI Flash bring-up and hardware write protection
+--------------------------------------------------------------------
+
+Hardware and configuration
+  Target: Renesas RA6M5, R7FA6M5BH3CFB.
+  Flash: expected W25Q64JVSSIQ; full ordering suffix has not been physically
+         confirmed. Observed JEDEC ID: EF 40 17 (not a unique package identifier).
+  Capacity under test: 8 MiB.
+  FSP: 6.6.0; QSPI instance: g_qspi_flash.
+  Protocol: Extended SPI, Standard Read, 3-byte addressing.
+  QSPCLK: 10 MHz (PCLKA 100 MHz / 10).
+  Pins: P500=CLK, P501=CS, P502=IO0, P503=IO1, P504=IO2/WP,
+        P505=IO3/HOLD. High drive strength is configured on all six pins.
+  Diagnostics: SEGGER RTT Terminal 0 and Help > Flash probe on the LCD.
+
+Initial symptoms (reported from the physical board)
+  JEDEC and status reads succeeded:
+    SR1=9C, SR2=02, SR3=00
+    BUSY=0, WEL=0, QE=1, BP[2:0]=7
+  BP=7 with CMP=0 and WPS=0 indicated full-array protection.
+  Both volatile status update (50h + 01h/SR1) and nonvolatile status update
+  (06h + 01h/SR1/SR2) left SR1 at 9C. The application rejected the readback
+  and stopped before issuing Chip Erase.
+  Error 24 was FSP_ERR_WRITE_FAILED assigned by the software verification,
+  not an error code transmitted by the Flash chip.
+
+Diagnostic evidence
+  A separate WREN/WRDI test produced:
+    SR1 before=9C, after06=9E, after04=9C
+  Thus, the chip accepted write-enable/disable commands and WEL changed
+  correctly. WEL permission alone did not prove status registers were writable.
+  Missing post-write status logs initially slowed diagnosis; actual and expected
+  status values and failure-stage messages were subsequently added.
+
+Root cause
+  The board adapter omitted the QSPI write-protect output-level configuration.
+  FSP R_QSPI_Open() initializes R_QSPI->SFMPMD to zero.
+  In Standard/Dual read modes, RA6M5 drives QIO2 according to SFMPMD.SFMWPL.
+  Its zero/default value drives QIO2 LOW. On this board QIO2 connects to /WP.
+  With the observed Flash protection state, status-register writes were blocked.
+
+  This was NOT an XML "read-only" setting:
+    - Standard Read selects the memory-mapped read command/protocol.
+    - It does not prohibit program, erase, or direct write commands.
+    - GPIO High drive strength specifies electrical output capability.
+    - High drive strength does not mean the signal is driven HIGH.
+
+Fix
+  File: src/board/flash/flash_port.c
+  After successful R_QSPI_Open(), outside a direct communication transaction:
+
+    R_QSPI->SFMPMD |= R_QSPI_SFMPMD_SFMWPL_Msk;
+    __DSB();
+
+  This releases active-low /WP in the current Standard Read configuration.
+  The fix belongs in board/, because it adapts MCU pin-control behavior to the
+  board wiring. The vendor FSP driver and Flash protection rules were not bypassed.
+  Readback checks remain strict; erase is not issued after a failed unlock check.
+  Reopening QSPI must reapply this setting because FSP Open clears the register.
+
+Verified physical-board result after the fix
+  Command: E (volatile BP unlock followed by full erase/program/readback test).
+  Unlock readback: SR1=80, SR2=02, SR3=00.
+  BP changed from 7 to 0; QE remained 1.
+  Chip Erase completed after approximately 14 seconds of reported BUSY polling.
+  Every byte in the full 8 MiB array was checked for FF after erase.
+  Programmed 1,280 address-dependent test bytes:
+    - 1,024 bytes starting at offset 0010F3, split at 256-byte page boundaries.
+    - 256 bytes starting at offset 7FFF00 (last page).
+  Readback checked the full 8 MiB array: test data matched, and all other bytes
+  remained FF. Final result: RW test: PASS.
+  Post-test snapshot: SR1=80, SR2=02, SR3=00; BUSY=0, WEL=0, BP=0, QE=1.
+
+Scope and limitations
+  Verified: single-line SPI identification/status communication, volatile BP
+  unlock, full-array erase and blank check, selected-page programming, page
+  splitting, and full-array readback at 10 MHz.
+  This did NOT program all 8 MiB with test patterns. Only 1,280 bytes were written.
+  Quad data transfers, higher clock rates, power-cycle retention, endurance,
+  wear leveling, and long-term reliability have not been verified by this test.
+  QE=1 alone does not establish that IO2/IO3 quad transfers work.
+  Original nonvolatile BP protection is expected to return after reset/power loss
+  following the E path; that return behavior still needs a separate board check.
+  The N path changes BP persistently; it was attempted before the /WP fix but
+  did not change the observed protection. Its post-fix hardware operation has
+  not been established by the successful E test.
+  The post-test read-only probe message "Array read/write is NOT tested" describes
+  that probe alone, not the preceding successful RW test.
+
+Commands and destructive-operation boundary
+  f: read ID/status; during an active test, report progress only.
+  W: WREN/read/WRDI/read diagnostic; no array erase/program.
+  E: volatile BP unlock, ERASE ALL 8 MiB, program and verify test data.
+  N: persistent BP unlock, ERASE ALL 8 MiB, program and verify test data.
+  E/N are manually triggered and never run automatically at boot.
+  Once real assets are stored, remove or explicitly gate destructive test commands.
+  Do not repeatedly erase the device merely to confirm that an existing PASS persists.
+
+Related implementation
+  src/board/flash/flash_port.c,h       FSP transactions and /WP control
+  src/components/flash/w25q64.c,h      Flash commands, bounds and status parsing
+  src/app/demos/flash_demo.c,h         RTT commands and LCD status snapshot
+  src/app/demos/flash_write_demo.c,h   Nonblocking test state machine
+  src/board/debug/debug_port.c,h      Nonblocking SEGGER RTT adapter
+  tests/flash_rw_test.c               Mock Flash /WP failure regression and flow tests
+
+Lessons for future storage drivers
+  1. Separate software read mode, electrical drive strength, output level,
+     WEL, array protection, and status-register protection.
+  2. Inspect MCU reset values and vendor-driver initialization, not only the
+     external memory command table.
+  3. Log raw status before and after a write, and identify the exact failed stage.
+  4. A successful transport API call does not prove the memory accepted a write.
+  5. Validate writes by waiting for completion and comparing actual readback.
+  6. Use simulation for control-flow regressions; use the board to establish
+     electrical behavior and actual device compatibility.
+
+References
+  RA6M5 Hardware Manual, Chapter 35, Table 35.11 (QIO2/QIO3 pin states):
+  https://www.renesas.com/en/document/man/ra6m5-group-users-manual-hardware
+  Winbond W25Q64JV data sheet (status protection and status-register commands):
+  https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/908/W25Q64JV-RevM-12242024-Plus.pdf
+  Local FSP source: ra/fsp/src/r_qspi/r_qspi.c

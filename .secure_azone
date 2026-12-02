@@ -87,6 +87,7 @@
             <slot name="ICU_EXT_IRQ11.CM33" secure="true"/>
             <slot name="ICU_EXT_IRQ4.CM33" secure="true"/>
         </peripheral>
+        <peripheral name="QSPI.CM33" security="s"/>
         <peripheral name="ICU.CM33">
             <slot name="IRQ0.CM33" secure="true"/>
             <slot name="IRQ1.CM33" secure="true"/>

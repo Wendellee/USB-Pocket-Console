@@ -1,4 +1,6 @@
 #include "hal_data.h"
+#include "board/debug/debug_port.h"
+#include "app/demos/flash_demo.h"
 #include "components/lcd/lcd_panel_init.h"
 #include "app/demos/lcd_demo.h"
 #include "components/lcd/lcd_panel_config.h"
@@ -31,6 +33,9 @@ bsp_ipc_semaphore_handle_t g_core_start_semaphore =
  **********************************************************************************************************************/
 void hal_entry(void)
 {
+    debug_port_init();
+    /* Probe once per boot, independently of LCD success. No flash writes. */
+    flash_demo_run();
     /* Turn both status LEDs off before attempting the panel startup. */
     (void) R_IOPORT_PinWrite(&g_ioport_ctrl, BSP_IO_PORT_08_PIN_00, BSP_IO_LEVEL_LOW);
     (void) R_IOPORT_PinWrite(&g_ioport_ctrl, BSP_IO_PORT_08_PIN_01, BSP_IO_LEVEL_LOW);
@@ -60,6 +65,7 @@ void hal_entry(void)
     while (1)
     {
         uint32_t now_ms = (s_key_test_result == FSP_SUCCESS) ? app_keys_now_ms() : ++fallback_ms;
+        flash_demo_poll(now_ms);
         if (s_key_test_result == FSP_SUCCESS)
         {
             button_event_t event;

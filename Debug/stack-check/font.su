@@ -1,2 +1,0 @@
-src/ui/gfx/font.c:15:6:ui_text_measure	48	static
-src/ui/gfx/font.c:53:6:ui_text_render_row	80	static

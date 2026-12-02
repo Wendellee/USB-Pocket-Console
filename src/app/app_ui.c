@@ -1,4 +1,6 @@
 #include "app_ui.h"
+#include "app/demos/flash_demo.h"
+#include "app/demos/flash_write_demo.h"
 #include "board/keys/key_port.h"
 #include "app/demos/lcd_demo.h"
 #include "app/demos/splash_demo.h"
@@ -66,6 +68,7 @@ fsp_err_t app_ui_handle_event(const button_event_t * event, uint32_t now_ms)
 
 static fsp_err_t app_ui_information(const ui_page_t * page)
 {
+    if (page->id == UI_PAGE_FLASH) { return flash_demo_draw(); }
     static const char * const notices[][4] =
     {
         {"UI page is ready.", "USB/SD drivers", "are not connected.", "Left: return"},
@@ -92,6 +95,12 @@ static fsp_err_t app_ui_information(const ui_page_t * page)
 
 fsp_err_t app_ui_update(uint32_t now_ms)
 {
+    static uint32_t flash_revision;
+    if ((s_ui.location.page == UI_PAGE_FLASH) && (flash_revision != flash_write_result()->revision))
+    {
+        flash_revision = flash_write_result()->revision;
+        s_drawn_revision = 0U;
+    }
     if (s_preview)
     {
         fsp_err_t err = splash_demo_update(now_ms);
