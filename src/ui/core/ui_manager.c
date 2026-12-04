@@ -82,6 +82,9 @@ ui_effect_t ui_manager_input(ui_manager_t * manager, ui_input_t input)
     {
         case UI_ACTION_OPEN: return ui_manager_open(manager, item->target) ? UI_EFFECT_REDRAW : UI_EFFECT_NONE;
         case UI_ACTION_NOT_READY: return ui_notice(manager, UI_NOTICE_NOT_READY);
+        case UI_ACTION_HID_START:
+            return ui_manager_open(manager, UI_PAGE_HID_MOUSE) ? UI_EFFECT_HID_START : UI_EFFECT_NONE;
+        case UI_ACTION_HID_TEST: return UI_EFFECT_HID_TEST;
         case UI_ACTION_ICONS: return ui_notice(manager, UI_NOTICE_ICONS);
         case UI_ACTION_LIST: manager->settings.style = UI_MENU_LIST; break;
         case UI_ACTION_PHOTO1: case UI_ACTION_PHOTO2: case UI_ACTION_PHOTO3:

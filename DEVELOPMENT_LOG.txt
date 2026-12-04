@@ -130,3 +130,499 @@ References
   Winbond W25Q64JV data sheet (status protection and status-register commands):
   https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/908/W25Q64JV-RevM-12242024-Plus.pdf
   Local FSP source: ra/fsp/src/r_qspi/r_qspi.c
+
+
+===============================================================================
+2026-12-03 - Partitioned littlefs integration (hardware validation pending)
+===============================================================================
+Baseline
+  Working tree was clean on local main (tracking origin/release).
+  Existing physical-board result: 10 MHz single-line W25Q64 erase/program test PASS.
+  Preserve flash_port.c: set SFMPMD.SFMWPL after every successful R_QSPI_Open().
+  High pin drive strength is not a HIGH output level. This fix was not changed.
+
+Reference review and chosen adaptation
+  Reviewed local EK-RA6M5/littlefs_qspi example XML and application flow.
+  Reference uses 32 MiB, four-byte addresses, QPI, and auto-format on mount error.
+  None of those board-specific choices were copied.
+  Kept existing Pocket Extended SPI, three-byte addresses and 10 MHz clock.
+  No additional FSP littlefs/QSPI stack: the custom adapter shares the existing
+  W25Q64 driver and its board-port /WP fix, avoiding a second peripheral owner.
+  Upstream: littlefs v2.11.2, BSD-3-Clause. Original sources/license in vendor/.
+  https://github.com/littlefs-project/littlefs/tree/v2.11.2
+
+Partition and ownership
+  000000..7EFFFF: littlefs, 8128 KiB / 2032 blocks of 4096 bytes.
+  7F0000..7FFFFF: reserved, 64 KiB; not exposed to the filesystem callbacks.
+  One lfs_t and file handle owned by app/app_storage.c in the main loop.
+  Existing flash_demo_poll remains the only RTT input reader and dispatches
+  filesystem commands to app_storage_command(). E/N now report DISABLED and
+  cannot launch the old destructive state machine, regardless of mount state.
+  Old test implementation remains source-only for explicit regression testing.
+
+Implementation
+  components/flash/w25q64.c: aligned/bounded 20h sector erase with three-byte address.
+  components/storage/lfs_flash_bd.c: read/prog/erase/sync callbacks, partition
+  checks, 256-byte physical page splitting, BUSY waits, program readback and
+  full-sector blank checks. Volatile BP unlock is performed only on explicit
+  format/write intent; compare status and preserve QE and all unrelated bits.
+  Timeouts: program 20 ms, sector erase 1000 ms, initial ready/sync 1000 ms.
+  Actual wait uses bounded 1 ms BSP delays and does not depend on SysTick startup.
+  On transport/timeout/verification failure, latch an I/O fault and refuse further
+  filesystem operations in this boot. Do not reset/retry a possibly busy device.
+  Static read/prog/file caches: 256 bytes each; lookahead: 32 bytes.
+  read_size=16, prog_size=16, block_size=4096, block_cycles=500.
+  LFS_NO_MALLOC with lfs_file_opencfg; no filesystem heap allocation.
+  LFS_DEFINES configured in makefile.defs and Debug/Release .cproject entries.
+  Main stack increased from 0x800 to 0x2000 in configuration.xml and bsp_cfg.h.
+  Heap remains unchanged; no filesystem allocation depends on it.
+  Upstream conversion warnings are locally isolated; project warnings stay enabled.
+
+Application flow
+  Boot: open/check flash -> mount -> read/compare existing /pocket-test.txt.
+  Mount failure: report only. Never auto-format, unlock, create or rewrite.
+  F followed by ! within 10 seconds: explicit partition format, then mount.
+  Other non-newline commands cancel confirmation. An unarmed/expired ! does nothing.
+  t: unlock/verify -> create/truncate test file -> write -> sync -> close ->
+     reopen read-only -> exact length/content comparison -> close.
+  u: unmount. m: mount and compare existing file. r: compare only. s: status.
+  f: existing read-only ID/status probe. W: existing WREN/WRDI diagnostic.
+  LCD: Help > Storage, refreshed on storage status revision.
+  Format initializes filesystem metadata; it is not a full-chip/secure erase.
+  Synchronous littlefs calls may pause UI briefly; never invoke them from an ISR.
+
+Software validation
+  Real littlefs + app + adapter + W25Q64 + flash_port on emulated ARM/NOR:
+    - Blank mount failure does not erase, program or change status protection.
+    - F/! confirmation, expiration, cancellation and E/N isolation.
+    - Explicit format, test-file write/sync/close, read/compare.
+    - Recreated mount context with restored BP=7 reads without any flash writes.
+    - A 9216-byte non-inline file survives unmount/remount and exact comparison.
+    - Sector alignment/range, page boundary splitting, final filesystem block.
+    - Every byte of the reserved 64 KiB remains unchanged.
+    - Independent runs inject stuck BUSY, ignored program, and ignored erase;
+      each fault is detected and subsequent writes are refused.
+  Existing flash probe, legacy full-array mock test, and UI C regression passed.
+  UI regression includes all page bounds; PNG export was not run.
+  Main firmware build succeeded. No on-board filesystem results claimed here.
+
+Required physical follow-up
+  Flash Debug/261023_ra6m5.elf. Open RTT and Help > Storage.
+  First time only: F -> ! -> expect Format:0, Mount:0; t -> expect READ PASS.
+  u -> m -> READ PASS. Then fully remove target power (including debugger 3.3V).
+  Reapply power: automatic mount/read must produce READ PASS without F/! or t.
+  If startup logs were missed, send r. Capture RTT and LCD result for this record.
+  Do not start USB HID implementation until the physical persistence check passes.
+  Static assets and settings migration are deferred. Wear leveling is delegated
+  to littlefs allocation/metadata relocation; no endurance or power-cut-in-write
+  stress testing has been performed.
+
+Final build: text=170064 bytes, data=16 bytes, bss=12196 bytes.
+Compiler diagnostics: zero. RTT control block in this ELF: 0x20002F0C.
+
+-------------------------------------------------------------------------------
+2026-12-03 - Physical-board littlefs results supplied by Wendell
+-------------------------------------------------------------------------------
+  Initial boot: JEDEC EF 40 17; SR1=9C SR2=02 SR3=00; BP=7.
+  Mount returned -84 (LFS_ERR_CORRUPT); no automatic format occurred.
+  This was consistent with the previous raw-array test layout, not proof of a
+  hardware fault. FSP=0 indicated that transport had not reported an error.
+  Explicit F -> !: Format=0, Mount=0.
+  t: Create/write/sync/close=0; READ PASS for /pocket-test.txt, exactly 55 bytes.
+  u -> m: Unmount=0, Mount=0; existing file compared successfully, no rewrite.
+  Next boot (probe counter restarted at #1): SR1=9C SR2=02 SR3=00; BP=7.
+  Automatic Mount=0 followed by READ PASS; verified=1, FSP=0.
+  No new format or test-file write appeared in that boot sequence.
+
+  Established on hardware: filesystem formatting, file commit/close, readback,
+  unmount/remount, and file availability after a new firmware startup. Restored
+  BP protection does not prevent reading. The /WP workaround remains required
+  for later explicit volatile unlocks and writes.
+  The transcript alone cannot distinguish reset from complete power removal.
+  Full power-cycle retention remains conditional on confirmation that all
+  target supplies, including debugger power/backfeed, were removed.
+  No claim is made about interrupted-write recovery or endurance stress tests.
+  This result supersedes the earlier pending status for the operations above.
+
+
+===============================================================================
+2026-12-03 - Manual high-capacity littlefs stress test (board run pending)
+===============================================================================
+Clarifications
+  Filesystem partition size and runtime file occupancy are different decisions.
+  There is no required percentage of a chip that must be assigned to littlefs.
+  Pocket keeps 8128 KiB filesystem + 64 KiB reserved; no repartition/reformat.
+  Static buffers refer to RAM allocation, not static wear leveling.
+  littlefs provides statistical dynamic wear leveling. No independent FTL or
+  cold-data migration algorithm has been added. block_cycles=500 concerns
+  metadata relocation, not a count of whole-filesystem writes.
+  Power removal/reset never requests format. Mount failures remain report-only.
+  Unsynced/unclosed updates are not guaranteed committed; interruption testing
+  is separate from a completed-write power-cycle retention check.
+
+New application
+  src/app/storage_stress.c,h: cooperative manual test state machine.
+  src/app/app_storage_internal.h: exclusive diagnostic lease of the SAME lfs_t.
+  hal_entry processes one 512-byte chunk per iteration. Individual littlefs
+  operations can still block for allocation, flash erase, or commit work.
+  Ordinary storage APIs refuse access during the lease; RTT permits only x/s
+  during the test, preventing format/unmount/raw-command races.
+
+Commands and data boundary
+  S -> ! (10 seconds): replace ONLY /pocket-stress.bin and start three rounds.
+  v: read-only verify the retained file after restart, no unlock or array writes.
+  x: cancel active test; close/release, retain partial file, never auto-retry.
+  k -> !: remove ONLY /pocket-stress.bin. Other files are not removed.
+  F -> ! remains explicit format and is not needed for stress testing.
+  E/N stay disabled. Nothing automatically starts stress, formats or cleans up.
+  Refuse if other allocated blocks exceed 4% after removing the old test file.
+
+Workload and pass criteria
+  Payload file: 7,657,472 bytes (~92.00% FS, ~91.28% complete chip).
+  Rounds: 00, FF, address-dependent word pattern. A 32-byte header identifies
+  version, round, expected size and a header checksum; compare every file byte.
+  Each round: write -> sync/close -> unmount/mount -> open/read/compare/close.
+  Total required compared bytes for full test: 22,972,416; zero mismatches.
+  Retain final file for a later read-only check after a real power cycle.
+  New adapter bitmaps count distinct successfully read/programmed/erased sectors
+  across the manual run. Program and erase must EACH cover >=90% of all 2048
+  chip sectors before full-test PASS. Numerator is limited to 2032 FS sectors.
+  Audit is diagnostic RAM state, not persistent wear/endurance accounting.
+  First mismatch reports logical file offset and expected/actual byte, then stops.
+  Reserved 64 KiB is excluded. This is not an exhaustive all-address raw NOR test.
+  No claim of 90% integrity: every checked byte must match, i.e. 100% comparison.
+
+Software validation
+  tests/storage_stress_test.c reuses complete board/NOR mock and runs actual
+  full-capacity littlefs operations, not a scaled-down partition or fake API.
+  Three rounds PASS; unique program/erase coverage >=90% of chip sectors.
+  Original marker remains readable and every reserved-region byte is unchanged.
+  Unmount + restore BP=7 + mount + retained-file verify performs no erase,
+  page programming, or status-register writes.
+  Inject a physical bit error at logical file offset 128, discard caches:
+  verifier detects the exact offset and returns LFS_ERR_CORRUPT.
+  Confirmation expiration, command isolation, cancellation, scoped cleanup and
+  space refusal also pass. Existing baseline storage/fault tests pass.
+  Run: tests/test_storage.ps1 -Stress (Arm GNU + Python Unicorn required).
+  Physical large-file stress and its power-cycle retention are not yet verified.
+
+References
+  https://github.com/littlefs-project/littlefs#readme
+  https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md
+
+Stress firmware build: text=174992, data=16, bss=13888 bytes; zero compiler diagnostics.
+RTT control block for this build: 0x200035A8 (supersedes prior ELF address).
+
+
+===============================================================================
+2026-12-03 - Physical high-capacity littlefs verification: PASS (PKT-STO-VAL-001)
+===============================================================================
+Evidence supplied by Wendell is archived byte-for-byte under docs/validation/:
+  2026-12-03-pocket-littlefs-stress-rtt.txt
+Analysis and scope:
+  2026-12-03-pocket-littlefs-stress-report.txt
+Evidence/source/ELF review hashes:
+  2026-12-03-pocket-littlefs-stress-manifest.json
+
+Observed on this unit at 10 MHz, Extended SPI, JEDEC EF 40 17:
+  - Existing mount=0 and 55-byte marker PASS before stress; no format required.
+  - S -> ! completed 00, FF and address-pattern write/verify rounds.
+  - File length per round: 7,657,472 bytes (~92.00% FS, ~91.28% chip).
+  - Three-round result: error=0, checked=22,972,416, mismatches=0.
+  - Distinct read/program/erase sectors: 2032/2031/2030.
+  - Whole-chip program coverage: 99.169922%; erase coverage: 99.121094%.
+  - New startup restored SR1=9C/BP=7; mount and existing marker passed again.
+  - v read-only check: checked=7,657,472, error=0, mismatches=0.
+  - Large-file comparison total: 30,629,888 bytes, zero differences.
+  - k -> ! returned Delete test file:0; no format was invoked.
+
+Disposition: high-capacity storage functional milestone accepted on this unit.
+This supersedes the earlier pending status for the stress workflow and new-boot
+retained-file read. No claim of all-address testing or lifetime qualification.
+Power-off method/off-time, timing/environment, and exact flashed binary hash
+were not captured. A new boot alone does not prove complete supply removal.
+Post-cleanup absence/free-space/marker checks were not included in the log.
+The archived report distinguishes sector-touch coverage from bytewise coverage
+and the code-reviewed no-format path from untested interruption scenarios.
+No firmware code, flash contents, Git index or commits changed for this record.
+
+
+===============================================================================
+2026-12-03 - USB-FS HID mouse integration (Windows board verification pending)
+===============================================================================
+Scope and architecture
+  Added a standard three-byte Boot Mouse. Kept board/components/app layering.
+  board/usb: FSP adapter, controller ownership, EP0 replies and static buffers.
+  components/usb_hid: identity configuration, descriptors and pure-C HID protocol.
+  app/app_hid: link state, eight-report queue, input mapping, UI/RTT diagnostics.
+  Existing littlefs data/partition and E/N isolation are preserved. No formatting,
+  external application interaction, new commit or Git push was performed.
+
+Hardware review
+  Reviewed/rendered Pocket schematic USB, MCU and power sheets (2026-11-04 exports).
+  USB1 / USB-Device -> USBFS0: USB_DP pin39, USB_DM pin38, VBUS via 15k/30k to
+  P407 pin36, VCC_USB=3.3V. USB2 uses CH340N and is a different USB/UART path.
+  Do not copy EK Host pin settings: Pocket P500/P501 must remain QSPI CLK/CS.
+  Pin configuration already selected P407 USBFS VBUS; no D+/D- GPIO remapping.
+
+FSP integration
+  Used installed Renesas.RA.6.6.0.pack, unmodified USB Basic/PHID source files.
+  45 .c/.h files verified byte-identical; origin/complete BSD notice accompany them.
+  Peripheral, full-speed, IP0, PHID; no RTOS, DMA/DTC or host mode.
+  Internal module ID basic_on_usb_hhid is FSP's HID-capable Basic provider; the
+  enabled class is peripheral PHID, not Host HID.
+  Added USBFS INT/RESUME at vector slots 9/10, priority10; old vector slots kept.
+  PLL2 uses XTAL24 /2 *20=240MHz, USBCLK /5=48MHz. Existing main PLL200MHz and
+  PCLKA100MHz/QSPI10MHz remain unchanged. No TrustZone/DLM/download-policy edits.
+  configuration.xml, ra_gen and ra_cfg synchronized; helper is idempotent for this
+  snapshot. makefile.defs includes nested USB driver/hardware source directories.
+
+Protocol and customization
+  Manufacturer Wendell; product Wendell Pocket Mouse; serial POCKET-0001.
+  Identity fields are centralized in usb_identity.h; strings <=31 ASCII chars,
+  converted into UTF-16LE descriptors. Device BCD release 0x0100 is 1.00.
+  VID1209/PID0001 is the pid.codes shared PRIVATE TEST pair, not an assigned
+  Pocket product identity. Prohibited on redistributed/sold/manufactured devices;
+  the source and documentation state this rule. Obtain authorized IDs for release.
+  Device descriptor18, configuration34, report50; one interface, HID/Boot/Mouse.
+  EP0 max64, interrupt IN0x81 max3 and interval10ms; bus-powered100mA declared,
+  no remote wakeup. Actual board current and suspend-power compliance not measured.
+  Report: button bits0..2 + padding, signed relative X/Y (-127..127), no Report ID.
+  Report/Boot use identical three-byte format; no wheel, drag or keyboard in v1.
+  Supports GET_DESCRIPTOR(HID/Report), GET_REPORT(Input ID0), GET/SET_IDLE,
+  GET/SET_PROTOCOL. Invalid/unsupported requests explicitly STALL.
+  Idle repeats button state with zero delta, never replays relative motion.
+
+Important vendor API findings
+  R_USB_EventGet must use a DIFFERENT control object from R_USB_Open.
+  FSP6.6 PHID write completion initializes status but NOT data_size; only defined
+  fields are inspected. A mock with garbage data_size guards against regression.
+  Control and interrupt payloads are copied to separate static buffers whose
+  lifetime spans asynchronous completion. A busy buffer is not overwritten.
+
+Application and cooperative service
+  USB enumeration/service does not depend on the selected page; motion defaults OFF.
+  USB Functions > HID: Start mouse, Connection, Test move.
+  Direction keys move while held; center CLICK queues down+up, long center exits
+  to Home without synthesizing a click. Exit, reset, suspend or detach disarms.
+  Reconfiguration/resume requires explicit re-enable and queues a neutral report.
+  Queue overload drops stale work and retains neutral release. BUSY retries the
+  front item; transfer failure or active timeout disarms and reports the error.
+  First report grace is 10s for host driver binding; subsequent active transfers
+  have a 1s application deadline. These deadlines are not USB specification limits.
+  RTT h=status, j=single right movement; shared input dispatcher retains storage
+  command isolation during stress. No separate consumer races the RTT down buffer.
+  board/service/background is a guarded, allocation-free main-context callback.
+  LCD SPI polling/delay and littlefs reads/BUSY waits yield to USB service so a
+  long draw or erase does not prevent control-task polling. Hook never re-enters
+  LCD/Flash/UI; SysTick provides timestamps when available. No hard real-time claim.
+
+Validation
+  USB topology/clock/pin/vector/SDK-source consistency checks passed.
+  Synchronizer idempotency checked with hashes of XML/generated artifacts.
+  Real ARM component/app/board-port simulation passed: descriptor Input-bit parsing,
+  UTF-16 strings, control replies and STALLs, event-object separation, static buffer
+  lifetime, default no-motion, movement/clamp, ordered click release, queue overflow,
+  BUSY retry, detach, configured/attach-transient handling, suspend/resume, timeout,
+  masked-interrupt guard and background-hook non-reentrancy.
+  UI C regression: all pages fit; HID start/exit navigation passed; PNG not exported.
+  Existing storage/fault regressions and full 92%-capacity three-round workload
+  with cooperative hooks passed. Physical USB endpoints are mocked in these tests.
+  Main firmware builds successfully; Windows enumeration and actual pointer/click
+  behavior, reconnect/resume, and simultaneous physical LCD/Flash loads remain to
+  be established on the board. No hardware result is claimed from simulation.
+  Final build: zero compiler warnings; text=196080, data=256, bss=16468 bytes.
+  _SEGGER_RTT address in this ELF: 0x20003860 (may change in future builds).
+
+Learning and board workflow
+  docs/USB_HID_GUIDE.txt explains files/functions, descriptors, USB setup packet
+  layout, ID vs class recognition, endpoint direction, report examples and testing.
+  Flash main Debug/261023_ra6m5.elf using existing SWD_Check; connect USB-Device.
+  Check Open=0, CONFIGURED, Windows VID/PID and HID mouse. Use h then j, then UI
+  mouse mode. Save RTT and host-side result for a subsequent physical report.
+  Never reformat working littlefs just to test USB.
+
+Primary references
+  https://renesas.github.io/fsp/group___u_s_b___p_h_i_d.html
+  https://github.com/renesas/fsp/tree/v6.6.0/ra/fsp/src/r_usb_basic
+  https://www.usb.org/document-library/device-class-definition-hid-111
+  https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/keyboard-and-mouse-hid-client-drivers
+  https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/hidclass-hardware-ids-for-top-level-collections
+  https://pid.codes/1209/0001/
+
+2026-12-03 - Physical USB enumeration failure / diagnostic firmware
+  User RTT: repeated RESET/ADDRESS, Link=0, no CONFIGURED or HID requests.
+  Windows independently reports Unknown USB Device (Device Descriptor Request
+  Failed), instance USB\VID_0000&PID_0002. The intended 1209:0001 identity has
+  not been established. This is not evidence of a missing HID mouse driver.
+  Root cause remains unresolved; no hardware or descriptor fix is claimed.
+  Split DEFAULT and ADDRESS logging; h now prints read-only USB clock, EP0,
+  hardware SETUP and FSP last-decoded standard-request snapshots.
+  Standard USB requests are handled inside FSP and do not increment the HID
+  requests counter. Snapshots are not packet traces and can be overwritten.
+  No FIFO data reads, flag clears, vendor-source edits or Flash writes added.
+  HID ARM regression passes; main build passes with zero compiler warnings.
+  Build text=196696, data=254, bss=16470; _SEGGER_RTT=0x200040B0.
+  Next physical check: flash current ELF, reconnect USB-Device, send h after
+  failure, retain USB-DIAG output; compare data cable/direct PC port if needed.
+
+2026-12-03 - First EP0 diagnostic snapshot from physical Pocket
+  Repeated RESET (DEFAULT); Link=0, no ADDRESS/CONFIGURED reported.
+  USBCKCR=06, USBCKDIVCR=06, PLL2CR=00, OSCSF=68.
+  SYSCFG=0411, SYSSTS0=0001, INTENB0=DD00, INTSTS0=00D0.
+  DCPCTR=0040, DCPMAXP=0040, CFIFOSEL=0400, CFIFOCTR=0000.
+  Hardware SETUP and FSP last-decoded SETUP fields all zero at capture time.
+  Clock selection matches PLL2 and divide-by-five; OSCSF indicates main, PLL
+  and PLL2 stabilization. This is not a physical frequency/accuracy measurement.
+  SYSCFG shows peripheral mode, SCKE/USBE enabled and D+ pull-up enabled.
+  INTSTS0 shows VBUS high and no pending VALID/CTRT at snapshot time.
+  No evidence yet of successful SET_ADDRESS or device descriptor delivery.
+  Snapshots alone cannot prove that no SETUP was ever received; reset and
+  vendor state initialization can clear request history.
+  Do not change VID/PID, install a custom HID driver or rewrite descriptors
+  as a purported fix without more evidence. No firmware fix claimed.
+  Next isolation: known data cable, direct PC port, both Type-C orientations;
+  confirm physical 24MHz crystal and C19/C20 actual values (schematic says
+  18nF, which requires checking against the crystal loading specification).
+  If unchanged, inspect USB1 A6/B6 -> L1/R1 -> MCU pin39 (D+), A7/B7 ->
+  L1/R2 -> MCU pin38 (D-), USB supply and packet waveform with board unpowered
+  for resistance/continuity measurements. Do not short choke terminals blindly.
+
+2026-12-03 - Software isolation after data-cable/direct-port checks
+  User reports alternate cable and both Type-C orientations/direct PC connection
+  still fail, and confirms hardware is sound. Continue software isolation.
+  Added temporary POCKET_USB_ENUM_TEST_ONLY=1 boot selection; USB/RTT only,
+  no LCD, key IRQ/SysTick or Flash initialization. Restore normal boot with 0.
+  Added vendor-preserving GNU --wrap IRQ trace with first-eight CTRT records and
+  cumulative flag observations, retained across USB bus resets. No ISR prints,
+  FIFO access or status clears. Added actual PLL2CCR to h diagnostics.
+  Main build passes with zero warnings; HID ARM tests pass, including capture
+  before vendor flag clearing and retention across a subsequent simulated reset.
+  Verified ELF USB IRQ slot9 resolves to wrapper Thumb address 0x000089F5.
+  Diagnostic build: text=197484, data=254, bss=16574; RTT=0x20004118.
+  Physical USB-only result pending. No root cause or repair claimed yet.
+  docs/USB_ENUM_DIAGNOSTIC.txt contains selection, testing and trace limitations.
+
+2026-12-03 - USB-only physical result and effective build verification
+  Isolated startup reproduces failure: total IRQ15, DVST observations9, CTRT0,
+  VALID0, sequence error observations0. No successful ADDRESS/CONFIGURED.
+  PLL2CCR=2701 decodes MOSC /2 x20; USB source PLL2 /5 is correct for 24MHz.
+  Preprocessed actual FSP register source: USBFS0 peripheral PHID/no host/no RTOS,
+  little endian, PLL2 /5. Vendor42 source/internal-header files match FSP6.6.0.
+  No software configuration defect found in this check; no repair claimed.
+  Keep current diagnostic firmware. Next evidence must distinguish clock/bus
+  reception from host behavior, using waveform measurement or host-side tracing.
+  Evidence: docs/validation/2026-12-03-usb-enumeration-isolation.txt.
+
+2026-12-03 - Local official PHID reference comparison and candidate firmware
+  Reference: EK-RA6M5 usb_phid, FSP6.4 FreeRTOS keyboard. Pocket remains FSP6.6
+  bare-metal Boot Mouse; board/components/app layering retained.
+  Applied reference BC attach, IRQ12, request notifications, double buffering,
+  P407 drive option. Preserve QSPI P500/P501, clocks, /WP fix and no-autoformat.
+  Hardened startup with FSP pull-up OFF250ms -> ON only with VBUS, eight bounded
+  EventGet iterations, aligned descriptor tables and compile-time size checks.
+  Fixed configuration synchronizer to reconcile already-existing XML properties;
+  previously it only inserted missing module/config blocks. Hash-idempotency PASS.
+  Full UI restored, USB_ENUM_TEST_ONLY=0; tag reference-rework-1; IRQ trace kept.
+  HID regression and real littlefs/flash-stack regression PASS. Forced complete
+  build PASS, zero compiler warnings; 45 vendor USB files unchanged from pack.
+  Build text198068/data254/bss16582; RTT0x20004120.
+  No physical enumeration result and no confirmed root-cause fix claimed.
+  Detailed reference differences and acceptance test:
+  docs/validation/2026-12-03-usb-reference-rework.txt.
+
+2026-12-03 - Runtime confirmed alive; diagnostic transport expanded
+  User confirms full UI/keys operate and RTT h responds. Earlier absence of
+  startup HID messages is not evidence of a boot hang. No BC rollback performed.
+  Latest connected h: Link0, SYSCFG0411, VBUS high (INTSTS0=00D0), nominal USB
+  clock configuration unchanged, SETUP snapshots zero. USB-IRQ line absent from
+  the supplied excerpt; do not infer a new IRQ count from a missing line.
+  RTT default channel0 was only1024 bytes with NO_BLOCK_SKIP; log loss is possible.
+  Project makefile now builds SEGGER_RTT.o with BUFFER_SIZE_UP=8192, leaving vendor
+  sources untouched. This SEGGER release ignores runtime resize for channel0,
+  so compile-time sizing is required. IRQ trace now precedes register snapshots.
+  Real SEGGER ARM test retains a3000-byte burst and returns when ring is full;
+  HID ARM regression PASS. Forced full build PASS, zero compiler warnings.
+  text198068/data254/bss23750; RTT0x20005D20. Reference-rework-1 USB behavior and
+  full UI remain selected. No USB enumeration fix claimed by this logging change.
+  Reproducible transport test: tests/test_rtt.ps1 with ARM compiler and Python.
+
+2026-12-03 - Reference rework physical failure confirmed with complete RTT
+  Open0 and reference-rework-1 boot tag seen; full UI/keys/RTT remain responsive.
+  Connected h: Link0, IRQ total8, DVST observations6, CTRT0, VALID0, errors0,
+  saved0; clock configuration unchanged, VBUS and D+ pullup enabled, SETUP zero.
+  Thus larger RTT buffer confirms unresolved enumeration, not a boot hang.
+  No further descriptor/config changes justified by this result alone.
+  Host device currently reports code43 / Device Descriptor Request Failed.
+  Attempt to start bounded USBHUB3 ETW capture was denied by Windows because
+  this tool process lacks an Administrator token. No capture session started.
+  Prepared tools/capture_usb_enum.ps1 (syntax checked): run once in elevated
+  PowerShell; record60s, unplug/replug USB-Device once; auto-stop own session and
+  export ETL/XML/readable text under Debug/usb_reference. No bus payload keywords,
+  driver installation, firmware download, filesystem format or Flash writes.
+  ETW capture/result pending user-run administrative step.
+  Reference: https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/how-to-capture-a-usb-event-trace
+
+2026-12-03 - USB host trace reveals speed mismatch; schematic crossover confirmed
+  Read all424 ETW events. USB2 target port status0301/0303 includes Low-Speed flag
+ 0200. Four device-descriptor transfers fail with USBD C0000004; three retries,
+  then enumeration failure. Host Low-Speed conflicts with Pocket's Full-Speed.
+  Enlarged source USB1 schematic confirms A6/B6 -> lowerL1/R2 -> USB_DM and
+  A7/B7 -> upperL1/R1 -> USB_DP. MCU sheet maps DPpin39/DMpin38. Polarity is
+  crossed in the supplied schematic; PCB continuity/rework success still pending.
+  Earlier review missed connector-side crossover and relied on net labels;
+  this explicitly corrects that mapping assumption. No further firmware change.
+  Keep RTT0x20005D20; next step is unpowered polarity measurement and correction
+  if actual PCB matches source, then enumerate using the same firmware.
+  Evidence retained: usb-host-enumeration-events.json (32 relevant events), source
+  SHA256 manifest, images/usb1-dp-dm-crossover.png and usb-dp-dm-diagnosis.txt under
+  docs/validation with date2026-12-03 prefixes. Raw trace remains ignored Debug.
+
+2026-12-03 - Physical USB HID enumeration PASS after D+/D- rework
+  Same reference-rework-1 firmware, user hardware polarity correction only.
+  RTT CONFIGURED, Link1, submitted1/completed1, error0, requests2, stalls0;
+  CTRT81/VALID29 now observed. Device/config/string and HID report requests work.
+  Windows independently confirms StatusOK USB input device1209:0001/POCKET-0001
+  and StatusOK HID-compliant mouse. First neutral interrupt-IN report completed.
+  Existing littlefs file still reads PASS. No destructive storage test performed.
+  Before/after strongly supports the USB1 schematic D+/D- crossover as root cause.
+  Motion/click, reconnect/resume and longer-run physical acceptance remain pending.
+  Evidence: docs/validation/2026-12-03-usb-hid-first-enumeration-pass.txt.
+  No firmware modification; RTT remains0x20005D20.
+
+2026-12-04 - Minimal naming Extension INF and WebHID learning design
+  Created host/windows/inf/package/pocket_names.inf, settings-only Extension INF,
+  Windows10/11 x64. Two actual revision-qualified hardware IDs rename the USB
+  parent to Wendell Pocket Console and the mouse child to Wendell Pocket Mouse.
+  Does not replace input.inf/HidUsb or msmouse.inf/mouhid, add a driver/filter,
+  import certificates or modify firmware. Shared1209:0001 remains PRIVATE-only;
+  REV0100 narrows matching but is not globally unique. Serial is preflight-only.
+  Windows SetupAPI read-only parse PASS; actual connected-node ID checks PASS;
+  PowerShell helper syntax PASS. Parser uses IntPtr.Zero for optional INF class
+  pointer, avoiding PowerShell null-string conversion to a class-matching string.
+  WDK InfVerif/Inf2Cat/signing tools not found in PATH/known kit roots/registry.
+  Catalog absent; source is not yet a signed/installable package. No installation,
+  trust-store change, boot-policy change or device rename was performed.
+  build_catalog.ps1 provides WDK validation and unsigned CAT generation when tools
+  are supplied; README.txt documents signing prerequisites, install and removal.
+  Each other PC must install the signed extension package; an INF is not delivered
+  automatically by connecting USB. It is independent of WebHID configuration.
+  docs/USB_WEB_CONFIGURATION.txt explains browser permissions, protected mouse
+  usages, proposed separate vendor HID interface, RAM/apply vs littlefs/save,
+  and separate bootloader/firmware-update responsibilities. These are proposals;
+  current firmware has no vendor configuration channel or web updater.
+  Current Pocket HID still reports StatusOK in Windows. Firmware/RTT ELF unchanged.
+
+2026-12-04 - Naming INF WDK validation and unsigned catalog PASS
+  Obtained selected Microsoft.Windows.WDK.x64 10.0.28000.3231 tools from the
+  official NuGet HTTPS endpoint into ignored Debug/windows-tools; no system WDK
+  installation. ZIP entry length/CRC checks passed. This is selected-file
+  extraction, not verification of the complete NuGet package signature.
+  InfVerif /u passed. Inf2Cat /os:10_X64 /uselocaltime completed with no errors
+  or warnings. Validated output: Debug/windows-driver/
+  names-20261204-112340-7ad3bd4b/pocket_names.inf and pocket_names.cat.
+  Catalog remains unsigned; no test certificate/trust or driver installation,
+  device rename, boot-policy change or firmware change was performed.
+  build_catalog.ps1 now discovers these local tools before PATH fallback.
+  Next: prepare a signed test package, arrange explicit test-PC certificate
+  trust, install the extension and verify names plus retained HID/mouse drivers.

@@ -1,0 +1,11 @@
+{
+  "purpose": "RTT diagnostic reliability only",
+  "rtt_address": "0x20005D20",
+  "usb_enumeration": "unresolved",
+  "sha256": {
+    "Debug/261023_ra6m5.elf": "4e2841f6dcd489746e6e6dbd2bdf13dd6f11cc2126679885d97d7db04cc6ac9e",
+    "makefile.defs": "54e98af65911e48704f67d6283b6c0f6c7898686dbebe7156c085e725f09ffcd",
+    "src/board/usb/usb_port.c": "afb8f3de98cb0f78395fef27d6c35debdab065f44f2056e40bf1078d40709f17",
+    "src/board/debug/debug_port.c": "e20e482365532d5a5564ccb13e223197fbbe8cc146cb69119d7888f1435bde5e"
+  }
+}

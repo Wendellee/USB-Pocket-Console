@@ -1,0 +1,13 @@
+littlefs v2.11.2
+Source: https://github.com/littlefs-project/littlefs/tree/v2.11.2
+Files lfs.c, lfs.h, lfs_util.c, lfs_util.h, LICENSE.md are unmodified upstream.
+License: BSD-3-Clause; see LICENSE.md.
+Project options: LFS_DEFINES=components/storage/pocket_lfs_defines.h
+Adapter: components/storage/lfs_flash_bd.c (no Renesas middleware instance).
+
+SHA-256 of downloaded upstream files:
+41b7aa8d6e1601ef26129399cc2e5988e736c82a4b89e31183be787722aebf07  lfs.c
+51c8215142691c2c177ef757ad09c95d96d75e5260eb403368d59ed14d5f11c0  lfs.h
+f2fbde533670560434bd9f5a547174cc7c5a4670a02c47b4bd85180dced8b2ec  lfs_util.c
+548d46aa524dc7449e16739286c1a422a52f9de727ff0be0c2ffc5593f5ca981  lfs_util.h
+0cb4ff1daf5fdc1359c6a6ee3116092f08fc100c9d58b1b77ab17bfd801f856d  LICENSE.md

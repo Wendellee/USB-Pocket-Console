@@ -6,7 +6,7 @@
         #endif
 /* Number of interrupts allocated */
 #ifndef VECTOR_DATA_IRQ_COUNT
-#define VECTOR_DATA_IRQ_COUNT    (9)
+#define VECTOR_DATA_IRQ_COUNT    (11)
 #endif
 /* ISR prototypes */
 void spi_rxi_isr(void);
@@ -14,6 +14,8 @@ void spi_txi_isr(void);
 void spi_tei_isr(void);
 void spi_eri_isr(void);
 void r_icu_isr(void);
+void usbfs_interrupt_handler(void);
+void usbfs_resume_handler(void);
 
 /* Vector table allocations */
 #define VECTOR_NUMBER_SPI0_RXI ((IRQn_Type) 0) /* SPI0 RXI (Receive buffer full) */
@@ -34,8 +36,12 @@ void r_icu_isr(void);
 #define ICU_IRQ11_IRQn          ((IRQn_Type) 7) /* ICU IRQ11 (External pin interrupt 11) */
 #define VECTOR_NUMBER_ICU_IRQ4 ((IRQn_Type) 8) /* ICU IRQ4 (External pin interrupt 4) */
 #define ICU_IRQ4_IRQn          ((IRQn_Type) 8) /* ICU IRQ4 (External pin interrupt 4) */
+#define VECTOR_NUMBER_USBFS_INT ((IRQn_Type) 9) /* USBFS INT (USBFS interrupt) */
+#define USBFS_INT_IRQn          ((IRQn_Type) 9) /* USBFS INT (USBFS interrupt) */
+#define VECTOR_NUMBER_USBFS_RESUME ((IRQn_Type) 10) /* USBFS RESUME (USBFS resume interrupt) */
+#define USBFS_RESUME_IRQn          ((IRQn_Type) 10) /* USBFS RESUME (USBFS resume interrupt) */
 /* The number of entries required for the ICU vector table. */
-#define BSP_ICU_VECTOR_NUM_ENTRIES (9)
+#define BSP_ICU_VECTOR_NUM_ENTRIES (11)
 
 #ifdef __cplusplus
         }

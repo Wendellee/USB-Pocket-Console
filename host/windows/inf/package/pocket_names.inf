@@ -1,0 +1,46 @@
+; Pocket naming prototype: settings only; keep the existing HID/mouse drivers.
+; PRIVATE BENCH TEST ONLY: 1209:0001 is shared, not a unique product identity.
+; REV_0100 narrows matching but does not eliminate collisions with other tests.
+; A signed pocket_names.cat is required before installation on normal Windows.
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Extension
+ClassGuid   = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Provider    = %Provider%
+ExtensionId = {dfd15535-a483-4cb4-979f-53ae7bae12fc}
+DriverVer   = 12/04/2026,0.1.0.0
+CatalogFile = pocket_names.cat
+PnpLockdown = 1
+
+[Manufacturer]
+%Provider% = PocketModels,NTamd64.10.0
+
+[PocketModels.NTamd64.10.0]
+%UsbExtensionDesc%   = PocketUsbName, USB\VID_1209&PID_0001&REV_0100
+%MouseExtensionDesc% = PocketMouseName, HID\VID_1209&PID_0001&REV_0100
+
+[PocketUsbName.NT]
+; No functional driver changes.
+
+[PocketUsbName.NT.HW]
+AddReg = PocketUsbName.AddReg
+
+[PocketUsbName.AddReg]
+HKR,,FriendlyName,0x00000000,%UsbFriendlyName%
+
+[PocketMouseName.NT]
+; No functional driver changes.
+
+[PocketMouseName.NT.HW]
+AddReg = PocketMouseName.AddReg
+
+[PocketMouseName.AddReg]
+HKR,,FriendlyName,0x00000000,%MouseFriendlyName%
+
+[Strings]
+Provider           = "Wendell"
+UsbExtensionDesc   = "Pocket USB Console naming extension"
+MouseExtensionDesc = "Pocket Mouse naming extension"
+UsbFriendlyName    = "Wendell Pocket Console"
+MouseFriendlyName  = "Wendell Pocket Mouse"

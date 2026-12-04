@@ -1,0 +1,126 @@
+POCKET USB CONSOLE - STORAGE ENGINEERING VERIFICATION REPORT
+Record ID: PKT-STO-VAL-001
+Revision: 1
+Evidence recorded: 2026-12-03
+Execution timestamp/duration: not present in the supplied log
+Result: PASS for the defined capacity, comparison and restart-read checks
+Qualification level: engineering functional verification on one reported Pocket
+
+1. Evidence and traceability
+----------------------------
+Evidence supplied by Wendell as an RTT transcript; no new hardware run was
+performed while preparing this report.
+Raw evidence (byte-for-byte copy): 2026-12-03-pocket-littlefs-stress-rtt.txt
+SHA-256: d4683c89add7526b4c2a164c8792cfc22cff449d6bd821dbe442906b7f88aac7
+Local review base Git HEAD: 4fd93f35b689ddccc43e7bd29c41ebe606af94f5
+The filesystem/stress changes are currently uncommitted. The companion manifest
+records SHA-256 hashes of reviewed sources and the current local ELF. These
+identify a review snapshot, not proof of the exact image flashed on the target:
+the RTT transcript does not contain a firmware build ID or binary hash.
+
+2. Configuration and acceptance criteria
+----------------------------------------
+Reported configuration: QSPI 10 MHz, Extended SPI (single data line).
+Reported device identity: EF 40 17, expected W25Q64-family 8 MiB device.
+The package suffix and silicon revision are not established by this JEDEC ID.
+Chip: 8,388,608 bytes / 2048 sectors, 4096 bytes per sector.
+littlefs: 2.11.2; partition 0x000000..0x7EFFFF, 8,323,072 bytes / 2032 sectors.
+Reserved: 0x7F0000..0x7FFFFF, 65,536 bytes / 16 sectors; excluded from littlefs.
+Stress file: /pocket-stress.bin. Existing marker: /pocket-test.txt (55 bytes).
+Each round: 7,657,472 file bytes (includes 32-byte test header).
+Logical size: 92.002953% of FS partition, 91.284180% of complete chip capacity.
+Patterns: 00, FF, address-dependent data, with an identifying/checksummed header.
+Pass requires all three rounds, exact complete-file comparison, zero differences,
+and unique program AND erase sector counts each >=90% of all 2048 chip sectors.
+Format is never part of this stress procedure. E/N chip-erase commands are disabled.
+
+3. Observed sequence
+--------------------
+A. Initial boot/probe
+   Open=0; JEDEC matches; SR1=9C, SR2=02, SR3=00.
+   BUSY=0, WEL=0, QE=1, BP=7.
+   Existing filesystem mounted with result=0; 55-byte marker READ PASS, no rewrite.
+   This establishes an existing filesystem; no F/! format command is present.
+
+B. Explicit stress start
+   User sent S then !. The application named only /pocket-stress.bin as the
+   replaceable file and announced that no format would occur.
+
+C. Three write/readback rounds
+   Round 1: WRITE 0..100%, VERIFY 0..100% (00 data body).
+   Round 2: WRITE 0..100%, VERIFY 0..100% (FF data body).
+   Round 3: WRITE 0..100%, VERIFY 0..100% (address-dependent data body).
+   Reviewed code gates each verification on successful sync/close and a successful
+   unmount/remount. Those intermediate calls are not individually printed in RTT;
+   completion of the gated sequence supports their success at the API level.
+   Summary: error=0, round=3, offset=7,657,472,
+            checked=22,972,416, mismatches=0.
+
+D. Sector coverage (cumulative distinct sectors across the three-round run)
+   Operation       Count    Whole chip (2048)   FS partition (2032)
+   Read            2032     99.218750%          100.000000%
+   Program         2031     99.169922%           99.950787%
+   Erase           2030     99.121094%           99.901575%
+   Both program/erase counters exceed the 90% acceptance threshold.
+   The RTT display rounds down to integer 99%; it does not claim exactly 99%.
+
+E. New boot and retained-file verification
+   A new probe #1 appears; SR1=9C, SR2=02, SR3=00, BP=7 again.
+   Mount=0 and the original 55-byte marker READ PASS again, without rewriting.
+   User sent v. The application announced a read-only retained-file check.
+   VERIFY reached 100%; summary error=0, checked=7,657,472, mismatches=0.
+   No new S, t or F command occurred between this boot and the retained-file check.
+   Total large-file bytes compared in the supplied evidence:
+       22,972,416 + 7,657,472 = 30,629,888 bytes (29.210938 MiB).
+   This total excludes marker comparisons and internal metadata/readback traffic.
+
+F. Cleanup
+   User sent k then !. Delete-test-file operation returned 0.
+   Reviewed implementation targets only /pocket-stress.bin, not a format or a
+   whole-chip erase. No subsequent directory listing, free-space measurement,
+   or marker re-read after cleanup is included in the evidence.
+
+4. Interpretation
+------------------
+The defined high-capacity filesystem test passed, with no reported I/O errors
+or data mismatches. The original marker was intact after the three-round run
+and new startup. Reading a retained large file works with BP protection restored.
+The successful workflow exercises littlefs allocation, metadata commits, page
+programming, 4 KiB erases, remounting and the existing board-level /WP workaround.
+No automatic formatting occurred in the reported workflow.
+
+Coverage counters are software-observed, successful block-callback coverage.
+Read marks a sector touched by a filesystem read, not all 4096 bytes necessarily
+read through that callback. Program marks a successfully programmed/readback-
+checked portion of a sector, not every byte under every test pattern. Erase marks
+successful sector erase followed by the adapter's full-sector blank check.
+The program/erase counts need not match: they count distinct sectors, are reset
+at stress start, and include data and metadata operations; appending to an
+already-erased area need not erase that sector during this measurement window.
+The identities of the one FS sector not marked programmed and the two not
+marked erased were not logged, and are not inferred here.
+These are not lifetime erase counts, per-round sector maps, or wear-uniformity
+measurements. Repeated use of a sector increments its distinct-sector count once.
+
+5. Product-development disposition and limits
+--------------------------------------------
+ACCEPT: this unit's 10 MHz single-line high-capacity storage functional milestone.
+ACCEPT: completed-file availability and exact readback after a new startup.
+ACCEPT: explicit command routing, no-format stress workflow, cleanup return code.
+CONDITIONAL: fully unpowered retention. The transcript shows a new startup and
+restored BP but does not record removal of every supply, debugger backfeed,
+off-time, or supply voltage. Complete-power-removal confirmation remains separate.
+NOT ESTABLISHED: write/erase interruption recovery, every physical byte under
+every pattern, reserved-sector array integrity in this run, endurance/lifetime,
+performance, temperature/voltage margins, or repeatability across multiple units.
+The RAM audit cannot detect writes outside the partition by independent means;
+reserved-region non-access follows reviewed bounds, not an on-board before/after
+byte comparison in this transcript. Simulation separately checked that region.
+Cleanup file absence, reclaimed capacity and marker integrity after deletion
+were not independently re-queried in the supplied evidence.
+
+Three logical rounds are not three measured erases of every physical sector,
+and this single run is not a mass-production or lifetime qualification.
+Do not reformat merely to repeat a PASS. The storage functional milestone can
+support the next USB HID integration stage while separate reliability testing
+is planned. No firmware change or further erase/write was made for this report.

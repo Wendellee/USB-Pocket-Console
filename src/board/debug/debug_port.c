@@ -2,6 +2,9 @@
 #include "vendor/SEGGER_RTT/SEGGER_RTT.h"
 #include <stdarg.h>
 
+/* Channel zero's size is a compile-time setting. makefile.defs supplies
+ * BUFFER_SIZE_UP=8192 to the vendor object without editing SEGGER's source. */
+
 void debug_port_init(void)
 {
     SEGGER_RTT_Init();

@@ -1,0 +1,130 @@
+00> 
+00> [FLASH] Read-only probe #1; QSPI 10 MHz, Extended SPI
+00> [FLASH] Open: 0
+00> [FLASH] JEDEC: EF 40 17 (expected EF 40 17)
+00> [FLASH] Read result: 0; expected family: 1
+00> [FLASH] SR1=9C SR2=02 SR3=00
+00> [FLASH] BUSY=0 WEL=0 QE=1 BP[2:0]=7
+00> [FLASH] ID/status probe PASS. Array read/write is NOT tested.
+00> [FLASH] This probe uses read commands only.
+00> [RTT] Send f to repeat; LCD: Help > Flash probe (re-enter to refresh).
+00> [RTT] E/N whole-chip tests DISABLED: filesystem owns the flash.
+00> [RTT] Send W for WREN/WRDI latch diagnosis only (no erase/program).
+00> [FS] littlefs 2.11.2; 2032 x 4KiB blocks; static caches; E/N disabled.
+00> [FS] F then !: FORMAT; m:mount; t:write test; r:read test; u:unmount; s:status.
+00> [STRESS] S then !: 3-round ~92% capacity test; v:read-only retention; k then !:delete test file; x:cancel.
+00> [FS] Mount: 0; mounted=1 verified=0 FSP=0
+00> [FS] READ PASS: existing /pocket-test.txt matches v1 (55 bytes); no rewrite.
+00> [FS] Read/compare: 0; mounted=1 verified=1 FSP=0
+  < S
+00> [STRESS] Replace and stress-test /pocket-stress.bin ONLY. Send ! within 10s; other keys cancel. No format.
+  < !
+00> [STRESS] Three rounds: 00, FF, address pattern. 7657472 bytes/round (~92% FS).
+00> [STRESS] Close -> unmount/remount -> compare ALL bytes each round. x:cancel.
+00> [STRESS] Round 1/3 WRITE 0%
+00> [STRESS] Round 1/3 WRITE 10%
+00> [STRESS] Round 1/3 WRITE 20%
+00> [STRESS] Round 1/3 WRITE 30%
+00> [STRESS] Round 1/3 WRITE 40%
+00> [STRESS] Round 1/3 WRITE 50%
+00> [STRESS] Round 1/3 WRITE 60%
+00> [STRESS] Round 1/3 WRITE 70%
+00> [STRESS] Round 1/3 WRITE 80%
+00> [STRESS] Round 1/3 WRITE 90%
+00> [STRESS] Round 1/3 WRITE 100%
+00> [STRESS] Round 1/3 VERIFY 0%
+00> [STRESS] Round 1/3 VERIFY 10%
+00> [STRESS] Round 1/3 VERIFY 20%
+00> [STRESS] Round 1/3 VERIFY 30%
+00> [STRESS] Round 1/3 VERIFY 40%
+00> [STRESS] Round 1/3 VERIFY 50%
+00> [STRESS] Round 1/3 VERIFY 60%
+00> [STRESS] Round 1/3 VERIFY 70%
+00> [STRESS] Round 1/3 VERIFY 80%
+00> [STRESS] Round 1/3 VERIFY 90%
+00> [STRESS] Round 1/3 VERIFY 100%
+00> [STRESS] Round 2/3 WRITE 0%
+00> [STRESS] Round 2/3 WRITE 10%
+00> [STRESS] Round 2/3 WRITE 20%
+00> [STRESS] Round 2/3 WRITE 30%
+00> [STRESS] Round 2/3 WRITE 40%
+00> [STRESS] Round 2/3 WRITE 50%
+00> [STRESS] Round 2/3 WRITE 60%
+00> [STRESS] Round 2/3 WRITE 70%
+00> [STRESS] Round 2/3 WRITE 80%
+00> [STRESS] Round 2/3 WRITE 90%
+00> [STRESS] Round 2/3 WRITE 100%
+00> [STRESS] Round 2/3 VERIFY 0%
+00> [STRESS] Round 2/3 VERIFY 10%
+00> [STRESS] Round 2/3 VERIFY 20%
+00> [STRESS] Round 2/3 VERIFY 30%
+00> [STRESS] Round 2/3 VERIFY 40%
+00> [STRESS] Round 2/3 VERIFY 50%
+00> [STRESS] Round 2/3 VERIFY 60%
+00> [STRESS] Round 2/3 VERIFY 70%
+00> [STRESS] Round 2/3 VERIFY 80%
+00> [STRESS] Round 2/3 VERIFY 90%
+00> [STRESS] Round 2/3 VERIFY 100%
+00> [STRESS] Round 3/3 WRITE 0%
+00> [STRESS] Round 3/3 WRITE 10%
+00> [STRESS] Round 3/3 WRITE 20%
+00> [STRESS] Round 3/3 WRITE 30%
+00> [STRESS] Round 3/3 WRITE 40%
+00> [STRESS] Round 3/3 WRITE 50%
+00> [STRESS] Round 3/3 WRITE 60%
+00> [STRESS] Round 3/3 WRITE 70%
+00> [STRESS] Round 3/3 WRITE 80%
+00> [STRESS] Round 3/3 WRITE 90%
+00> [STRESS] Round 3/3 WRITE 100%
+00> [STRESS] Round 3/3 VERIFY 0%
+00> [STRESS] Round 3/3 VERIFY 10%
+00> [STRESS] Round 3/3 VERIFY 20%
+00> [STRESS] Round 3/3 VERIFY 30%
+00> [STRESS] Round 3/3 VERIFY 40%
+00> [STRESS] Round 3/3 VERIFY 50%
+00> [STRESS] Round 3/3 VERIFY 60%
+00> [STRESS] Round 3/3 VERIFY 70%
+00> [STRESS] Round 3/3 VERIFY 80%
+00> [STRESS] Round 3/3 VERIFY 90%
+00> [STRESS] Round 3/3 VERIFY 100%
+00> [STRESS] PASS: error=0 round=3 offset=7657472 checked=22972416 mismatches=0
+00> [STRESS] Unique read/program/erase sectors=2032/2031/2030; chip=2048, FS=2032.
+00> [STRESS] Chip sector coverage: program=99% erase=99%; reserved 16 sectors excluded.
+00> [STRESS] File retained; no auto-format or auto-retry. v:verify retained file, k:delete test file.
+00> 
+00> [FLASH] Read-only probe #1; QSPI 10 MHz, Extended SPI
+00> [FLASH] Open: 0
+00> [FLASH] JEDEC: EF 40 17 (expected EF 40 17)
+00> [FLASH] Read result: 0; expected family: 1
+00> [FLASH] SR1=9C SR2=02 SR3=00
+00> [FLASH] BUSY=0 WEL=0 QE=1 BP[2:0]=7
+00> [FLASH] ID/status probe PASS. Array read/write is NOT tested.
+00> [FLASH] This probe uses read commands only.
+00> [RTT] Send f to repeat; LCD: Help > Flash probe (re-enter to refresh).
+00> [RTT] E/N whole-chip tests DISABLED: filesystem owns the flash.
+00> [RTT] Send W for WREN/WRDI latch diagnosis only (no erase/program).
+00> [FS] littlefs 2.11.2; 2032 x 4KiB blocks; static caches; E/N disabled.
+00> [FS] F then !: FORMAT; m:mount; t:write test; r:read test; u:unmount; s:status.
+00> [STRESS] S then !: 3-round ~92% capacity test; v:read-only retention; k then !:delete test file; x:cancel.
+00> [FS] Mount: 0; mounted=1 verified=0 FSP=0
+00> [FS] READ PASS: existing /pocket-test.txt matches v1 (55 bytes); no rewrite.
+00> [FS] Read/compare: 0; mounted=1 verified=1 FSP=0
+  <  v
+00> [STRESS] READ-ONLY retained-file check; no unlock/program/erase.
+00> [STRESS] Round 3/3 VERIFY 0%
+00> [STRESS] Round 3/3 VERIFY 10%
+00> [STRESS] Round 3/3 VERIFY 20%
+00> [STRESS] Round 3/3 VERIFY 30%
+00> [STRESS] Round 3/3 VERIFY 40%
+00> [STRESS] Round 3/3 VERIFY 50%
+00> [STRESS] Round 3/3 VERIFY 60%
+00> [STRESS] Round 3/3 VERIFY 70%
+00> [STRESS] Round 3/3 VERIFY 80%
+00> [STRESS] Round 3/3 VERIFY 90%
+00> [STRESS] Round 3/3 VERIFY 100%
+00> [STRESS] PASS: error=0 round=3 offset=7657472 checked=7657472 mismatches=0
+00> [STRESS] File retained; no auto-format or auto-retry. v:verify retained file, k:delete test file.
+  < k
+00> [STRESS] DELETE /pocket-stress.bin ONLY. Send ! within 10s; other keys cancel. No format.
+  < !
+00> [STRESS] Delete test file: 0. Other files preserved.

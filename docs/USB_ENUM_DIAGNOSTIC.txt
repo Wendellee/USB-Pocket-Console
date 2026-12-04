@@ -1,0 +1,47 @@
+Historical isolation procedure. Current full-UI firmware selects mode0.
+See validation/2026-12-03-usb-reference-rework.txt for the latest build/address.
+
+USB enumeration isolation firmware - 2026-12-03
+
+Purpose
+  Isolate USB + RTT from LCD drawing, key IRQ/SysTick and littlefs/Flash work.
+  This is a diagnostic build, not a confirmed fix for the enumeration failure.
+
+Selection
+  src/app/usb_enum_test.h: POCKET_USB_ENUM_TEST_ONLY=1 (temporary default).
+  Set to 0 and rebuild to restore the full Pocket startup and UI.
+  Original module implementations and filesystem contents remain intact.
+  This mode never opens Flash or initializes LCD/keys. The screen may stay blank.
+
+Run
+  Download Debug/261023_ra6m5.elf; run without breakpoints.
+  RTT control block for this build: 0x20004118.
+  Connect USB-Device to the PC, wait 2 seconds, send h after Windows finishes
+  enumerating or reporting an error. Supply the entire USB-ONLY/HID/USB-DIAG/
+  USB-IRQ output. j remains a single movement test after CONFIGURED only.
+  Only h/j are dispatched; storage format/stress/erase commands are not serviced.
+
+IRQ trace
+  GNU linker --wrap=usbfs_interrupt_handler redirects the application vector to
+  board/usb/usb_trace.c, which then calls the unchanged FSP interrupt handler.
+  IRQ code reads status/setup registers and increments counters only. It never
+  prints, reads FIFO payload or clears flags. Main context prints the snapshot.
+  The first eight CTRT observations are retained across later USB bus resets.
+  Counters are flag observations, NOT unique USB packet counts or a bus capture.
+  total: IRQ entries; dvst: device-state flags; ctrt: control-stage flags;
+  valid: setup-valid flags; sequence_errors: CTSQ=6 when CTRT is observed.
+  An all-zero trace does not prove a hardware failure. Use the trace to separate
+  controller reception, interrupt dispatch and subsequent FSP task processing.
+  A control request can produce multiple CTRT observations.
+
+Clock
+  The diagnostic includes actual PLL2CCR plus source/divider/stability registers.
+  Build constants are encoded values, not direct Hz measurements.
+  No clock-frequency accuracy claim is made without measurement.
+
+Validation
+  Main firmware compiles with zero warnings.
+  Existing ARM HID regression passes. Added simulated IRQ tests prove capture
+  precedes the fake vendor flag clear and retained data survives a later reset.
+  Final ELF vector slot9 points to the Thumb wrapper (0x000089F5).
+  Neither simulation nor correct linking establishes Windows enumeration success.

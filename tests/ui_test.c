@@ -7,6 +7,8 @@
 #include "app/demos/lcd_demo.h"
 #include "app/demos/flash_demo.h"
 #include "app/demos/flash_write_demo.h"
+#include "app/app_storage.h"
+#include "app/app_hid.h"
 #include "components/lcd/st7735P3.h"
 #include <stddef.h>
 
@@ -86,6 +88,17 @@ fsp_err_t st7735_fill_rect(uint16_t x, uint16_t y, uint16_t width, uint16_t heig
 
 
 static flash_write_result_t s_write_result;
+static app_storage_status_t s_storage_status = {.operation="Not mounted"};
+static app_hid_status_t s_hid_status;
+const app_hid_status_t * app_hid_status(void) { return &s_hid_status; }
+bool app_hid_handle_event(const button_event_t * e) { (void)e; return false; }
+bool app_hid_set_enabled(bool enabled) { s_hid_status.enabled=enabled; return true; }
+bool app_hid_test_move(void) { return true; }
+bool app_hid_command(int key) { (void)key; return false; }
+fsp_err_t app_hid_draw(bool controls) { (void)controls; return FSP_SUCCESS; }
+const app_storage_status_t * app_storage_status(void) { return &s_storage_status; }
+bool app_storage_command(int key, uint32_t now) { (void)key; (void)now; return false; }
+fsp_err_t app_storage_draw(void) { return FSP_SUCCESS; }
 const flash_write_result_t * flash_write_result(void) { return &s_write_result; }
 bool flash_write_active(void) { return false; }
 const char * flash_write_stage_name(void) { return "Not run"; }
@@ -191,5 +204,11 @@ uint32_t ui_tests_run(void)
     CHECK(app_ui_update(6000U) == FSP_SUCCESS);
     CHECK(send(KEY_PORT_LEFT,BUTTON_EVENT_PRESS) == FSP_SUCCESS);
     CHECK(app_ui_state()->location.page == UI_PAGE_SETTINGS);
+    app_ui_init();
+    CHECK(ui_manager_open((ui_manager_t *)app_ui_state(),UI_PAGE_HID));
+    CHECK(send(KEY_PORT_CENTER,BUTTON_EVENT_CLICK)==FSP_SUCCESS);
+    CHECK(app_ui_state()->location.page==UI_PAGE_HID_MOUSE && app_hid_status()->enabled);
+    CHECK(send(KEY_PORT_CENTER,BUTTON_EVENT_LONG_PRESS)==FSP_SUCCESS);
+    CHECK(app_ui_state()->location.page==UI_PAGE_HOME && !app_hid_status()->enabled);
     return 0U;
 }

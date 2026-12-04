@@ -1,0 +1,69 @@
+USB enumeration diagnosis: USB1 D+/D- crossover - 2026-12-03
+
+Conclusion
+  A polarity crossover is confirmed in the supplied USB1 schematic. This is
+  consistent with Windows reporting Low-Speed attachment while Pocket is configured
+  for Full-Speed. Actual PCB continuity and successful repair remain unverified.
+  No firmware change was made during this analysis. Keep the current ELF/RTT address.
+
+Evidence from the user's Windows capture
+  Original capture: Debug/usb_reference/pocket-enum-20261203-145035.etl
+  424 events decoded. Relevant32 events retained in the adjacent JSON evidence.
+  14:50:45.9717736Z USB2 port status0x0301: powered, connected, Low-Speed flag.
+  14:50:46.1121478Z status0x0303: powered, connected, enabled, Low-Speed flag.
+  Three subsequent reset attempts also report0x0303.
+  Event197 reports DeviceSpeed0, consistent with UsbLowSpeed=0 in Microsoft's
+  public enum; the independent USB2 low-speed port flag is the stronger evidence.
+  Event160 Device Descriptor Request Failed occurs four times, each with
+  USBD status0xC0000004 (STALL_PID), paired with Event132 control-transfer error.
+  Event63 maximum retries, then Event64 enumeration failed.
+  Event75 validation failure follows each failed transfer. It does not prove
+  malformed bytes in Pocket's descriptor array; no successful descriptor data
+  was obtained in this trace. STALL is the host stack's reported result, not
+  proof that Pocket application code deliberately issued a STALL packet.
+
+Schematic tracing (confirmed by enlarged PDF rendering)
+  Source: E:/RA6M5/USB Pocket Console/PCB/Pocket USB Console Sch/Schematic1/
+  SCH_Schematic1_2-usb_2026-11-04.pdf
+  USB1 A6/B6 (Dp1/Dp2) -> lower L1 winding -> R2 -> USB_DM.
+  USB1 A7/B7 (Dn1/Dn2) -> upper L1 winding -> R1 -> USB_DP.
+  MCU sheet maps USB_DP to U1 pin39 USB_DP, USB_DM to U1 pin38 USB_DM.
+  Therefore the external D+ is routed to MCU D-, and external D- to MCU D+,
+  assuming PCB connectivity matches these schematic net connections.
+  Correct end-to-end mapping must be:
+    USB1 A6/B6 -> MCU USB_DP pin39.
+    USB1 A7/B7 -> MCU USB_DM pin38.
+  A check that each line merely conducts is insufficient; both endpoints and
+  polarity must be checked. Do not rely solely on intermediate net labels.
+
+Interpretation (inference, not a physical waveform capture)
+  Full-Speed attachment advertises using D+ pullup; Low-Speed uses D- pullup.
+  If MCU D+ reaches connector D-, the host detects Low-Speed while the MCU still
+  runs its Full-Speed transceiver. This fits reset detection but zero captured
+  valid SETUP/control-stage flags in Pocket's retained IRQ trace.
+  This explains the collected evidence better than further HID report changes.
+  It does not establish successful repair or exclude additional faults.
+
+Correction to earlier project review
+  Earlier analysis treated the USB_DP/USB_DM net labels as sufficient and missed
+  the crossing on the connector side of L1. That mapping assumption is superseded
+  by this explicit end-to-end trace. Previous hardware-check claims did not
+  include recorded endpoint-to-endpoint polarity measurements.
+
+Next board step
+  Remove all power (USB and J-Link), measure A6/B6 and A7/B7 to R1/R2 and MCU
+  pins39/38. Verify which pair is reversed before any solder work.
+  If the PCB matches the supplied diagram, correct the two end-to-end paths.
+  Component placement/accessibility and L1 pinout must determine the rework point;
+  do not blindly bridge the choke or short D+ to D-.
+  After correction, keep the same firmware and test Windows speed/configuration,
+  RTT h (CTRT/VALID/requests/completions), j and UI mouse controls.
+  Expected acceptance: host Full-Speed and HID CONFIGURED, followed by real mouse
+  movement/click. No Flash format or new firmware download required for this test.
+
+Primary definitions
+  https://raw.githubusercontent.com/microsoft/win32metadata/main/generation/WinSDK/RecompiledIdlHeaders/shared/usbspec.h
+    USB_PORT_STATUS_LOW_SPEED=0x0200; UsbLowSpeed=0.
+  https://techcommunity.microsoft.com/blog/microsoftusbblog/answering-the-question-whats-wrong-with-my-device-using-usb-trace-messages/270697
+    USBD_STATUS_STALL_PID=0xC0000004.
+  Enlarged schematic evidence: images/usb1-dp-dm-crossover.png.

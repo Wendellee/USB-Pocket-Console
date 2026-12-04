@@ -1,0 +1,78 @@
+Pocket 网页配置与升级：实现原理及后续设计（2026-12-04）
+
+当前状态
+  Pocket 现在只有标准 Boot Mouse：3字节 Input 报告、没有 Report ID、
+  没有厂商配置接口，也没有网页升级 Bootloader。
+  下文是设计说明，不是已经接入固件的功能。VGN HUB 的具体前端与协议
+  本次没有检查，不能断言它采用的唯一通信方式。
+
+网页如何访问本地外设
+  这类产品通常通过 WebHID、WebUSB 或本地配套程序提供的桥接服务通信。
+  WebHID 的网页 JavaScript 调用浏览器提供的 navigator.hid；浏览器通过
+  操作系统 HID 驱动交换报告。用户点击连接按钮后在设备选择框中授权。
+  HTTPS 安全上下文和浏览器支持是前提；本地开发可用受信任的 localhost。
+  配置网页可以托管在厂商服务器，而 USB 通信发生在用户电脑上的浏览器。
+  设备枚举仍由 USB/Windows 完成，INF 友好名称与这一通信协议是两件事。
+
+推荐给 Pocket 的后续结构（尚未实现）
+  同一根 USB 线连接两个 HID 接口：
+    Interface0：保留标准鼠标，交给 Windows，继续控制光标。
+    Interface1：Vendor-defined HID，建议 Usage Page0xFF00，给配置页面使用。
+  独立配置接口可避免破坏现有 Boot Mouse 报告格式，也便于协议版本管理。
+  Chrome 会保护普通鼠标/键盘顶层 Collection；不能假设网页可以直接读取
+  或写入当前鼠标 Collection。厂商通道需要固件描述符与处理代码实际支持。
+  复合设备的接口编号/硬件ID会变化，今天的命名 INF 也需要对应更新。
+
+配置消息怎样工作
+  网页 UI -> JavaScript -> WebHID -> 厂商报告 -> MCU 协议解析 -> 参数应用
+  MCU -> 带序号的回应/状态报告 -> WebHID -> 页面更新
+  Input：设备发给电脑；Output：电脑发给设备；Feature：配置读写可双向。
+  浏览器侧常用 requestDevice/open/sendReport/sendFeatureReport/
+  receiveFeatureReport/inputreport；选择哪种报告取决于设备协议。
+
+举例：页面上的“移动速度”滑块
+  一个未来请求可以包含：协议版本、命令SET_MOVE_STEP、请求序号、长度、
+  参数值。MCU检查版本、长度和参数范围，修改RAM配置，再回复相同序号、
+  状态和实际应用的值。页面收到成功回应后才表示生效。
+  该命令只是提案，当前固件不识别它。
+  Pocket 可以先开放移动步长、重复周期、按键映射、UI主题等参数。
+  游戏鼠标的DPI命令最终作用于传感器/固件参数；Pocket的五向按键移动
+  步长不能直接称为光学传感器DPI。
+
+参数保存与 Flash 寿命
+  滑动时先更新RAM，点击保存或经过受控的合并保存窗口后再写littlefs。
+  通过版本化配置文件、临时文件写入/关闭/重命名来设计可恢复的保存流程，
+  明确错误返回和重启加载行为。不要让每个滑块事件都执行一次擦写。
+  littlefs继续管理它所属的分区；配置接口不提供无边界的原始Flash写命令。
+
+保持既有分层
+  board/usb：FSP收发、异步缓冲与事件适配。
+  components：独立的命令编解码、长度/版本/范围检查。
+  app：处理命令并调用鼠标、UI、配置与存储模块。
+  host/web：未来网页代码与协议文档；本次没有创建或发布配置网站。
+  协议要有命令白名单、序号、应答、超时和设备版本查询，先做到可调试。
+
+网页更新固件
+  网页负责取得固件文件并按协议分块发送。设备必须预先实现升级能力。
+  常见路线是进入Bootloader后，通过厂商HID升级协议或USB DFU/WebUSB
+  传送镜像。运行模式与升级模式可能采用不同VID/PID，需要处理重新枚举，
+  浏览器也可能要求再次授权。标准DFU与厂商HID升级协议并不是同一协议。
+  Bootloader应检查板型、镜像长度、版本和完整性，并在正式产品验证固件
+  签名。CRC可检测传输错误，但不能证明镜像来自可信发布者。
+  升级布局需独立规划暂存区、写入/校验/切换顺序及掉电恢复；不能边擦除
+  唯一可启动镜像边假定浏览器连接一直可靠。网页本身不解决这些设备端问题。
+
+建议顺序
+  1. 最小命名 Extension INF：现在已准备，签名/安装验证待完成。
+  2. 增加厂商HID配置接口，先实现GET_INFO和读取一个RAM参数。
+  3. 实现RAM参数修改、回应与littlefs显式保存。
+  4. 做网页连接/配置交互与拔插恢复。
+  5. 单独设计并验证Bootloader、镜像验证和断电恢复，再接网页升级。
+
+官方资料
+  WebHID报告、授权与受保护Usage：
+  https://developer.chrome.com/docs/capabilities/hid
+  WebHID规范与SecureContext：
+  https://wicg.github.io/webhid/
+  USB DFU1.1规范（运行/升级模式与重枚举）：
+  https://www.usb.org/sites/default/files/DFU_1.1.pdf

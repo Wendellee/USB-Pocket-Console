@@ -121,6 +121,17 @@ fsp_err_t w25q64_chip_erase_begin(void)
     return flash_port_transfer(&command, 1U, NULL, 0U);
 }
 
+fsp_err_t w25q64_sector_erase_begin(uint32_t offset)
+{
+    if ((offset % W25Q64_SECTOR_SIZE != 0U) ||
+        (offset > W25Q64_CAPACITY - W25Q64_SECTOR_SIZE))
+    { return FSP_ERR_INVALID_ARGUMENT; }
+    fsp_err_t err = w25q64_write_enable();
+    if (err != FSP_SUCCESS) { return err; }
+    uint8_t tx[4] = {0x20U, (uint8_t)(offset >> 16), (uint8_t)(offset >> 8), (uint8_t)offset};
+    return flash_port_transfer(tx, sizeof(tx), NULL, 0U);
+}
+
 fsp_err_t w25q64_program_page_begin(uint32_t offset, const uint8_t * data, uint32_t length)
 {
     if ((data == NULL) || (length == 0U) || (length > W25Q64_PAGE_SIZE) ||

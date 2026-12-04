@@ -4,6 +4,9 @@
 # Build from Debug/ or Release/ with the IDE's existing makefile/toolchain.
 .DEFAULT_GOAL := all
 
+# Preserve FSP sources while capturing USB interrupt status before it is cleared.
+LIBS += -Wl,--wrap=usbfs_interrupt_handler
+
 # Also cover older IDE-generated compile recipes until their include lists regenerate.
 export C_INCLUDE_PATH := $(abspath ../ra_cfg/driver)$(if $(C_INCLUDE_PATH),;$(C_INCLUDE_PATH))
 
@@ -14,7 +17,7 @@ APP_DEPS := $(APP_OBJS:.o=.d)
 
 # Pick up newly FSP-generated driver modules (e.g. r_icu) when the generated
 # top-level makefile still predates Generate Project Content.
-FSP_MODULE_C_SRCS := $(wildcard ../ra/fsp/src/*/*.c)
+FSP_MODULE_C_SRCS := $(wildcard ../ra/fsp/src/*/*.c ../ra/fsp/src/r_usb_basic/src/*/*.c ../ra/fsp/src/r_usb_phid/src/*.c)
 FSP_EXTRA_C_SRCS := $(filter-out $(patsubst ./%.o,../%.c,$(OBJS)) $(patsubst %.o,../%.c,$(OBJS)),$(FSP_MODULE_C_SRCS))
 FSP_EXTRA_OBJS := $(patsubst ../%.c,./%.o,$(FSP_EXTRA_C_SRCS))
 
@@ -27,12 +30,19 @@ APP_FLAGS := -mcpu=cortex-m33 -mthumb -mfloat-abi=hard -mfpu=fpv5-sp-d16 \
  -O2 -g -fsigned-char -ffunction-sections -fdata-sections -fno-strict-aliasing \
  -Wall -Wextra -Wconversion -Wshadow -Wmissing-declarations \
  -D_RENESAS_RA_ -D_RA_CORE=CM33 -D_RA_ORDINAL=1 \
+ -DLFS_DEFINES=components/storage/pocket_lfs_defines.h \
  -I../src -I. -I../ra_gen -I../ra_cfg/driver -I../ra_cfg/fsp_cfg -I../ra_cfg/fsp_cfg/bsp \
  -I../ra/fsp/inc -I../ra/fsp/inc/api -I../ra/fsp/inc/instances \
  -I../ra/arm/CMSIS_6/CMSIS/Core/Include -std=c99 \
  -Wno-stringop-overflow -Wno-format-truncation --param=min-pagesize=0
 
 # Directory creation must precede compilation of newly nested source files.
+# Upstream uses its own integer/tag conventions; keep our stricter checks on
+# project code without modifying the vendored release to silence conversions.
+$(filter %/vendor/littlefs/lfs.o %/vendor/littlefs/lfs_util.o,$(APP_OBJS)): APP_FLAGS += -Wno-conversion -Wno-sign-conversion -Wno-shadow
+$(filter %/vendor/SEGGER_RTT/SEGGER_RTT_printf.o,$(APP_OBJS)): APP_FLAGS += -Wno-sign-conversion
+# RTT channel zero ignores runtime resize requests; configure it at compilation.
+$(filter %/vendor/SEGGER_RTT/SEGGER_RTT.o,$(APP_OBJS)): APP_FLAGS += -DBUFFER_SIZE_UP=8192
 $(APP_OBJS): ./src/%.o: ../src/%.c
 	@mkdir -p "$(@D)"
 	arm-none-eabi-gcc $(APP_FLAGS) -MMD -MP -MF"$(@:.o=.d)" -MT"$@" -c "$<" -o "$@"
@@ -40,5 +50,8 @@ $(APP_OBJS): ./src/%.o: ../src/%.c
 ra/fsp/src/%.o: ../ra/fsp/src/%.c
 	@mkdir -p "$(@D)"
 	arm-none-eabi-gcc $(APP_FLAGS) -MMD -MP -MF"$(@:.o=.d)" -MT"$@" -c "$<" -o "$@"
+
+# Keep vendor code at its normal warning level, without changing FSP sources.
+$(filter ./ra/fsp/src/r_usb_basic/% ./ra/fsp/src/r_usb_phid/%,$(FSP_EXTRA_OBJS)): APP_FLAGS := $(filter-out -Wconversion -Wshadow -Wmissing-declarations,$(APP_FLAGS))
 
 -include $(APP_DEPS) $(FSP_EXTRA_OBJS:.o=.d)

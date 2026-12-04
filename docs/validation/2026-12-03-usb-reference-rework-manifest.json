@@ -1,0 +1,18 @@
+{
+  "build_tag": "reference-rework-1",
+  "rtt_address": "0x20004120",
+  "hardware_validation": "pending",
+  "files": {
+    "Debug/261023_ra6m5.elf": "5fc3114fd7ea4b23060514740b949de3988f5d77abd9147725ca66a3462b2039",
+    "configuration.xml": "8c969d1696f49cdc1e5dba99c9cec82a2a3be4897875038f76453b0fd16cb322",
+    "ra_gen/bsp_clock_cfg.h": "739ebb4231e6c7bddba58e184058da1fa49508967145780a119ceccfbea6ebb7",
+    "ra_gen/hal_data.c": "e15d778daa127de8d6d9bbc542e89225934594bf16000e18d49fa9a2acdb3003",
+    "ra_gen/pin_data.c": "43efd565aa3322ea52efcd48acd45cf1312de2bc95eb2f4feaeff2ddfb639397",
+    "ra_cfg/fsp_cfg/r_usb_basic_cfg.h": "307c9e8239d4e2efce02b967a842cfe8893361f9f89cda43373f943f743cc0ac",
+    "src/app/app_hid.c": "a2194665ba3c5833d95a048e897627d52d70f8a61b45bfcb538dac0eaed6e631",
+    "src/app/usb_enum_test.h": "6acd51cae8e2f8f71dfcac3e679110ea63a0e00438b99a2cb517da282275b0af",
+    "src/board/usb/usb_port.c": "7c215afff7a6af685708203230d8d96b08197b3a622a299c380f4a6a13aeb519",
+    "src/components/usb_hid/hid_descriptors.c": "d4e9642697658c6e226e1971211bddb878806ba067f985f96a6c68f10b01f1f2",
+    "tools/configure_usb_hid.py": "23ab9401859a62a758eb6b5497e89f1077f4e49d94a8e5d9816a0119f801742f"
+  }
+}

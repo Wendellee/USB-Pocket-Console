@@ -1,5 +1,7 @@
 #include "flash_demo.h"
 #include "flash_write_demo.h"
+#include "app/app_storage.h"
+#include "app/app_hid.h"
 #include "board/debug/debug_port.h"
 #include "ui/widgets/ui_label.h"
 #include "ui/gfx/fonts/ui_fonts.h"
@@ -36,14 +38,16 @@ void flash_demo_run(void)
     }
     debug_port_printf("[FLASH] This probe uses read commands only.\r\n");
     debug_port_printf("[RTT] Send f to repeat; LCD: Help > Flash probe (re-enter to refresh).\r\n");
-    debug_port_printf("[RTT] Send E to unlock + ERASE ALL 8MiB + program/readback test.\r\n");
+    debug_port_printf("[RTT] E/N whole-chip tests DISABLED: filesystem owns the flash.\r\n");
     debug_port_printf("[RTT] Send W for WREN/WRDI latch diagnosis only (no erase/program).\r\n");
-    debug_port_printf("[RTT] Send N for PERSISTENT BP unlock + ERASE ALL 8MiB + program/readback test.\r\n");
+
 }
 
 void flash_demo_poll(uint32_t now_ms)
 {
     int key = debug_port_get_key();
+    if (app_storage_command(key, now_ms)) { return; }
+    if (app_hid_command(key)) { return; }
     if (key == 'W')
     {
         if (flash_write_active()) { debug_port_printf("[WEL] Test busy; command ignored.\r\n"); }
@@ -57,17 +61,10 @@ void flash_demo_poll(uint32_t now_ms)
             debug_port_printf("[WEL] Expect WEL 0 -> 1 -> 0; BP unchanged. No status write/erase/program.\r\n");
         }
     }
-    if (key == 'E') { flash_write_start(now_ms); }
-    if (key == 'N') { flash_write_start_nonvolatile(now_ms); }
-    if ((key == 'f') || (key == 'F'))
-    {
-        if (!flash_write_active()) { flash_demo_run(); }
-        else { debug_port_printf("[RW] %s offset=0x%06X\r\n", flash_write_stage_name(), (unsigned)flash_write_result()->offset); }
-    }
-    flash_test_stage_t before = flash_write_result()->stage;
-    flash_write_update(now_ms);
-    if ((before != FLASH_TEST_PASS) && (flash_write_result()->stage == FLASH_TEST_PASS))
-    { flash_demo_run(); /* Refresh the LCD status snapshot after a successful test. */ }
+    if (key == 'E' || key == 'N')
+    { debug_port_printf("[RTT] E/N DISABLED: no chip erase while filesystem support is installed.\r\n"); }
+    if (key == 'f') { flash_demo_run(); }
+
 }
 
 /* Fixed-width hex avoids printf's library stack usage in the LCD draw path. */

@@ -1,0 +1,381 @@
+{
+  "source_event_count": 424,
+  "events": [
+    {
+      "utc": "2026-12-03T14:50:41.6237078Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "256",
+        "fid_PortChange": "1"
+      },
+      "port_status_hex": "0x100",
+      "low_speed_flag": false
+    },
+    {
+      "utc": "2026-12-03T14:50:41.6246828Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "256",
+        "fid_PortChange": "0"
+      },
+      "port_status_hex": "0x100",
+      "low_speed_flag": false
+    },
+    {
+      "utc": "2026-12-03T14:50:45.9717736Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "769",
+        "fid_PortChange": "1"
+      },
+      "port_status_hex": "0x301",
+      "low_speed_flag": true
+    },
+    {
+      "utc": "2026-12-03T14:50:45.9728959Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "769",
+        "fid_PortChange": "0"
+      },
+      "port_status_hex": "0x301",
+      "low_speed_flag": true
+    },
+    {
+      "utc": "2026-12-03T14:50:46.0733212Z",
+      "event_id": 60,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2"
+      }
+    },
+    {
+      "utc": "2026-12-03T14:50:46.1121478Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "771",
+        "fid_PortChange": "16"
+      },
+      "port_status_hex": "0x303",
+      "low_speed_flag": true
+    },
+    {
+      "utc": "2026-12-03T14:50:46.1131467Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "771",
+        "fid_PortChange": "0"
+      },
+      "port_status_hex": "0x303",
+      "low_speed_flag": true
+    },
+    {
+      "utc": "2026-12-03T14:50:46.1462597Z",
+      "event_id": 160,
+      "data": {
+        "fid_UsbDevice": "0x6bf2163286c8",
+        "fid_PortNumber": "0",
+        "fid_UsbdStatus": "3221225476",
+        "fid_NtStatus": "3221225473"
+      },
+      "usbd_status_hex": "0xc0000004"
+    },
+    {
+      "utc": "2026-12-03T14:50:46.1462608Z",
+      "event_id": 132,
+      "data": {
+        "fid_UsbDevice": "0x6bf2163286c8",
+        "fid_PortNumber": "0",
+        "fid_UsbdStatus": "3221225476",
+        "fid_NtStatus": "3221225473"
+      },
+      "usbd_status_hex": "0xc0000004"
+    },
+    {
+      "utc": "2026-12-03T14:50:46.1462642Z",
+      "event_id": 75,
+      "data": {
+        "fid_UsbDevice": "0x6bf2163286c8"
+      }
+    },
+    {
+      "utc": "2026-12-03T14:50:46.1464149Z",
+      "event_id": 62,
+      "data": {
+        "fid_UsbDevice": "0x0"
+      }
+    },
+    {
+      "utc": "2026-12-03T14:50:46.6837855Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "771",
+        "fid_PortChange": "16"
+      },
+      "port_status_hex": "0x303",
+      "low_speed_flag": true
+    },
+    {
+      "utc": "2026-12-03T14:50:46.6849095Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "771",
+        "fid_PortChange": "0"
+      },
+      "port_status_hex": "0x303",
+      "low_speed_flag": true
+    },
+    {
+      "utc": "2026-12-03T14:50:46.7860064Z",
+      "event_id": 160,
+      "data": {
+        "fid_UsbDevice": "0x6bf2163286c8",
+        "fid_PortNumber": "0",
+        "fid_UsbdStatus": "3221225476",
+        "fid_NtStatus": "3221225473"
+      },
+      "usbd_status_hex": "0xc0000004"
+    },
+    {
+      "utc": "2026-12-03T14:50:46.7860075Z",
+      "event_id": 132,
+      "data": {
+        "fid_UsbDevice": "0x6bf2163286c8",
+        "fid_PortNumber": "0",
+        "fid_UsbdStatus": "3221225476",
+        "fid_NtStatus": "3221225473"
+      },
+      "usbd_status_hex": "0xc0000004"
+    },
+    {
+      "utc": "2026-12-03T14:50:46.7860117Z",
+      "event_id": 75,
+      "data": {
+        "fid_UsbDevice": "0x6bf2163286c8"
+      }
+    },
+    {
+      "utc": "2026-12-03T14:50:46.7864955Z",
+      "event_id": 62,
+      "data": {
+        "fid_UsbDevice": "0x0"
+      }
+    },
+    {
+      "utc": "2026-12-03T14:50:47.3237985Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "771",
+        "fid_PortChange": "16"
+      },
+      "port_status_hex": "0x303",
+      "low_speed_flag": true
+    },
+    {
+      "utc": "2026-12-03T14:50:47.3249231Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "771",
+        "fid_PortChange": "0"
+      },
+      "port_status_hex": "0x303",
+      "low_speed_flag": true
+    },
+    {
+      "utc": "2026-12-03T14:50:47.4259419Z",
+      "event_id": 160,
+      "data": {
+        "fid_UsbDevice": "0x6bf2231a4ab8",
+        "fid_PortNumber": "0",
+        "fid_UsbdStatus": "3221225476",
+        "fid_NtStatus": "3221225473"
+      },
+      "usbd_status_hex": "0xc0000004"
+    },
+    {
+      "utc": "2026-12-03T14:50:47.4259429Z",
+      "event_id": 132,
+      "data": {
+        "fid_UsbDevice": "0x6bf2231a4ab8",
+        "fid_PortNumber": "0",
+        "fid_UsbdStatus": "3221225476",
+        "fid_NtStatus": "3221225473"
+      },
+      "usbd_status_hex": "0xc0000004"
+    },
+    {
+      "utc": "2026-12-03T14:50:47.4259461Z",
+      "event_id": 75,
+      "data": {
+        "fid_UsbDevice": "0x6bf2231a4ab8"
+      }
+    },
+    {
+      "utc": "2026-12-03T14:50:47.4265891Z",
+      "event_id": 62,
+      "data": {
+        "fid_UsbDevice": "0x0"
+      }
+    },
+    {
+      "utc": "2026-12-03T14:50:47.9638127Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "771",
+        "fid_PortChange": "16"
+      },
+      "port_status_hex": "0x303",
+      "low_speed_flag": true
+    },
+    {
+      "utc": "2026-12-03T14:50:47.9649381Z",
+      "event_id": 100,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_PortNumber": "2",
+        "fid_PortStatus": "771",
+        "fid_PortChange": "0"
+      },
+      "port_status_hex": "0x303",
+      "low_speed_flag": true
+    },
+    {
+      "utc": "2026-12-03T14:50:48.0660244Z",
+      "event_id": 160,
+      "data": {
+        "fid_UsbDevice": "0x6bf1fb285908",
+        "fid_PortNumber": "0",
+        "fid_UsbdStatus": "3221225476",
+        "fid_NtStatus": "3221225473"
+      },
+      "usbd_status_hex": "0xc0000004"
+    },
+    {
+      "utc": "2026-12-03T14:50:48.0660254Z",
+      "event_id": 132,
+      "data": {
+        "fid_UsbDevice": "0x6bf1fb285908",
+        "fid_PortNumber": "0",
+        "fid_UsbdStatus": "3221225476",
+        "fid_NtStatus": "3221225473"
+      },
+      "usbd_status_hex": "0xc0000004"
+    },
+    {
+      "utc": "2026-12-03T14:50:48.0660296Z",
+      "event_id": 75,
+      "data": {
+        "fid_UsbDevice": "0x6bf1fb285908"
+      }
+    },
+    {
+      "utc": "2026-12-03T14:50:48.0661751Z",
+      "event_id": 63,
+      "data": {
+        "fid_UsbDevice": "0x0"
+      }
+    },
+    {
+      "utc": "2026-12-03T14:50:48.0674848Z",
+      "event_id": 64,
+      "data": {
+        "fid_UsbDevice": "0x6bf2393ce438",
+        "fid_NtStatus": "0"
+      }
+    },
+    {
+      "utc": "2026-12-03T14:50:48.0674884Z",
+      "event_id": 197,
+      "data": {
+        "fid_UsbDevice": "0x0",
+        "fid_EnumMsgId": "1073807360",
+        "fid_idVendor": "0",
+        "fid_idProduct": "0",
+        "fid_bcdDevice": "0",
+        "fid_DeviceSpeed": "0",
+        "fid_NtStatus": "3221225473",
+        "fid_UsbdStatus": "3221225476",
+        "fid_PortNumber": "2",
+        "fid_TotalHubDepth": "5",
+        "fid_PortProtocol": "512",
+        "fid_PreviousPortStatus": "771",
+        "fid_CumulativePortChange": "16",
+        "fid_CurrentFeatureSelector": "1000",
+        "fid_bNumberOfPorts": "2",
+        "fid_ControllerParentBusType": "1",
+        "fid_PciBus": "6",
+        "fid_PciDevice": "0",
+        "fid_PciFunction": "4",
+        "fid_PciVendorId": "4130",
+        "fid_PciDeviceId": "5559",
+        "fid_PciRevisionId": "0",
+        "fid_AcpiVendorId": "NULL",
+        "fid_AcpiDeviceId": "NULL",
+        "fid_AcpiRevisionId": "NULL",
+        "fid_idVendorParentHub": "1507",
+        "fid_idProductParentHub": "1552",
+        "fid_bcdDeviceParentHub": "30576"
+      },
+      "usbd_status_hex": "0xc0000004"
+    },
+    {
+      "utc": "2026-12-03T14:50:48.0751161Z",
+      "event_id": 43,
+      "data": {
+        "fid_HubDevice": "0x6bf2393ce438",
+        "fid_UsbDevice": "0x0",
+        "fid_PortNumber": "2",
+        "fid_DeviceDescription": "Unknown USB Device (Device Descriptor Request Failed)",
+        "fid_DeviceInterfacePath": "\\??\\USB#VID_0000&PID_0002#7&18f74e30&0&2#{a5dcbf10-6530-11d2-901f-00c04fb951ed}",
+        "fid_DeviceDescriptor": "000000000000000000000000000000000000",
+        "fid_ConfigurationDescriptorLength": "0",
+        "fid_ConfigurationDescriptor": null,
+        "fid_PdoName": "\\Device\\USBPDO-13",
+        "fid_Suspended": "1",
+        "fid_PortPathDepth": "2",
+        "fid_PortPath": "0",
+        "fid_PciBus": "6",
+        "fid_PciDevice": "0",
+        "fid_PciFunction": "4",
+        "fid_PciVendorId": "4130",
+        "fid_PciDeviceId": "5559",
+        "fid_PciRevisionId": "0",
+        "fid_CurrentWdfPowerDeviceState": "5",
+        "fid_Usb20LpmStatus": "0",
+        "fid_ControllerParentBusType": "1",
+        "fid_AcpiVendorId": "NULL",
+        "fid_AcpiDeviceId": "NULL",
+        "fid_AcpiRevisionId": "NULL",
+        "fid_PortFlagAcpiUpcValid": "1",
+        "fid_PortConnectorType": "3",
+        "fid_UcmConnectorId": "18",
+        "fid_GetFirmwareImageHashSupport": "false",
+        "fid_DisallowFirmwareUpdateSupport": "false",
+        "fid_GetFirmwareHashNtStatus": "259",
+        "fid_GetFirmwareHashUsbdStatus": "1073741824"
+      }
+    }
+  ]
+}

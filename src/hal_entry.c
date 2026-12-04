@@ -7,6 +7,11 @@
 #include "components/lcd/st7735P3.h"
 #include "app/app_keys.h"
 #include "app/app_ui.h"
+#include "app/app_storage.h"
+#include "app/storage_stress.h"
+#include "app/app_hid.h"
+#include "app/usb_enum_test.h"
+#include "board/service/background.h"
 #include "board/keys/key_port.h"
 #include "app/demos/splash_demo.h"
 
@@ -19,6 +24,14 @@ static volatile fsp_err_t s_lcd_test_result = FSP_SUCCESS;
 static volatile fsp_err_t s_key_test_result = FSP_SUCCESS;
 static app_keys_stats_t s_key_stats; /* Debugger: counts, state, IRQ edges, overflow. */
 static bool s_splash_active;
+static uint32_t s_background_ms;
+static void service_usb_during_wait(void)
+{
+    static uint32_t last_ms = UINT32_MAX;
+    uint32_t now = s_key_test_result == FSP_SUCCESS ? app_keys_now_ms() : s_background_ms;
+    if (now != last_ms || s_key_test_result != FSP_SUCCESS)
+    { last_ms = now; app_hid_update(now); }
+}
 
 #if (1 == BSP_MULTICORE_PROJECT) && BSP_TZ_SECURE_BUILD
 bsp_ipc_semaphore_handle_t g_core_start_semaphore =
@@ -34,8 +47,13 @@ bsp_ipc_semaphore_handle_t g_core_start_semaphore =
 void hal_entry(void)
 {
     debug_port_init();
+#if POCKET_USB_ENUM_TEST_ONLY
+    usb_enum_test_run();
+#endif
     /* Probe once per boot, independently of LCD success. No flash writes. */
     flash_demo_run();
+    /* Read-only boot path: mount existing media, never auto-format or rewrite. */
+    app_storage_init();
     /* Turn both status LEDs off before attempting the panel startup. */
     (void) R_IOPORT_PinWrite(&g_ioport_ctrl, BSP_IO_PORT_08_PIN_00, BSP_IO_LEVEL_LOW);
     (void) R_IOPORT_PinWrite(&g_ioport_ctrl, BSP_IO_PORT_08_PIN_01, BSP_IO_LEVEL_LOW);
@@ -59,13 +77,20 @@ void hal_entry(void)
 
     s_key_test_result = app_keys_init();
     app_ui_init();
+    /* USB failure is reported separately; the LCD/storage UI remains usable. */
+    (void)app_hid_init();
+    background_service_set(service_usb_during_wait);
     uint32_t last_led_ms = 0U;
     uint32_t fallback_ms = 0U;
     bool heartbeat = false;
     while (1)
     {
         uint32_t now_ms = (s_key_test_result == FSP_SUCCESS) ? app_keys_now_ms() : ++fallback_ms;
+        s_background_ms = now_ms;
+        app_hid_update(now_ms);
         flash_demo_poll(now_ms);
+        /* One bounded file chunk per iteration; keys/UI run between chunks. */
+        storage_stress_update();
         if (s_key_test_result == FSP_SUCCESS)
         {
             button_event_t event;

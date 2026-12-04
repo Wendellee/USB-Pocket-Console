@@ -1,0 +1,77 @@
+Pocket USB HID reference rework - 2026-12-03
+
+Reference inspected (read-only)
+  E:/RA6M5/EK-RA6M5/usb_phid/usb_phid_ek_ra6m5_ep/e2studio
+  configuration.xml, R7FA6M5BH3CFC.pincfg, src/phid_main_thread_entry.c,
+  src/r_usb_phid_descriptor.c, src/usb_phid_ep.h and readme.txt.
+  Reference: FSP6.4.0, FreeRTOS11.1, HID keyboard, EK-RA6M5 board.
+  Pocket: FSP6.6.0, bare-metal polling, Boot Mouse, custom 144-pin board.
+
+What the comparison established
+  Both select USBFS0 peripheral/full-speed, P407 VBUS, XTAL24 -> PLL2 /2 x20
+  -> USB /5 = nominal48MHz, EP0 max64 and interrupt IN endpoint0x81/10ms.
+  Thus the reference does not reveal a wrong USB clock ratio or controller choice.
+  The reference's keyboard report, OUT/LED handling, FreeRTOS callback and queue
+  are not a compatible replacement for Pocket's three-byte mouse report path.
+  FSP6.6 PHID requires interface.driver.basic_on_usb_hid, supplied by the module
+  named basic_on_usb_hhid. This name alone does not enable USB host mode.
+  The generated Pocket config remains USB_MODE_PERI / USB_CLASS_PHID.
+
+Configuration candidate changes
+  XML and generated snapshot now agree explicitly on PHID class and IRQ12.
+  Battery-charging attach detection enabled, as in the local reference.
+  SET_INTERFACE/FEATURE notification option and double buffering enabled to
+  align with the reference. Double buffering applies to pipes1..5, not EP0.
+  P407 high drive option matches the reference; this is an input VBUS signal,
+  and high drive capacity does not mean output high or override the VBUS input.
+  Main PLL200MHz, QSPI10MHz, USBCLK48MHz and P500/P501 QSPI assignments retained.
+  DCP charging-only mode, DMA/DTC, USBHS, multiport and internal LDO stay disabled.
+  The BC setting is a comparison candidate, NOT an established root-cause fix.
+
+Board/application hardening beyond the reference
+  Open USB only after descriptor registration and string construction succeed.
+  At startup use FSP R_USB_PullUp(OFF), wait250ms, then ON only if VBUS is high.
+  A future VBUS edge remains handled by FSP. No raw USB register writes added.
+  This visible disconnect targets host retry state after debugger downloads;
+  it is not proof of why earlier traces showed no valid SETUP reception.
+  Pump eight bounded EventGet iterations even if no public event is returned:
+  no public event does not imply that FSP's internal task queue is empty.
+  Boot log build tag: reference-rework-1.
+  Restore full startup: POCKET_USB_ENUM_TEST_ONLY=0. LCD, keys, filesystem and
+  menu are active again. USB-only mode remains available for controlled testing.
+  Keep the pre-FSP IRQ trace, with no ISR printing or FIFO reads.
+
+Descriptors
+  Retain legal private-test identity1209:0001 and personal strings; do not copy
+  the example's VID0000/PID0013. No new product allocation is claimed.
+  Device18, configuration34, HID9 at offset18, report50; report data3 bytes.
+  Infer initializer lengths and compile-time-check them against advertised
+  lengths. Explicitly align descriptor/string tables to4 bytes for FSP FIFO use.
+  Derive string count from the actual table. Keep only valid advertised indexes.
+  Keep bus-powered100mA/no remote wakeup, reflecting Pocket rather than copying
+  the example's self-powered/remote-wakeup attributes. Electrical compliance
+  remains unmeasured. Get Report returns button state with zero relative delta.
+
+Validation and limits
+  Config topology/clock/pins/IRQ checks PASS; synchronizer hash-idempotency PASS.
+  45 USB source/header files byte-match installed official FSP6.6.0 pack.
+  ARM HID regression PASS, including report parser/requests, table alignment and
+  configuration descriptor chain, ordered clicks, busy/timeout, suspend/resume,
+  IRQ capture-before-clear, soft disconnect250ms and no pull-up without VBUS.
+  Storage regression PASS: real littlefs plus complete flash stack, readonly boot,
+  explicit format/remount, reserved area, page/sector bounds, command isolation
+  and timeout fail-stop. /WP fix retained. No physical Flash erase was performed.
+  Forced full build PASS with zero compiler warnings; vendor RTT printf retains
+  original source and normal warning policy via a target-specific flag.
+  text=198068, data=254, bss=16582; _SEGGER_RTT=0x20004120.
+  USB enumeration, actual mouse operation and concurrent physical display/Flash
+  work remain pending board validation. No confirmed root cause or repair yet.
+
+Board acceptance
+  Flash Debug/261023_ra6m5.elf, RUN without breakpoints, connect USB-Device.
+  Full UI should return. Confirm build tag reference-rework-1 on RTT.
+  Configure RTT address0x20004120. Send h after Windows enumeration or failure.
+  Success: CONFIGURED and completed report count advances; j moves pointer right;
+  UI USB Functions > HID > Start mouse enables direction keys and center click.
+  If still failing, retain complete HID/USB-DIAG/USB-IRQ log and Windows status.
+  Do not format littlefs or repeat destructive Flash tests for USB diagnosis.

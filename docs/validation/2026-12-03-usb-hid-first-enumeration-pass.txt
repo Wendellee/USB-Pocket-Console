@@ -1,0 +1,50 @@
+Pocket USB HID - first successful physical enumeration after polarity rework
+Date: 2026-12-03
+
+Change under test
+  User reworked the two27ohm paths to correct USB1 D+/D- correspondence.
+  Same reference-rework-1 firmware retained; RTT buffer update already present.
+  Before rework: Windows Low-Speed attachment, four failed descriptor requests,
+  Pocket CTRT0/VALID0 and no CONFIGURED.
+
+User-provided post-rework RTT evidence
+  [HID] Open=0; USBFS0, USBCLK48MHz, full-speed; VID:PID=1209:0001
+  [HID] Build: reference-rework-1; FSP6.6 bare-metal, BC attach, fresh-connect.
+  [HID] RESET (DEFAULT)
+  [HID] RESET (DEFAULT)
+  [HID] CONFIGURED; neutral report queued. Mouse mode remains OFF.
+  [HID] SETUP bm=21 req=0A value=0000 len=0 action=1 result=0
+  [HID] SETUP bm=81 req=06 value=2200 len=114 action=2 result=0
+  [HID] Link=1 mouse=0 pending=0 err=0 submitted=1 completed=1 requests=2 stalls=0 overflow=0
+  [USB-IRQ] total=92 dvst=5 ctrt=81 valid=29 sequence_errors=0 saved=8
+  First saved SETUP: type0680 value0100 length64 (device descriptor).
+  Later saved SETUP: type0680 value0200 length255 (configuration descriptor).
+  Last decoded SETUP: bm80 req06 value0302 index0409 length255 (product string).
+  Clock registers: CKCR06 DIV06 PLL2CR00 OSCSF68 PLL2CCR2701.
+  SYSCFG0411 SYSSTS0001 INTENB09D00 INTSTS020B0.
+  DCPCTR8005 DCPMAXP0040 CFIFOSEL8420 CFIFOCTR2000.
+  littlefs mounted successfully and existing55-byte /pocket-test.txt read PASS.
+
+Independent host observation (read-only Get-PnpDevice)
+  Status OK, Class HIDClass, FriendlyName USB input device:
+    USB\VID_1209&PID_0001\POCKET-0001
+  Status OK, Class Mouse, FriendlyName HID-compliant mouse:
+    HID\VID_1209&PID_0001\9&1260429E&0&0000
+
+Interpretation
+  Enumeration, standard descriptor delivery, HID SET_IDLE/report descriptor
+  handling, Windows HID/mouse driver binding and one neutral interrupt-IN report
+  completed on the physical board. The same-firmware before/after rework result
+  strongly supports the schematic data-pair crossover as the enumeration fault.
+  Mouse mode0 is intentional safety policy, not a failure.
+  GET_REPORT_DESCRIPTOR host wLength114 is a maximum requested length; the device
+  returns its50-byte report descriptor, matching normal control-transfer behavior.
+  VALID/CTRT counters count flag observations/stages, not unique USB packets.
+
+Remaining acceptance
+  RTT j: verify actual pointer moves right once, then h shows submitted/completed
+  increased without error. UI Start mouse: hold directions, center short-click,
+  center long-press exit. Verify unplug/replug and suspend/resume disable motion.
+  Actual motion/click, long-run reliability and electrical compliance are not
+  claimed from enumeration and neutral-report completion alone.
+  Current RTT address remains0x20005D20. No Flash format/write is required.

@@ -97,7 +97,7 @@ FSP Configuration
     
   RA6M5 event data
   RA Common
-    Main stack size (bytes): 0x800
+    Main stack size (bytes): 0x2000
     Heap size (bytes): 0x800
     Bootloader Secondary XIP: Disabled
     MCU Vcc (mV): 3300
@@ -119,12 +119,12 @@ FSP Configuration
     PLL Src: XTAL
     PLL Div /3
     PLL Mul x25.0
-    PLL2 Disabled
+    PLL2 Src: XTAL
     PLL2 Div /2
     PLL2 Mul x20.0
     Clock Src: PLL
     CLKOUT Disabled
-    USBCLK Disabled
+    USBCLK Src: PLL2
     USB60CLK Disabled
     OCTACLK Disabled
     CANFDCLK Disabled
@@ -221,12 +221,12 @@ FSP Configuration
       P413 30 SDHI0_SD0CLK - Low - "Peripheral mode" CMOS None "AGT3: AGTEE3; CTSU0: TS09; ETHERC_MII0: ET0_ETXD1; ETHERC_RMII0: RMII_TXD0; GPT_OPS0: GTOUUP; SCI0: CTSRTS0; SDHI0: SD0CLK; SPI1: SSLB0" - IO - - 
       P414 29 - - - - Disabled - - "AGT5: AGTIO5; CTSU0: TS10; ETHERC_MII0: ET0_RX_ER; ETHERC_RMII0: RMII_TXD1; GPT0: GTIOC0B; ICU0: IRQ09; IIC2: SDA2; SCI0: CTS0; SDHI0: SD0WP; SPI1: SSLB1" - None - - 
       P415 28 SDHI0_SD0CD - Low None "Peripheral mode" CMOS None "AGT4: AGTIO4; CTSU0: TS11; ETHERC_MII0: ET0_TX_EN; ETHERC_RMII0: RMII_TXD_EN; GPT0: GTIOC0A; ICU0: IRQ08; IIC2: SCL2; SDHI0: SD0CD; SPI1: SSLB2; USB_FS0: USB_VBUSEN" - IO - - 
-      P500 113 QSPI0_QSPCLK - Low - "Peripheral mode" CMOS None "ADC1: AN116; AGT0: AGTOA0; CAC0: CACREF; GPT_OPS0: GTIU; QSPI0: QSPCLK; SCI5: CTS5; USB_FS0: USB_VBUSEN" - IO - - 
-      P501 114 QSPI0_QSSL - Low None "Peripheral mode" CMOS None "ADC1: AN117; AGT0: AGTOB0; GPT_OPS0: GTIV; ICU0: IRQ11; QSPI0: QSSL; SCI5: SDA5; SCI5: TXD5; USB_FS0: USB_OVRCURA" - IO - - 
-      P502 115 QSPI0_QIO0 - Low None "Peripheral mode" CMOS None "ADC1: AN118; AGT2: AGTOA2; GPT_OPS0: GTIW; ICU0: IRQ12; QSPI0: QIO0; SCI5: RXD5; SCI5: SCL5; SCI6: CTS6; USB_FS0: USB_OVRCURB" - IO - - 
-      P503 116 QSPI0_QIO1 - Low - "Peripheral mode" CMOS None "ADC1: AN119; AGT2: AGTOB2; GPT_POEG2: GTETRGC; QSPI0: QIO1; SCI5: SCK5; SCI6: CTSRTS6; USB_FS0: USB_EXICEN" - IO - - 
-      P504 117 QSPI0_QIO2 - Low - "Peripheral mode" CMOS None "ADC1: AN120; AGT3: AGTOA3; BUS_ASYNCH0: ALE; GPT_POEG3: GTETRGD; QSPI0: QIO2; SCI5: CTSRTS5; SCI6: SCK6; USB_FS0: USB_ID" - IO - - 
-      P505 118 QSPI0_QIO3 - Low None "Peripheral mode" CMOS None "ADC1: AN121; AGT3: AGTOB3; ICU0: IRQ14; QSPI0: QIO3; SCI6: RXD6; SCI6: SCL6" - IO - - 
+      P500 113 QSPI0_QSPCLK - High - "Peripheral mode" CMOS None "ADC1: AN116; AGT0: AGTOA0; CAC0: CACREF; GPT_OPS0: GTIU; QSPI0: QSPCLK; SCI5: CTS5; USB_FS0: USB_VBUSEN" - IO - - 
+      P501 114 QSPI0_QSSL - High None "Peripheral mode" CMOS None "ADC1: AN117; AGT0: AGTOB0; GPT_OPS0: GTIV; ICU0: IRQ11; QSPI0: QSSL; SCI5: SDA5; SCI5: TXD5; USB_FS0: USB_OVRCURA" - IO - - 
+      P502 115 QSPI0_QIO0 - High None "Peripheral mode" CMOS None "ADC1: AN118; AGT2: AGTOA2; GPT_OPS0: GTIW; ICU0: IRQ12; QSPI0: QIO0; SCI5: RXD5; SCI5: SCL5; SCI6: CTS6; USB_FS0: USB_OVRCURB" - IO - - 
+      P503 116 QSPI0_QIO1 - High - "Peripheral mode" CMOS None "ADC1: AN119; AGT2: AGTOB2; GPT_POEG2: GTETRGC; QSPI0: QIO1; SCI5: SCK5; SCI6: CTSRTS6; USB_FS0: USB_EXICEN" - IO - - 
+      P504 117 QSPI0_QIO2 - High - "Peripheral mode" CMOS None "ADC1: AN120; AGT3: AGTOA3; BUS_ASYNCH0: ALE; GPT_POEG3: GTETRGD; QSPI0: QIO2; SCI5: CTSRTS5; SCI6: SCK6; USB_FS0: USB_ID" - IO - - 
+      P505 118 QSPI0_QIO3 - High None "Peripheral mode" CMOS None "ADC1: AN121; AGT3: AGTOB3; ICU0: IRQ14; QSPI0: QIO3; SCI6: RXD6; SCI6: SCL6" - IO - - 
       P506 119 - - - - Disabled - - "ADC1: AN122; ICU0: IRQ15; SCI6: SDA6; SCI6: TXD6" - None - - 
       P507 120 - - - - Disabled - - "ADC1: AN123; SCI5: SCK5; SCI6: SCK6" - None - - 
       P511 144 IIC1_SDA1 - Medium None "Peripheral mode" CMOS None "CAN1: CRX1; GPT0: GTIOC0B; ICU0: IRQ15; IIC1: SDA1; SCI4: RXD4; SCI4: SCL4" - IO - - 
@@ -315,7 +315,24 @@ FSP Configuration
   Module "QSPI (r_qspi)"
     Parameter Checking: Default (BSP)
     Support Multiple Line Program in Extended SPI Mode: Disabled
-
+    
+  Module "USB PHID (r_usb_phid)"
+  Module "USB (r_usb_basic)"
+    Parameter Checking: Enabled
+    CL Only Mode: Disabled
+    CPU Bus Access Wait Cycles: 9 cycles
+    Battery Charging: Disabled
+    Power IC Shutdown Polarity: Active High
+    Dedicated Charging Port (DCP) Mode: Disabled
+    Notifications for SET_INTERFACE/SET_FEATURE/CLEAR_FEATURE: Disabled
+    Double Buffering: Disabled
+    Continuous Transfer Mode: Disabled
+    LDO Regulator: Not Supported
+    DMA/DTC Support: DMA Disabled
+    USB Multiport Enable: Disabled
+    USB Compliance Test mode: Disabled
+    USB TPL table name: NULL
+    
   HAL
     Instance "g_ioport I/O Port (r_ioport)"
       Name: g_ioport
@@ -424,4 +441,20 @@ FSP Configuration
       Command Definitions: XIP Exit M7-M0: 0xFF
       Bus Timing: QSPKCLK Divisor: 10
       Bus Timing: Minimum QSSL Deselect Cycles: 4 QSPCLK
-
+      
+    Instance "g_usb_mouse USB PHID (r_usb_phid)"
+      Name: g_usb_mouse
+      
+      Instance "g_usb_device USB (r_usb_basic)"
+        Name: g_usb_device
+        USB Mode: Peri mode
+        USB Speed: Full Speed
+        USB Module Number: USB_IP0 Port
+        USB Descriptor: g_usb_hid_descriptor
+        USB Compliance Callback: NULL
+        USBFS Interrupt Priority: Priority 10
+        USBFS Resume Priority: Priority 10
+        USBHS Interrupt Priority: Not Supported
+        USB Callback: NULL
+        USB Callback Context: NULL
+        

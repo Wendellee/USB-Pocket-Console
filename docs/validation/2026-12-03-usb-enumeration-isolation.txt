@@ -1,0 +1,43 @@
+USB-only physical enumeration diagnostic - 2026-12-03
+
+User-provided trace after USB insertion:
+  Open=0; Link=0; no ADDRESS/CONFIGURED.
+  CKCR=06 DIV=06 PLL2CR=00 OSCSF=68 PLL2CCR=2701.
+  SYSCFG=0411 SYSSTS=0001 INTENB0=DD00 INTSTS0=00D0.
+  DCPCTR=0040 DCPMAXP=0040 CFIFOSEL=8400 CFIFOCTR=0000.
+  Hardware and FSP last-decoded SETUP fields all zero.
+  USB-IRQ total=15 dvst=9 ctrt=0 valid=0 sequence_errors=0 saved=0.
+  Before insertion, total=1, SYSCFG=0401, SYSSTS=0000, INTSTS0=0000.
+
+Established
+  The USB-only boot marker confirms LCD/keys/Flash initialization was skipped.
+  IRQ dispatch and device-state changes are observed; control-stage and setup-
+  valid flags have not been observed at the instrumented USB IRQ entry.
+  This is stronger than a final register snapshot, but not a USB packet capture.
+  No evidence supports changing HID report contents as the next fix.
+  Zero sequence_errors does not establish bus quality: no control stage observed.
+
+Clock decoding
+  PLL2CCR=2701: source MOSC, /2, multiplier code0x27 -> x20.
+  USBCKCR=06 selects PLL2, USBCKDIVCR=06 selects /5.
+  With an actual 24MHz main oscillator, USBCLK = 24 /2 *20 /5 = 48MHz.
+  DIV=1 and MUL=39 in the previous log are encoded constants, not ratios.
+  Stability flags and configuration do not measure actual frequency/accuracy.
+
+Software cross-checks completed
+  GCC preprocessing of the actual FSP peripheral-register source selects:
+    USB_M0=R_USB_FS0, USB_CFG_MODE=2, PHID enabled, host disabled,
+    BSP_CFG_RTOS=0, little endian, PLL2 USB clock, divide-by-five.
+  No duplicate USB configuration headers were found under ra_cfg/ra_gen/Debug.
+  42 vendor C/internal header files byte-match the installed FSP6.6.0 pack.
+  Clock field decoding checked against Renesas RA6M5 Hardware Manual Rev1.50,
+  PLL2CCR section8.2.6 and USBCKCR section8.2.33.
+
+Conclusion and next boundary
+  No root cause or repair has been established. The isolated build reproduces
+  failure before successful address/configuration, with no captured CTRT.
+  User reports alternate data cable, both Type-C orientations, direct PC port
+  and satisfactory hardware checks. Do not disregard those checks or prescribe
+  component replacement on this evidence alone.
+  Next: actual clock/bus observation, or host-side USB enumeration tracing if no
+  measurement tool is available. Keep the same firmware for comparable results.

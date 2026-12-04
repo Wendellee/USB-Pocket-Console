@@ -13,6 +13,8 @@
             [6] = r_icu_isr, /* ICU IRQ10 (External pin interrupt 10) */
             [7] = r_icu_isr, /* ICU IRQ11 (External pin interrupt 11) */
             [8] = r_icu_isr, /* ICU IRQ4 (External pin interrupt 4) */
+            [9] = usbfs_interrupt_handler, /* USBFS INT (USBFS interrupt) */
+            [10] = usbfs_resume_handler, /* USBFS RESUME (USBFS resume interrupt) */
         };
         #if BSP_FEATURE_ICU_HAS_IELSR
         const bsp_interrupt_event_t g_interrupt_event_link_select[BSP_ICU_VECTOR_NUM_ENTRIES] =
@@ -26,6 +28,8 @@
             [6] = BSP_PRV_VECT_ENUM(EVENT_ICU_IRQ10,GROUP6), /* ICU IRQ10 (External pin interrupt 10) */
             [7] = BSP_PRV_VECT_ENUM(EVENT_ICU_IRQ11,GROUP7), /* ICU IRQ11 (External pin interrupt 11) */
             [8] = BSP_PRV_VECT_ENUM(EVENT_ICU_IRQ4,GROUP0), /* ICU IRQ4 (External pin interrupt 4) */
+            [9] = BSP_PRV_VECT_ENUM(EVENT_USBFS_INT,GROUP1), /* USBFS INT (USBFS interrupt) */
+            [10] = BSP_PRV_VECT_ENUM(EVENT_USBFS_RESUME,GROUP2), /* USBFS RESUME (USBFS resume interrupt) */
         };
         #endif
         #endif

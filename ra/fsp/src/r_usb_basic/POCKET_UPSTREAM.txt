@@ -1,0 +1,21 @@
+Pocket USB HID integration - vendor source provenance
+
+Vendor: Renesas Electronics Corporation and/or its affiliates.
+Version: FSP 6.6.0, Renesas.RA.6.6.0.pack, installed with this project SDK.
+Sources: r_usb_basic (including driver/hardware subdirectories), r_usb_phid,
+         r_usb_basic_api.h, r_usb_phid_api.h, r_usb_basic.h.
+All 45 .c/.h files were copied byte-for-byte from the installed pack.
+No vendor USB implementation was modified.
+
+License: BSD-3-Clause. The vendor notice/SPDX header is retained in each file.
+Full BSD text from the official v6.6.0 LICENSE.md is in LICENSE.txt here:
+https://github.com/renesas/fsp/blob/v6.6.0/LICENSE.md
+Official source:
+https://github.com/renesas/fsp/tree/v6.6.0/ra/fsp/src/r_usb_basic
+https://github.com/renesas/fsp/tree/v6.6.0/ra/fsp/src/r_usb_phid
+
+Project-owned descriptors/protocol: src/components/usb_hid/.
+Project-owned FSP adapter: src/board/usb/usb_port.c.
+Project-owned USB configurations are synchronized with configuration.xml using
+normal IDE generation or tools/configure_usb_hid.py for this snapshot.
+Verification: tools/check_usb_hid.py --fsp-pack <Renesas.RA.6.6.0.pack>

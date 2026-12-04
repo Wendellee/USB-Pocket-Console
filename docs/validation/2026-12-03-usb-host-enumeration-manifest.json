@@ -1,0 +1,17 @@
+{
+  "source_files": {
+    "Debug\\usb_reference\\pocket-enum-20261203-145035.etl": {
+      "size": 155648,
+      "sha256": "405d4a4716c1561d32e3eb88cf48c15221a061553c70497474ea948eec1c4395"
+    },
+    "Debug\\usb_reference\\pocket-enum-20261203-145035.txt": {
+      "size": 484131,
+      "sha256": "4fe138989678065b0151f9fefd40fd1ff4444d6acc8c24da0785bf5ee873cb32"
+    },
+    "Debug\\usb_reference\\pocket-enum-20261203-145035.xml": {
+      "size": 429700,
+      "sha256": "35c8cc3c733ef576622f4c720faaeecfc7bfd3456a0b1d92543482b7aacc2c18"
+    }
+  },
+  "public_evidence": "Filtered relevant events only; original trace remains under ignored Debug."
+}

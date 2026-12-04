@@ -19,7 +19,9 @@ Wendell 的 USB Pocket Console 学习与开发工程：从 SPI LCD 驱动、五�
 | 示例 | Wendell 显现与字幕弹入动画、三张壁纸、屏幕测试 |
 | 设置 | 壁纸、动画开关与预览、恢复默认；仅保存在 RAM |
 | 图标横滑菜单 | 已预留菜单样式和图标字段，界面显示开发中，尚无图标渲染器 |
-| USB CDC / HID / SD 读卡器 | 已有页面入口与占位操作，尚未连接实际功能驱动 |
+| QSPI / littlefs | W25Q64 单线 10MHz 实板擦写已通过；littlefs 实板格式化、三轮大容量读写及重启后小/大文件复验已通过；完全断电条件未在日志中记录 |
+| USB HID | 标准三字节 Boot Mouse、描述符/类请求、五向键移动与左键点击、状态页和 RTT；构建/模拟通过，Windows 11 实板待验证 |
+| USB CDC / SD 读卡器 | 已有页面入口与占位操作，尚未连接实际功能驱动 |
 
 LCD 图片显示及 `SWD_Check` 下载方式已有实板反馈；五键、菜单和后续功能仍应在目标板逐项验证。模拟测试通过不代表外设时序、接线和全部实板交互均已验证。
 
@@ -65,13 +67,23 @@ git clone --branch release git@github.com:Wendellee/USB-Pocket-Console.git
 │   ├── hal_warmstart.c         # BSP 启动钩子，打开 IOPORT
 │   ├── board/
 │   │   ├── lcd/lcd_port.c,h    # RA SPI / GPIO / 延时适配
-│   │   └── keys/              # 引脚映射、ICU、SysTick、GPIO 读取
+│   │   ├── keys/              # 引脚映射、ICU、SysTick、GPIO 读取
+│   │   ├── flash/             # FSP QSPI 与 /WP 适配
+│   │   ├── debug/             # SEGGER RTT
+│   │   ├── usb/               # FSP USB 事件、EP0 与异步发送缓冲区
+│   │   └── service/           # 同步等待期间的协作服务钩子
 │   ├── components/
 │   │   ├── button/            # 独立按键状态机与对象
-│   │   └── lcd/               # ST7735 协议、面板参数和初始化
+│   │   ├── lcd/               # ST7735 协议、面板参数和初始化
+│   │   ├── flash/             # W25Q64 芯片命令
+│   │   ├── storage/           # littlefs 块适配
+│   │   └── usb_hid/           # USB 身份、描述符和纯 C HID 协议
 │   ├── app/
 │   │   ├── app_keys.c,h        # 五个按键对象、事件队列和统计
 │   │   ├── app_ui.c,h          # 输入映射、页面效果与绘制调度
+│   │   ├── app_hid.c,h         # HID 状态、报告队列与鼠标操作
+│   │   ├── app_storage.c,h     # 文件系统服务
+│   │   ├── storage_stress.c,h  # 手动大容量测试
 │   │   └── demos/             # 屏幕/按键/开场示例及图片数组
 │   └── ui/
 │       ├── core/              # 页面类型、导航、设置与运行状态
@@ -94,6 +106,14 @@ git clone --branch release git@github.com:Wendellee/USB-Pocket-Console.git
 flowchart TD
     Entry[hal_entry 主循环] --> Keys[app_keys 事件队列]
     Entry --> AppUI[app_ui 输入与显示调度]
+    Entry --> HIDApp[app_hid 鼠标状态和报告队列]
+    HIDApp --> HIDProtocol[hid_mouse 纯 C 请求与报告]
+    HIDApp --> USBPort[usb_port FSP USBFS 适配]
+    USBPort --> USBFSP[FSP USB Basic + PHID]
+    AppUI --> HIDApp
+    Entry --> StorageApp[app_storage 文件服务]
+    StorageApp --> LFS[littlefs + 块适配]
+    LFS --> W25[W25Q64 + QSPI 端口]
     AppUI --> Manager[ui_manager 页面状态与导航]
     Manager --> Pages[ui_pages 页面数据]
     AppUI --> Widgets[label / menu 控件]
@@ -289,3 +309,186 @@ RA6M5 板级注意：Standard/Dual Read 下 QIO2 的输出电平由 `SFMPMD.SFMW
 建议先验证五键和页面交互，再依次接入 USB CDC、HID、SD 存储。业务状态与操作接口应独立于页面绘制；控件读取状态、发起请求，耗时操作通过主循环状态机推进，避免在中断或绘制函数中等待。
 
 后续可扩展图标横滑渲染器、设置持久化、统一显示后端和更完善的脏区域管理。若新控件反复需要同一项绘图能力，再提取公共接口，逐步形成适合这块小屏幕的 UI 库。
+
+
+## W25Q64 / littlefs 验证（2026-12-03）
+
+本次加入 littlefs 2.11.2，仍使用当前 FSP QSPI 配置：**单线 Extended SPI、10MHz、3 字节地址**。没有添加第二个 QSPI 所有者，也没有复制参考板的 32MiB / 4 字节地址 / QPI 设置。
+
+| 地址（芯片内偏移） | 大小 | 用途 |
+| --- | --- | --- |
+| `0x000000..0x7EFFFF` | 8128KiB，2032 个 4KiB 块 | littlefs |
+| `0x7F0000..0x7FFFFF` | 64KiB | 保留，不由 littlefs 访问 |
+
+调用关系：
+
+```text
+hal_entry / flash_demo_poll       唯一 RTT 输入消费入口
+        ↓
+app/app_storage.c                挂载、显式格式化、验证文件、LCD 状态
+        ↓
+vendor/littlefs                   官方文件系统核心（BSD-3-Clause）
+        ↓ read / prog / erase / sync
+components/storage/lfs_flash_bd.c 分区检查、静态缓存、完成等待、写后校验
+        ↓
+components/flash/w25q64.c         03h / 02h / 20h、WREN、状态寄存器
+        ↓
+board/flash/flash_port.c          FSP QSPI、事务 CS、Open 后释放 /WP
+```
+
+- `read_size=16`、`prog_size=16`、`block_size=4096`、`cache_size=256`、`lookahead_size=32`。
+- `prog_size=16` 是 littlefs 的最小编程单位；实际程序按 Flash 的 **256 字节页边界**拆分。
+- 文件系统读、写、分配扫描缓存和文件缓存均由静态数组提供；通过 `lfs_file_opencfg()` 打开文件，启用 `LFS_NO_MALLOC`。
+- 编译宏 `LFS_DEFINES=components/storage/pocket_lfs_defines.h` 同时写入 `makefile.defs` 与 `.cproject` 的 Debug/Release C 配置。XML 的主栈从 2KiB 增到 8KiB，生成的 `bsp_cfg.h` 同步；原有堆配置保留，littlefs 不使用堆。
+- `block_cycles=500` 是元数据块迁移参数，由 littlefs 配合动态分配分散磨损；不是每 500 次写入就搬迁所有文件，也不是寿命保证。静态图片/字库暂未迁移。
+- 文件系统 API 为同步调用，只能在主循环使用。Flash 操作有 BUSY 等待上限，但格式化/提交期间菜单可能短暂停顿；ISR 只继续产生按键事件，不访问 Flash。
+- 发生底层 I/O、校验或超时故障后，本次启动内适配层停止后续操作，避免在状态不明时继续写入。查看 RTT 后重新启动再诊断。
+
+### 实板操作顺序
+
+烧录 **`Debug/261023_ra6m5.elf`**，打开 RTT Terminal 0；LCD 进入 **Help → Storage**。测试 ELF 不用于烧录。
+
+1. 首次启动会自动尝试挂载；旧的裸 Flash 测试数据不是文件系统，出现 `Mount: -84` 等错误并不意外。**挂载失败绝不自动格式化**，也不自动解除写保护。
+2. 仅首次建立文件系统时，在 RTT 发送大写 `F`，再于 10 秒内发送 `!`。其他命令取消确认。成功应依次看到 `Format: 0`、`Mount: 0`。
+3. 发送小写 `t`：暂时解除 BP 保护并验证状态，创建/覆盖 `/pocket-test.txt`，写入固定 v1 内容，sync、close，再以只读方式重新打开比对。应出现 `Create/write/sync/close: 0` 和 `READ PASS`。
+4. 发送 `u`，再发送 `m`：卸载、重新挂载并读取已存在文件。应再次 `READ PASS`。
+5. 完全切断 Pocket 的供电，包括调试器可能提供的 3.3V；重新供电后，让固件自动挂载并读取。**不要再次发送 F/! 或 t**。LCD 应显示 `Mounted`、`File: READ PASS`。这一步才是本轮实板持久化验证。
+6. 如错过启动日志，发送 `r` 只读比较，或 `s` 输出状态。`f` 仍读取 JEDEC/状态，`W` 仍做 WREN/WRDI 诊断。
+
+`F` → `!` 是破坏性格式化，只作用于 littlefs 分区；它初始化文件系统，不是全片安全擦除。**旧 `E/N` 命令已禁用**，即使文件系统尚未挂载也不会触发全片擦除。旧裸 Flash 测试代码保留用于回归，没有活动入口。
+
+验证文件内容（包含末尾换行，不包含 C 字符串结尾的 NUL）：
+
+```text
+Pocket USB Console
+W25Q64 littlefs persistence test v1
+```
+
+模拟测试使用真实 littlefs、存储服务、块适配、W25Q64 驱动和板级端口，仅替代物理 NOR、RTT、LCD。覆盖未格式化挂载不写入、格式化确认/超时/取消、E/N 禁用、文件关闭后重新挂载读取、跨块大文件、页拆分、保留区不变，以及 BUSY 超时/忽略编程/忽略擦除后停止写入：
+
+```powershell
+# Arm GNU 编译器需在 PATH；Python 需要 Unicorn。
+./tests/test_storage.ps1 -Compiler arm-none-eabi-gcc -Python python
+```
+
+2026-12-03 实板反馈：首次挂载返回 `-84`，显式格式化和挂载均返回 `0`；创建/写入/sync/close 后，55 字节验证文件读回通过；卸载再挂载通过；新一轮启动在 `SR1=9C`、`BP=7` 的保护状态下自动挂载并读取同一文件通过，未重新格式化或写入。日志已证明重启后文件可读，但无法单独证明所有供电均已切断；完全断电验证以第 5 步的实际操作为准。
+
+
+### littlefs 大容量压力测试
+
+本测试不格式化、不运行裸芯片 C7h 擦除，仅创建/替换根目录的专用文件 `/pocket-stress.bin`；`/pocket-test.txt` 和其他文件保留。执行前要求挂载成功。若删除旧压力文件后其他数据仍占用超过 4% 的块，拒绝运行并返回 `LFS_ERR_NOSPC`，不会自行清空其他文件。
+
+- RTT `S` → 10 秒内 `!`：开始三轮压力测试。每轮文件 **7,657,472 字节**，约占 littlefs 分区的 **92.00%**、整颗 8MiB 芯片容量的 **91.28%**。
+- 数据依次为 `00`、`FF`、随逻辑地址变化的伪随机模式；前 32 字节含版本、轮次、长度和头部校验。每轮 sync/close 后卸载、重挂载，再重新打开并逐字节核对全部内容。
+- 适配层用位图统计本次测试累计成功读取、编程、擦除过的不同物理扇区。整轮 PASS 必须完成三轮且零差异，并且编程/擦除不同扇区数分别达到整颗芯片 2048 个扇区的至少 90%。计数包括文件数据与元数据，不是持久化擦写次数或寿命计数。
+- 主循环每次处理 512 字节文件数据，LCD **Help > Storage** 显示阶段和进度；单次 littlefs 调用仍可能执行同步擦除、分配扫描或提交，因此不保证每次循环固定耗时。
+- 运行期间 `x` 可停止；`s` 输出状态。其余 RTT 操作（包含格式化、卸载、原始诊断）均被拒绝。停止/失败保留测试文件，不自动重试。
+- 三轮成功后保留最后一轮文件。完全断电再上电，发送 `v`，只读验证保留的压力文件，不解除写保护、不擦写、不格式化。启动仍只自动检查 55 字节的小验证文件；长时间的压力文件验证由 `v` 手动触发。
+- 确认记录完成后，RTT `k` → `!` 只删除压力文件，回收文件系统空间；删除不是物理安全擦除。正常使用时不建议长期维持此次 92% 的测试占用率。
+- `F` → `!` 仍是独立的手动格式化命令，本次压力测试不需要它。`E/N` 仍禁用。
+
+**90% 是测试容量/扇区覆盖门槛，数据比较必须 100% 正确。** 此测试不覆盖末尾保留的 16 个扇区，也不能证明每一物理字节都经过每种数据模式；不等同于全地址裸 Flash 测试或长期寿命验证。不要为了追求表面上的“100%”把文件系统写到完全无空闲块。
+
+磨损说明：静态 RAM 缓存不等于静态磨损均衡。littlefs 使用动态、统计式磨损均衡，在可用块中分散分配，并迁移元数据；没有自制的独立静态磨损均衡/FTL 层。断电后只重新挂载，不会因为断电或挂载错误而自动格式化；未 sync/close 的最后修改可能未提交。参见 [littlefs README](https://github.com/littlefs-project/littlefs#readme) 和 [DESIGN](https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md)。
+
+完整容量的模拟压力测试（真实 littlefs 与 Flash 驱动，模拟物理 NOR）：
+
+```powershell
+./tests/test_storage.ps1 -Stress -Compiler arm-none-eabi-gcc -Python python
+```
+
+已通过模拟：三轮全容量工作负载、物理扇区覆盖门槛、重挂载、恢复 BP 后只读复验、注入位错误定位、取消、专用文件清理、空间不足拒绝和保留区不变。实板三轮压力测试及重启后大文件只读复验也已通过，详见下方验证记录。
+
+
+### 实板验证记录 PKT-STO-VAL-001（2026-12-03 归档）
+
+三轮压力测试结果：`error=0`、`checked=22972416`、`mismatches=0`；不同读取/编程/擦除扇区分别为 **2032 / 2031 / 2030**，编程和擦除覆盖整颗芯片扇区数的 **99.169922% / 99.121094%**。新启动后原 55 字节验证文件仍通过，`v` 再比较 **7,657,472 字节**，零差异；最后 `k → !` 删除压力文件返回 `0`。本次没有执行格式化。
+
+- [英文工程验证报告](docs/validation/2026-12-03-pocket-littlefs-stress-report.txt)：步骤、验收结果、覆盖率解释和验证边界。
+- [原始 RTT 日志](docs/validation/2026-12-03-pocket-littlefs-stress-rtt.txt)：按原始字节归档。
+- [证据及本地源码/ELF 校验值](docs/validation/2026-12-03-pocket-littlefs-stress-manifest.json)：审查快照；日志未输出固件哈希，因此不能独立确认实板二进制与本地 ELF 完全一致。
+
+这是单板存储功能阶段验收通过。扇区计数表示本轮触及的不同扇区，不等同于每字节、每种模式的全地址验证；日志未记录完全断电条件、耗时、环境、写入中断电或长期寿命结果。删除后的空间/文件不存在状态未再次查询，完整边界见报告。
+
+
+## USB HID 鼠标（第一版）
+
+学习入口：[USB_HID_GUIDE.txt](docs/USB_HID_GUIDE.txt)。该指南按本工程的文件和函数解释硬件、枚举、描述符、VID/PID、报告、异步发送、FSP配置以及Windows识别。
+
+- 硬件：连接 **USB-Device / USB1**，USBFS0专用D+/D-，VBUS=P407。USB-TTL/CH340N接口不是HID。
+- 时钟：24MHz晶振 → PLL2 240MHz → USBCLK 48MHz；保持主PLL 200MHz、QSPI 10MHz。
+- FSP：PHID + Basic、Peripheral、Full Speed、无RTOS、无DMA/DTC，USBFS INT/RESUME优先级12。
+- 描述符：Device 18字节、Configuration整包34字节、Report 50字节；接口HID/Boot/Mouse，EP0=64，Interrupt IN=0x81，3字节，轮询10ms。
+- 报告：`[buttons, signed X, signed Y]`，无Report ID。当前支持方向键移动和中键短按左键点击；长按中键退出，不实现拖拽/滚轮。
+- Windows标准HID鼠标使用系统驱动，不需要自制INF或安装WinUSB。2026-12-03修正USB1数据线极性后，已在实板完成枚举；Windows识别为HID鼠标，首个中断IN报告完成。实际移动和点击待验证。
+
+个性化配置集中在 [usb_identity.h](src/components/usb_hid/usb_identity.h)：默认制造商 `Wendell`，名称 `Wendell Pocket Mouse`，序列号 `POCKET-0001`，设备BCD版本 `1.00`。字符串当前支持最多31个ASCII字符，发送时转换为UTF-16LE；多台板应使用不同序列号。
+
+**默认 `VID=1209 / PID=0001` 是共享的私有测试标识，不是项目独占ID，不得用于分发或销售的设备。** 正式硬件发布前需要取得合法分配/授权的标识。规则见 [pid.codes Test PID](https://pid.codes/1209/0001/)。名称可自行设计，不能通过随意借用厂商VID来获得专属身份。
+
+烧录主固件 `Debug/261023_ra6m5.elf` 后，用数据线连接USB-Device到Windows 11：
+
+1. RTT观察 `[HID] Open=0`、`CONFIGURED` 及类请求响应；设备管理器检查 `VID_1209&PID_0001` 和HID鼠标。
+2. RTT `h` 查看状态/计数；`j` 只发送一次向右移动报告。开机和枚举成功不会自动持续移动。
+3. 菜单 **USB Functions → HID → Start mouse**：方向键连续移动，中键短按左键点击，长按返回Home。Connection页面显示USB状态。
+4. 拔插或挂起恢复后模式停用，需要重新启用。若停留在控制页且已Configured，可短按OK启用。
+5. 保存Windows识别结果、操作反馈和RTT日志。Flash文件系统不需格式化，旧E/N仍禁用。
+
+主循环持续轮询USB，LCD SPI等待及littlefs读/等待点通过 `board/service/background` 继续提供服务。钩子只处理USB，不在其中进入显示、存储或UI；不从按键ISR发报告。同步操作仍不是硬实时调度，挂起低功耗/实际电流/USB认证尚未验证。
+
+SDK USB文件来自本机FSP6.6.0 pack，45个源/头文件逐字节核对一致。FSP写完成事件的 `data_size` 在该版本PHID中未初始化，当前不读取它；EventGet使用独立于Open的控制对象。
+
+```powershell
+python tools/check_usb_hid.py
+./tests/test_hid.ps1 -Compiler arm-none-eabi-gcc -Python python
+```
+
+配置已写入XML并同步生成快照；IDE的Generate Project Content仍是正常流程。`tools/configure_usb_hid.py`是当前固定布局的同步辅助工具，不替代通用FSP生成器。构建扩展已覆盖USB嵌套源目录。
+
+HID模拟、UI C回归、原存储和完整容量压力回归均通过；模拟不能代替Windows实板枚举、实际指针点击及电气时序验证。第三方USB源码许可见 `ra/fsp/src/r_usb_basic/LICENSE.txt`。
+
+USB reference rework (pending board validation)
+------------------------------------------------
+The current build restores full startup: POCKET_USB_ENUM_TEST_ONLY=0 in
+src/app/usb_enum_test.h. USB-only isolation is optional by setting it to1.
+The build tag is reference-rework-1; RTT address in the current ELF is0x20005D20.
+The local Renesas keyboard example was compared and adapted to Pocket's
+bare-metal mouse. XML/generated settings, attach sequence and descriptors were
+reviewed. No confirmed root cause or physical enumeration success is claimed.
+See docs/validation/2026-12-03-usb-reference-rework.txt for differences and testing.
+The IRQ trace is still available through RTT h.
+
+RTT diagnostic update: channel0 is compiled with an8KiB output ring; it remains
+nonblocking. RTT h prints retained USB IRQ evidence before register snapshots.
+Run tests/test_rtt.ps1 to verify burst retention/full-buffer behavior in simulation.
+This logging update does not establish USB enumeration success.
+
+USB hardware diagnosis update (2026-12-03)
+-----------------------------------------
+Windows ETW reports Low-Speed attachment (USB2 port status0x0301/0x0303), while
+the firmware uses Full-Speed. Enlarged USB1 source schematic shows connector
+A6/B6 routed to USB_DM and A7/B7 to USB_DP across L1: the data pair is reversed.
+Actual PCB continuity and rework are pending. Keep the current firmware while
+checking end-to-end polarity with power disconnected. The correct mapping is
+A6/B6 -> MCU USB_DP pin39; A7/B7 -> MCU USB_DM pin38.
+See docs/validation/2026-12-03-usb-dp-dm-diagnosis.txt and its schematic image.
+This supersedes earlier assumptions based only on intermediate DP/DM net names.
+
+USB physical enumeration PASS after polarity rework (2026-12-03)
+-------------------------------------------------------------
+The user corrected the USB1 D+/D- crossover with the same firmware. RTT now
+reports CONFIGURED and one completed neutral IN report, with zero errors/STALLs.
+Windows independently shows an OK USB input device1209:0001/POCKET-0001 and an
+OK HID-compliant mouse. Mouse movement/click and reconnect/resume tests remain
+pending. This supersedes earlier pending-enumeration status entries above.
+See docs/validation/2026-12-03-usb-hid-first-enumeration-pass.txt.
+
+Windows naming extension / future web configuration (2026-12-04)
+---------------------------------------------------------------
+Minimal settings-only INF: host/windows/inf/package/pocket_names.inf.
+SetupAPI parsing, live hardware-ID matching and WDK InfVerif /u passed.
+Inf2Cat generated an unsigned CAT without errors/warnings. Signing/trust and
+installation remain pending; no device/driver settings were changed.
+See host/windows/inf/README.txt for the exact scope and packaging steps.
+The proposed WebHID control interface/updater is documented in
+ docs/USB_WEB_CONFIGURATION.txt; it is not implemented in current firmware.

@@ -1,0 +1,25 @@
+{
+  "record_id": "PKT-STO-VAL-001",
+  "recorded_date": "2026-12-03",
+  "evidence_file": "2026-12-03-pocket-littlefs-stress-rtt.txt",
+  "evidence_sha256": "d4683c89add7526b4c2a164c8792cfc22cff449d6bd821dbe442906b7f88aac7",
+  "local_git_head": "4fd93f35b689ddccc43e7bd29c41ebe606af94f5",
+  "firmware_binding": "Local review snapshot only; RTT has no firmware build ID/hash. Uploaded binary identity is not cryptographically established.",
+  "local_sha256": {
+    "src/app/storage_stress.c": "04e4042d6a61d0bce29691f670acf9136cd8f94e633b465642f9ccb93a63920b",
+    "src/app/app_storage.c": "d3c152d439e71f45af780c6a25d94ec2b5286011c2d980ac7ba39feeeaffbe80",
+    "src/app/app_storage_internal.h": "559d9d751e728207a1c023b1a35e3aa886e1ded094a89fa97e3760bc073dc952",
+    "src/components/storage/lfs_flash_bd.c": "b188e3677ba703cbf009737692d3a89ecee28224fdb025aa58f4859602496537",
+    "src/components/storage/lfs_flash_bd.h": "9e3af757a974bb8aa61b3af37973a23c35c1b1db6f5da9d5c99f7dbbe7797919",
+    "src/components/storage/pocket_lfs_defines.h": "cd0f13c4e2e9a9a1942a5ecee494c0528c5bd90726481b9dcd8de2494fe8dbf3",
+    "src/components/flash/w25q64.c": "1c7ef77e4f38390d76c43ea64f74394bc71cd639ce9c3cf320187b4c8a00de78",
+    "src/board/flash/flash_port.c": "d1c33a442c02c5202dcb8dfa99836d207d873d67c5c4655a976256bf8f44ff56",
+    "src/app/demos/flash_demo.c": "074a0fc171a155a3fefcbc4d2add26fb9f90b8291d310e7912e1d4f43e84f92b",
+    "src/hal_entry.c": "ff88d525ddd447f5d3c61e38838a17178d960ded0983b483f8c77429086f6691",
+    "src/vendor/littlefs/lfs.c": "41b7aa8d6e1601ef26129399cc2e5988e736c82a4b89e31183be787722aebf07",
+    "src/vendor/littlefs/lfs.h": "51c8215142691c2c177ef757ad09c95d96d75e5260eb403368d59ed14d5f11c0",
+    "configuration.xml": "cd5cf3e74829c01b09675eed8674b54cfb8cb5f16eaff227da338b375a7a551f",
+    "makefile.defs": "e431ef1011fc49f2305f46fdf23ad446b7cc7d2363fd420631efbc628da4cf67",
+    "Debug/261023_ra6m5.elf": "42ab0767f6c301980406af7036166036d20502017cafb5726c3031729923ef3f"
+  }
+}

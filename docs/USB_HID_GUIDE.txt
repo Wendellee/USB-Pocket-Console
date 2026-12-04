@@ -1,0 +1,303 @@
+Pocket USB Console：从第一只鼠标认识 USB HID
+版本：2026-12-03，第一版实现与学习指南
+状态：代码、构建和模拟验证已完成；Windows 11 实板枚举/操作待验证。
+
+一、先明确我们在写哪一种“驱动”
+================================
+USB 中 PC 是 Host，Pocket 是 Device。Host 发起总线上的事务，Device 响应。
+本工程写的是 MCU 端设备固件，不是 Windows 内核驱动。
+
+三个部分一起工作：
+1. Renesas FSP：驱动 USB 控制器寄存器、FIFO、中断和标准控制传输。
+2. Pocket 固件：声明描述符、处理 HID 请求、生成鼠标报告、连接按键/UI。
+3. Windows 自带 HID/鼠标驱动：解析报告，把 X/Y 和按钮变成系统鼠标输入。
+
+标准 HID 鼠标通常不需要安装自制 INF/.sys。设备名称不是决定驱动类型的
+唯一依据：接口类别和 HID 报告中的 Usage/Collection 才声明了鼠标功能。
+
+二、Pocket 的实际 USB 硬件
+==========================
+依据仓库中 2026-11-04 导出的 USB、MCU、电源原理图：
+- USB1，即板上 USB-Device 接口，连接 MCU USBFS0。
+- D+：USB_DP 网络，经共模电感和 R1 27ohm，接 MCU 专用 USB_DP（144脚封装 pin39）。
+- D-：USB_DM 网络，经共模电感和 R2 27ohm，接 MCU 专用 USB_DM（pin38）。
+- VBUS：经 R34 15kohm / R35 30kohm 分压及滤波接 P407/USBFS_VBUS（pin36）。
+- VCC_USB 接 3.3V，VSS_USB 接地；USB1 VBUS 经二极管进入板上电源。
+- USB2，即 USB-TTL 接口，接 CH340N，再接 UART 引脚 P613/P614，不是本次 HID。
+- J-Link RTT 是另一条 SWD 调试通路，不是 HID 接口或 CH340 CDC。
+
+FSP 已设置：USBFS0、Peripheral、Full Speed、PHID、P407 VBUS。
+D+/D- 是专用 USB 引脚，不要配置成普通 GPIO 或 SPI 引脚。
+没有复制 EK 板 USB Host 的 P500/P501 VBUS_EN/OVERCURRENT 接法；Pocket 的
+P500/P501 仍属于 QSPI Flash。原 Flash /WP 修复也保留。
+
+时钟：24MHz XTAL /2 *20 = PLL2 240MHz，再 /5 得 USBCLK 48MHz。
+主 PLL 保持 24MHz /3 *25 = 200MHz；PCLKA=100MHz，QSPI /10=10MHz。
+48MHz 是控制器时钟；Full Speed 的总线速率是 12Mbit/s，不是 48Mbit/s。
+bcdUSB=0x0200 表示 USB 2.00 规范版本，不代表设备使用 High Speed。
+
+三、文件结构与职责
+==================
+board/usb/usb_port.c,h
+  FSP Open、EventGet、发送、EP0 数据/状态响应、停止发送、异步缓冲区。
+  不决定鼠标按键映射，不决定菜单行为。
+
+components/usb_hid/usb_identity.h
+  集中保存 VID、PID、bcdDevice、制造商、产品名、序列号、电流声明、轮询间隔。
+
+components/usb_hid/hid_descriptors.c,h
+  Device/Configuration/Interface/HID/Endpoint/String/Report 描述符。
+  不依赖 FSP，可换用别的 MCU USB 传输层。
+
+components/usb_hid/hid_mouse.c,h
+  纯 C 的鼠标报告编码与控制请求检查，运行状态保存于 hid_mouse_t。
+
+app/app_hid.c,h
+  USB 状态、报告队列、方向键/点击、Idle 定时、诊断和 LCD 状态绘制。
+
+ui/core + ui/pages + app/app_ui.c
+  HID 菜单、状态页、控制页，进入/退出鼠标模式。
+
+board/service/background.c,h
+  一个有防重入保护的协作服务钩子。LCD SPI 等待和 littlefs 的读/等待点
+  调用它，让 USB 不必等整幅图或整个擦除结束才运行。
+  回调只运行 USB 服务，不能在里面再次操作 LCD/Flash/UI，也不能在 ISR 调用。
+
+ra/fsp/src/r_usb_basic/、r_usb_phid/
+  来自本机 FSP 6.6.0 pack 的原厂代码，45个 .c/.h 文件逐字节核对一致。
+  第三方许可证与来源位于 r_usb_basic/LICENSE.txt、POCKET_UPSTREAM.txt。
+
+四、设备插上 PC 后发生什么：枚举
+================================
+1. 控制器在有效 VBUS 下连接，总线报告新设备。
+2. Host 复位设备，从地址0的 EP0 获取 Device Descriptor。
+3. Host 给设备分配 USB 地址，并读取配置及字符串。
+4. 配置中的接口声明为 HID Mouse，Host 选择配置，固件收到 CONFIGURED。
+5. Host 读取 HID/Report Descriptor，必要时发送 Idle/Protocol 等控制请求。
+6. Host 轮询 Interrupt IN 端点，读取我们提交的鼠标报告。
+
+具体请求顺序由 Host 决定，不要假定固定脚本顺序。
+标准 Device/Configuration/String 请求大多由 FSP 自动处理，因此 Pocket 的
+[HID] SETUP 日志不会打印所有 USB 标准请求。没有某条应用日志不代表请求未发生。
+只有 Open=0 不足以证明枚举成功；至少要观察 CONFIGURED、PC 驱动识别及报告完成。
+
+EP0：默认控制端点，负责枚举和控制请求。
+EP 0x81：端点1，bit7=1表示 Device -> Host（IN），用于鼠标 Input Report。
+IN/OUT 的方向以 Host 为参照。Interrupt 传输表示 Host 按周期轮询，不是
+Device 随时主动向 PC 抛出一次 MCU 中断。MCU 的 USB IRQ 是控制器通知 CPU。
+FSP 内部 Pipe 是 MCU 通道，不等于协议里的 Endpoint 编号。
+
+五、描述符是协议中的不同层次
+============================
+Device Descriptor（18字节）
+  整台设备的 VID/PID、USB版本、EP0大小、设备版本、字符串索引。
+  bDeviceClass=0，表示具体功能类别在 Interface Descriptor 中说明。
+
+Configuration Descriptor 整包（34字节）
+  9 Configuration + 9 Interface + 9 HID + 7 Endpoint = 34。
+  wTotalLength 必须包含这四部分，不能只填配置头的9字节。
+  一个配置值1、一个接口0、一个 IN 端点。总线供电，无 Remote Wakeup 声明。
+  bMaxPower 用2mA为单位，当前100mA写为50；该声明仍需实测电流验证。
+
+Interface Descriptor
+  bInterfaceClass=0x03：HID。
+  bInterfaceSubClass=0x01：Boot 接口。
+  bInterfaceProtocol=0x02：Mouse。
+
+HID Descriptor（9字节，位于配置整包偏移18）
+  bcdHID=0x0111，引用 Report Descriptor 的类型0x22和长度50。
+  它不是鼠标每次发送的数据，也不是 Report Descriptor 本身。
+
+Endpoint Descriptor
+  地址0x81、Interrupt、最大包长3、bInterval=10ms（Full Speed）。
+  Host 的轮询间隔与应用层20ms移动节拍是不同参数。
+
+String Descriptor
+  索引0是语言表（0409），1/2/3是制造商/产品/序列号。
+  协议中的字符串使用 UTF-16LE。当前配置接受最多31个ASCII字符并转换；
+  若要中文名字，需要扩展构造器处理真正的UTF-16，不能直接填UTF-8字节。
+
+Report Descriptor（50字节）
+  声明报告字段：3个按钮位 + 5个固定填充位 + 8位有符号X + 8位有符号Y。
+  Usage Page=Generic Desktop（0x01），Usage=Mouse（0x02）。
+  没有 Report ID，故每个报告不额外加ID字节。
+  它是“数据格式说明”，Input Report 才是按这个格式发送的当前数据。
+
+六、VID/PID、名字、版本与序列号
+==============================
+当前 usb_identity.h：
+  VID=0x1209，PID=0x0001
+  Manufacturer="Wendell"
+  Product="Wendell Pocket Mouse"
+  Serial="POCKET-0001"
+  bcdDevice=0x0100（1.00）；UI固件版本0.3.0-dev是另一个版本概念。
+
+1209:0001 是 pid.codes 明确允许的共享私有测试组合，不是 Wendell 专属 ID。
+它不能用于分发、销售或生产的设备。源码已保留该限制说明。
+正式分发前，应申请/取得授权的 VID/PID；不能任意借用瑞萨等厂商的 VID。
+设备名称、序列号和视觉设计可以个性化；VID/PID 应按授权分配。
+VID/PID/Serial 主要用于枚举、匹配和区分实例，不是防克隆安全凭证。
+
+Device 描述符中的多字节数值使用 little-endian：
+  VID 0x1209 -> 09 12；PID 0x0001 -> 01 00。
+  bcdDevice 0x0100 -> 00 01。BCD的各十六进制半字节应是十进制数字0..9。
+字符串索引1/2/3不是字符串内存地址，而是让 Host 再发请求读取相应字符串。
+
+Windows 可能显示：USB\VID_1209&PID_0001（USB父设备）或
+HID\VID_1209&PID_0001（HID子设备）。驱动节点可能仍叫“HID-compliant mouse”，
+不一定所有界面都直接显示产品字符串。可在设备属性/总线报告描述中核对名称。
+修改描述符后需要重新插拔；设备缓存可能要求重新识别设备。
+
+七、三个字节怎样控制指针
+========================
+  Byte0: bit0左键、bit1右键、bit2中键，bit3..7为0。
+  Byte1: X相对位移，-127..127；正数向右，负数向左。
+  Byte2: Y相对位移，-127..127；正数向下，负数向上。
+
+  00 03 00   右移3个相对单位
+  00 FD 00   左移3个相对单位（0xFD按int8_t解释为-3）
+  00 00 FD   上移3个相对单位
+  01 00 00   左键按下
+  00 00 00   所有按钮释放，没有额外移动
+
+Windows 鼠标速度/加速会影响实际像素位移，不能把每个单位严格等同一个像素。
+点击必须包含按下和释放两个报告。只发按下可能让 Host 持续认为按钮按着。
+本轮中键短按排入两个报告，等待第一份完成后再提交释放；长按退出不合成点击。
+方向键按住连续移动，松开停止。第一版不实现滚轮、拖拽、右键手势或键盘报告。
+报告声明了三个位，编码器支持三按钮；UI目前只映射了左键短点击。
+
+八、控制请求与 HID 状态
+======================
+USB SETUP 共8字节：bmRequestType、bRequest、wValue、wIndex、wLength。
+后面三个字段是16位 little-endian。FSP把 bmRequestType/bRequest 放在同一
+16位 request_type 的低/高字节，usb_port 会将它们拆开再交给纯C解析器。
+
+本轮支持：
+  GET_DESCRIPTOR(HID/Report)：返回9/50字节，受Host请求长度限制。
+  GET_REPORT：Input Report ID0，返回当前按钮和零额外相对运动。
+  SET_IDLE / GET_IDLE：duration以4ms为单位；0表示无周期重复要求。
+  SET_PROTOCOL / GET_PROTOCOL：0=Boot，1=Report，默认1。
+  非法接口号、未知报告ID/类型、不支持的Output/Feature请求：STALL。
+
+本版 Boot 和 Report 都是同一个3字节布局，因此协议切换不改变包长度。
+将来加入滚轮/Report ID时，必须重新设计Boot模式兼容，不能简单追加字节。
+Idle重复的是当前状态和零运动，不能重复上一次非零X/Y，否则指针会漂移。
+STALL 是明确拒绝不支持的请求，并不必然表示固件崩溃；合法枚举请求应成功。
+
+九、异步发送与状态机
+====================
+app_hid_update(now_ms) 在主循环和协作等待点运行：
+  EventGet推进FSP任务 -> 处理枚举/请求/完成事件 -> 排队/提交报告。
+
+R_USB_Write成功表示已接受提交，不表示PC已经收到或显示了移动。
+submitted与completed分别计数。传输完成前不能改写其缓冲区。
+usb_port将3字节复制进静态TX缓冲区；控制响应另有64字节静态缓冲区。
+应用的8项队列保留点击边沿；拥塞时优先保留释放报告，丢弃过时运动。
+FSP报告BUSY时保留队头重试；真正错误会停用鼠标模式，等待重新枚举。
+首个中立报告允许10秒等待Windows完成驱动绑定，之后活动传输期限为1秒；
+这些是应用策略，不是USB规范规定的固定期限。
+
+断连、总线重置、挂起都停用模式。恢复/重新配置后先排入中立报告，需重新启用。
+挂起不累计为活动发送的超时；恢复后重新计算等待期限。没有Remote Wakeup。
+
+FSP 6.6.0 的两个重要接口事实：
+1. EventGet使用的控制对象必须不同于Open对象。usb_port保留独立s_event。
+2. PHID WRITE_COMPLETE设置status，但未填写data_size；不能检查这个未初始化
+   字段是否等于3。当前只读取该事件有效的status，且有模拟回归测试。
+
+USB服务从主上下文调用。USB/按键ISR不绘图、不写文件、不打印RTT报告。
+协作钩子有防重入保护，USB回调也不得重新进入LCD/Flash/UI。
+该设计改善长等待时的服务频率，但不是RTOS或硬实时保证。原有轮询超时预算
+包含显式延时次数；加入服务工作后，墙钟等待可能更长。
+
+十、怎样在 FSP XML / IDE 中查看
+==============================
+Stacks：USB PHID g_usb_mouse -> USB g_usb_device。
+Basic：Peripheral、Full Speed、module0、PHID，描述符g_usb_hid_descriptor。
+USBFS INT/RESUME：优先级10，对应当前向量槽9/10，无DMA/DTC，无RTOS回调。
+Pins：USBFS device模式，VBUS=P407。不要引入Host的VBUS_EN引脚。
+Clocks：PLL2=240MHz，USBCLK=48MHz，主PLL=200MHz。
+
+模块内部ID basic_on_usb_hhid 是FSP共享的HID-capable Basic模块名称；本工程
+启用的是Peripheral PHID，不是USB Host HHID。PHID层添加后应由IDE自动选底层。
+config.driver.usb_basic.request 的Disabled只关闭某些标准请求的额外通知，
+不禁止HID类请求，也不是关闭USB数据通信。
+
+configuration.xml与ra_gen、ra_cfg当前已同步。SDK文件来自本机6.6.0 pack。
+正常可使用 Generate Project Content；本次也提供定向同步工具：
+  python tools/configure_usb_hid.py
+  python tools/check_usb_hid.py
+不要把它当通用FSP生成器；手动改模块命名或引脚后，以IDE生成并重新核对为准。
+makefile.defs补充发现FSP USB的嵌套目录，避免新增.c漏编译。
+
+十一、第一次 Windows 11 实板测试
+================================
+1. 编译/烧录 Debug/261023_ra6m5.elf，继续用现有 SWD_Check 下载配置。
+   不需要重新格式化Flash，E/N仍禁用；不要把测试ELF烧进目标板。
+2. 用数据线连接 USB-Device 接口到PC，另保留J-Link RTT调试连接。
+3. RTT应出现 [HID] Open=0、随后 CONFIGURED 和必要的 SETUP 请求响应。
+4. 在Windows设备管理器核对VID_1209/PID_0001及HID鼠标。
+   标准鼠标不安装WinUSB，不手动替换系统HID驱动。
+5. 发送RTT h查看link、错误、提交/完成计数；发送j只测试一次向右相对移动。
+   USB正常连接不自动持续移动，鼠标模式默认OFF。
+6. UI：USB Functions > HID > Connection 查看状态；Start mouse进入控制页。
+   上下左右移动，中键短按左键点击，长按中键返回Home。
+   如果页面显示Mouse OFF，可在配置成功后短按OK再次启用。
+7. 退出后确认按键恢复菜单导航；拔插/PC挂起恢复后必须重新启用。
+8. 保存设备管理器识别结果和[HID]日志，记录是否移动/点击成功、是否有卡键。
+
+h的link值：0=Offline，1=Configured，2=Suspended，3=Error。
+CONFIGURED不是全部验收：还要验证描述符绑定、实际报告完成与PC输入效果。
+若只看到CH340串口，请先确认连接的是否是USB-Device接口。
+若Open=0但未配置，先核对数据线、VBUS、时钟和RESET/SETUP日志。
+若PC显示描述符请求失败，优先排查EP0/时钟/硬件，再看报告内容。
+
+十二、验证状态与后续学习
+========================
+已通过模拟：描述符布局/24位报告解析、UTF-16字符串、控制请求/拒绝非法请求、
+独立EventGet对象、异步缓冲区寿命、方向移动、点击释放、队列拥塞、BUSY重试、
+断连、挂起恢复、超时、防重入；原存储与完整大容量压力测试、UI回归也通过。
+  ./tests/test_hid.ps1 -Compiler arm-none-eabi-gcc -Python python
+  ./tests/test_storage.ps1 -Stress -Compiler arm-none-eabi-gcc -Python python
+Python需要Unicorn；可用项目Debug下的隔离依赖。
+
+模拟替代了物理FSP端点，不证明Windows已枚举或电气时序合格。
+本轮仍待实板：Windows枚举/实际移动点击、拔插/挂起恢复、LCD/Flash并行负载。
+尚未实现整板挂起低功耗、测量USB电流或完成USB-IF认证；不作为量产资格声明。
+先验证这只标准鼠标，再学习滚轮、拖拽/右键、Vendor-defined HID、Feature/
+Output Report及PC端工具；最后再讨论CDC+HID复合设备。字体图片迁移独立安排。
+
+十三、对照阅读的函数顺序
+========================
+1. usb_identity.h：只修改名字，再看Device/String描述符如何变化。
+2. hid_descriptors_init()：ASCII配置转UTF-16LE，观察长度字节与索引。
+3. hid_mouse_encode()：手算右移、左移、按下、释放的3字节内容。
+4. hid_mouse_control()：从一个GET_DESCRIPTOR或SET_IDLE的SETUP包推导响应。
+5. usb_port_open()/poll()：找到FSP对象、事件复制、请求字段拆分。
+6. usb_port_write()/control_data()：理解静态缓冲区为何必要。
+7. app_hid_update()：跟踪一次CLICK的按下报告和释放报告，各自何时完成。
+8. app_ui_handle_event()与hal_entry：区分导航模式、鼠标模式、后台服务。
+
+参考资料（原始来源）
+====================
+USB-IF HID 1.11：
+https://www.usb.org/document-library/device-class-definition-hid-111
+Renesas PHID FSP手册（实际实现以本地6.6.0源码为准）：
+https://renesas.github.io/fsp/group___u_s_b___p_h_i_d.html
+https://github.com/renesas/fsp/tree/v6.6.0/ra/fsp/src/r_usb_basic
+Windows HID/鼠标驱动：
+https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/hid-architecture
+https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/keyboard-and-mouse-hid-client-drivers
+Windows硬件ID：
+https://learn.microsoft.com/en-us/windows-hardware/drivers/hid/hidclass-hardware-ids-for-top-level-collections
+测试ID规则与正式VID：
+https://pid.codes/1209/0001/
+https://www.usb.org/getting-vendor-id
+
+
+2026-12-03 reference rework update
+Current firmware restores the full UI (USB_ENUM_TEST_ONLY=0). USB IRQ priority is12,
+BC attach detection/request notifications/double buffering follow the local
+Renesas PHID example. Startup performs a250ms soft disconnect with VBUS-gated
+reattach. The eight-iteration FSP task pump no longer stops on public NONE.
+See validation/2026-12-03-usb-reference-rework.txt; physical acceptance pending.

@@ -6,10 +6,12 @@
  */
 
 #include "lcd_port.h"
+#include "board/service/background.h"
 #include <stddef.h>
 
 /* At the configured 1 MHz, 4096 bytes need about 33 ms on the wire.
- * Allow 100 ms of polling delay per chunk, plus ISR/software overhead.
+ * Allow 100 ms of polling delay per chunk, plus ISR/background-service overhead.
+ * This polling budget is not a hard wall-clock deadline.
  * Revisit these limits if the bitrate or transfer implementation changes.
  */
 #define LCD_SPI_CHUNK_BYTES      (4096U)
@@ -140,6 +142,7 @@ fsp_err_t lcd_port_spi_write(const uint8_t * data, uint32_t length)
         uint32_t polls = 0U;
         while ((s_spi_state == LCD_SPI_PENDING) && (polls < LCD_SPI_POLL_LIMIT))
         {
+            background_service_poll();
             R_BSP_SoftwareDelay(LCD_SPI_POLL_DELAY_US, BSP_DELAY_UNITS_MICROSECONDS);
             ++polls;
         }
@@ -182,9 +185,10 @@ void lcd_port_reset(bool high)
 
 void lcd_port_delay_ms(uint32_t milliseconds)
 {
-    if (milliseconds != 0U)
+    while (milliseconds != 0U)
     {
-        R_BSP_SoftwareDelay(milliseconds, BSP_DELAY_UNITS_MILLISECONDS);
+        background_service_poll();
+        R_BSP_SoftwareDelay(1U, BSP_DELAY_UNITS_MILLISECONDS); --milliseconds;
     }
 }
 

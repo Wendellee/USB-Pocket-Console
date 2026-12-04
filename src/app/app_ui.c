@@ -1,4 +1,6 @@
 #include "app_ui.h"
+#include "app/app_storage.h"
+#include "app/app_hid.h"
 #include "app/demos/flash_demo.h"
 #include "app/demos/flash_write_demo.h"
 #include "board/keys/key_port.h"
@@ -25,6 +27,10 @@ const ui_manager_t * app_ui_state(void) { return &s_ui; }
 
 fsp_err_t app_ui_handle_event(const button_event_t * event, uint32_t now_ms)
 {
+    if (app_hid_handle_event(event)) { return FSP_SUCCESS; }
+    if (s_ui.location.page == UI_PAGE_HID_MOUSE && event->id == KEY_PORT_CENTER &&
+        event->type == BUTTON_EVENT_CLICK)
+    { (void)app_hid_set_enabled(true); return FSP_SUCCESS; }
     ui_input_t input;
     if ((event->id == KEY_PORT_CENTER) && (event->type == BUTTON_EVENT_LONG_PRESS)) { input = UI_INPUT_HOME; }
     else if ((event->id == KEY_PORT_CENTER) && (event->type == BUTTON_EVENT_CLICK)) { input = UI_INPUT_ENTER; }
@@ -51,6 +57,9 @@ fsp_err_t app_ui_handle_event(const button_event_t * event, uint32_t now_ms)
     ui_effect_t effect = ui_manager_input(&s_ui, input);
     if (previous_overlay != UI_OVERLAY_NONE && s_ui.overlay == UI_OVERLAY_NONE) { s_drawn_revision = 0U; }
     fsp_err_t err = FSP_SUCCESS;
+    if (effect == UI_EFFECT_HID_START) { (void)app_hid_set_enabled(true); }
+    if (effect == UI_EFFECT_HID_TEST) { (void)app_hid_test_move(); }
+    if (s_ui.location.page != UI_PAGE_HID_MOUSE) { (void)app_hid_set_enabled(false); }
     if (effect == UI_EFFECT_WALLPAPER)
     {
         err = s_ui.settings.wallpaper == 1U ? lcd_demo_show_profile() :
@@ -68,6 +77,9 @@ fsp_err_t app_ui_handle_event(const button_event_t * event, uint32_t now_ms)
 
 static fsp_err_t app_ui_information(const ui_page_t * page)
 {
+    if (page->id == UI_PAGE_HID_STATUS || page->id == UI_PAGE_HID_MOUSE)
+    { return app_hid_draw(page->id == UI_PAGE_HID_MOUSE); }
+    if (page->id == UI_PAGE_STORAGE) { return app_storage_draw(); }
     if (page->id == UI_PAGE_FLASH) { return flash_demo_draw(); }
     static const char * const notices[][4] =
     {
@@ -95,6 +107,17 @@ static fsp_err_t app_ui_information(const ui_page_t * page)
 
 fsp_err_t app_ui_update(uint32_t now_ms)
 {
+    static uint32_t hid_revision;
+    if (s_ui.location.page != UI_PAGE_HID_MOUSE) { (void)app_hid_set_enabled(false); }
+    if ((s_ui.location.page == UI_PAGE_HID_STATUS || s_ui.location.page == UI_PAGE_HID_MOUSE) &&
+        hid_revision != app_hid_status()->revision)
+    { hid_revision = app_hid_status()->revision; s_drawn_revision = 0U; }
+    static uint32_t storage_revision;
+    if (s_ui.location.page == UI_PAGE_STORAGE && storage_revision != app_storage_status()->revision)
+    {
+        storage_revision = app_storage_status()->revision;
+        s_drawn_revision = 0U;
+    }
     static uint32_t flash_revision;
     if ((s_ui.location.page == UI_PAGE_FLASH) && (flash_revision != flash_write_result()->revision))
     {
@@ -127,6 +150,11 @@ fsp_err_t app_ui_update(uint32_t now_ms)
         { err = ui_menu_draw_row(&s_ui, i); }
         if ((err == FSP_SUCCESS) && (page->count == 0U)) { err = app_ui_information(page); }
         if (err == FSP_SUCCESS) { err = ui_menu_draw_footer(); }
+        if (err == FSP_SUCCESS && page->id == UI_PAGE_HID_MOUSE && app_hid_status()->enabled)
+        {
+            err = st7735_fill_rect(0U, 133U, 128U, 17U, 0U);
+            if (err == FSP_SUCCESS) { err = ui_label_draw(ui_font_11(), "Hold OK: Home", 15, 145, 113U, 0xBDF7U, 0U); }
+        }
     }
     if (err == FSP_SUCCESS) { err = ui_menu_draw_header(&s_ui); }
     if (err == FSP_SUCCESS)

@@ -10,7 +10,7 @@ static const ui_menu_item_t s_usb[] =
 static const ui_menu_item_t s_cdc[] =
 { ACTION("Connection", UI_ACTION_NOT_READY), ACTION("RX / TX counters", UI_ACTION_NOT_READY), ACTION("Clear counters", UI_ACTION_NOT_READY) };
 static const ui_menu_item_t s_hid[] =
-{ ACTION("Device mode", UI_ACTION_NOT_READY), ACTION("Connection", UI_ACTION_NOT_READY), ACTION("Test report", UI_ACTION_NOT_READY) };
+{ ACTION("Start mouse", UI_ACTION_HID_START), OPEN("Connection", UI_PAGE_HID_STATUS), ACTION("Test move", UI_ACTION_HID_TEST) };
 static const ui_menu_item_t s_sd[] =
 { ACTION("Card status", UI_ACTION_NOT_READY), ACTION("Capacity", UI_ACTION_NOT_READY),
   ACTION("Start reader", UI_ACTION_NOT_READY), ACTION("Stop reader", UI_ACTION_NOT_READY) };
@@ -26,11 +26,11 @@ static const ui_menu_item_t s_boot[] =
 static const ui_menu_item_t s_reset[] =
 { ACTION("Cancel", UI_ACTION_BACK), ACTION("Restore", UI_ACTION_RESET) };
 static const ui_menu_item_t s_help[] =
-{ OPEN("Controls", UI_PAGE_CONTROLS), OPEN("Firmware", UI_PAGE_VERSION), OPEN("About", UI_PAGE_ABOUT), OPEN("Flash probe", UI_PAGE_FLASH) };
+{ OPEN("Controls", UI_PAGE_CONTROLS), OPEN("Firmware", UI_PAGE_VERSION), OPEN("About", UI_PAGE_ABOUT), OPEN("Flash probe", UI_PAGE_FLASH), OPEN("Storage", UI_PAGE_STORAGE) };
 static const char * const s_controls[] =
 { "Up/Down: select", "Right/OK: enter", "Left: back", "Hold OK: home", "Hold Up/Down:", "repeat selection" };
 static const char * const s_version[] =
-{ "Firmware 0.2.0", "RA6M5 / FSP 6.6", "List UI + 5 keys", "Settings in RAM", "USB/SD: not ready" };
+{ "Firmware 0.3.0-dev", "RA6M5 / FSP 6.6", "HID mouse + littlefs", "Settings in RAM", "CDC/SD: not ready" };
 
 #define MENU(id, title, items) {id, title, items, (uint8_t)(sizeof(items)/sizeof(items[0])), NULL, 0U}
 static const ui_page_t s_pages[UI_PAGE_COUNT] =
@@ -44,7 +44,10 @@ static const ui_page_t s_pages[UI_PAGE_COUNT] =
     {UI_PAGE_VERSION, "Firmware", NULL, 0U, s_version, 5U},
     {UI_PAGE_ABOUT, "About", NULL, 0U, NULL, 0U},
     {UI_PAGE_NOTICE, "Notice", NULL, 0U, NULL, 0U},
-    {UI_PAGE_FLASH, "Flash probe", NULL, 0U, NULL, 0U}
+    {UI_PAGE_FLASH, "Flash probe", NULL, 0U, NULL, 0U},
+    {UI_PAGE_STORAGE, "Storage", NULL, 0U, NULL, 0U},
+    {UI_PAGE_HID_STATUS, "USB HID status", NULL, 0U, NULL, 0U},
+    {UI_PAGE_HID_MOUSE, "Mouse control", NULL, 0U, NULL, 0U}
 };
 
 const ui_page_t * ui_page_get(ui_page_id_t id)
